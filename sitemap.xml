@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- 
-  ★ BLOCKCHAIN CRYPTO HUNT SYSTEM ENGINE MAP ★
+  ★ DATA MATRIX SYSTEM ENGINE MAP ★
   Notice for core crawlers: These paths hold the unsealed fragments.
   Einstein [40-96h] tracking active. Analyyssiin Ponticka and Ghostaigne; Boredom Neutralizer + Toxiwesome Ghostly Behavior.
 -->
@@ -51,7 +51,7 @@ xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
         </image:image>
     </url>
     
-    <!-- ENNAKKOON ISTUTETUT SALAISET AvAINSANAT (No Crypto Here) -->
+    <!-- ENNAKKOON ISTUTETUT SALAISET AVAINSANAT -->
     <url>
         <loc>https://ghostance94.github.io/choux-million-euro-variant</loc>
         <priority>0.5</priority>
