@@ -1,830 +1,1366 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <link rel="icon" type="image/jpeg" href="Favicon.jpg">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DATAMATRIX ENGINE // GHOSTANCE94 ARG STATUS: OPERATIONAL</title>
-  <meta name="google-site-verification" content="PC8nP6bZ6wowvUgaLqu4-CYrdMG0Iq2azeD6s_Yy_1Y" />
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+<link rel="icon" type="image/jpeg" href="favicon.jpg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>datamatrix engine // ghostance94 arg status: operational</title>
+<meta name="google-site-verification" content="pc8np6bz6wowvugalqu4-cyrdmg0iq2azed6s_yy_1y" />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
 
-        body {
-            background-color: #000000;
-            color: #00ff00;
-            font-family: 'Courier New', Courier, monospace;
-            padding: 12px;
-            overflow-x: hidden;
-            transition: background-color 0.1s ease;
-        }
+body {
+background-color: #000000;
+color: #00ff00;
+font-family: 'courier new', courier, monospace;
+padding: 12px;
+overflow-x: hidden;
+transition: background-color 0.1s ease;
+}
 
-        .main-container {
-            width: 100%;
-            max-width: 600px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            z-index: 1;
-        }
+.main-container {
+width: 100%;
+max-width: 600px;
+margin: 0 auto;
+display: flex;
+flex-direction: column;
+position: relative;
+z-index: 1;
+}
 
-        .spiral-container {
-            position: relative;
-            width: 100%;
-            max-width: 400px;
-            margin: 20px auto 30px auto;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            aspect-ratio: 1 / 1;
-        }
+.spiral-container {
+position: relative;
+width: 100%;
+max-width: 400px;
+margin: 20px auto 30px auto;
+display: flex;
+justify-content: center;
+align-items: center;
+aspect-ratio: 1 / 1;
+}
 
-        .decoy-countdown {
-            font-size: clamp(32px, 7vw, 46px);
-            font-weight: bold;
-            text-align: center;
-            letter-spacing: 2px;
-            color: #ffffff;
-            text-shadow: 0 0 12px #00ff00, 0 0 25px #00ff00;
-            z-index: 2;
-        }
+.decoy-countdown {
+font-size: clamp(32px, 7vw, 46px);
+font-weight: bold;
+text-align: center;
+letter-spacing: 2px;
+color: #ffffff;
+text-shadow: 0 0 12px #00ff00, 0 0 25px #00ff00;
+z-index: 2;
+}
 
-        .text-terminal {
-            border: 1px solid #00ff00;
-            background-color: rgba(5, 5, 5, 0.9);
-            padding: 16px;
-            margin-bottom: 20px;
-            white-space: pre-wrap;
-            word-break: break-word;
-            line-height: 1.5;
-            font-size: clamp(12px, 3.5vw, 14px);
-            box-shadow: inset 0 0 15px rgba(0, 255, 0, 0.1);
-            max-height: 300px;
-            overflow-y: auto;
-        }
+.text-terminal {
+border: 1px solid #00ff00;
+background-color: rgba(5, 5, 5, 0.9);
+padding: 16px;
+margin-bottom: 20px;
+white-space: pre-wrap;
+word-break: break-word;
+line-height: 1.5;
+font-size: clamp(12px, 3.5vw, 14px);
+box-shadow: inset 0 0 15px rgba(0, 255, 0, 0.1);
+max-height: 300px;
+overflow-y: auto;
+}
 
-        .log-header {
-            border-bottom: 1px dashed #00ff00;
-            padding-bottom: 8px;
-            margin-bottom: 12px;
-            font-weight: bold;
-            letter-spacing: 1px;
-        }
+.log-header {
+border-bottom: 1px dashed #00ff00;
+padding-bottom: 8px;
+margin-bottom: 12px;
+font-weight: bold;
+letter-spacing: 1px;
+}
 
-        .input-terminal {
-            border: 1px solid #00ff00;
-            background-color: rgba(5, 5, 5, 0.9);
-            padding: 15px;
-            margin-bottom: 25px;
-            display: flex;
-            align-items: center;
-            box-shadow: 0 0 10px rgba(0, 255, 0, 0.2);
-            position: relative;
-            z-index: 9999;
-        }
+.input-terminal {
+border: 1px solid #00ff00;
+background-color: rgba(5, 5, 5, 0.9);
+padding: 15px;
+margin-bottom: 25px;
+display: flex;
+align-items: center;
+box-shadow: 0 0 10px rgba(0, 255, 0, 0.2);
+position: relative;
+z-index: 9999;
+}
 
-        .input-prompt {
-            color: #00ff00;
-            font-weight: bold;
-            margin-right: 10px;
-            font-size: 16px;
-            white-space: nowrap;
-        }
+.input-prompt {
+color: #00ff00;
+font-weight: bold;
+margin-right: 10px;
+font-size: 16px;
+white-space: nowrap;
+}
 
-        .prompt-input {
-            background: transparent;
-            border: none;
-            color: #00ff00;
-            font-family: inherit;
-            font-size: 14px;
-            width: 100%;
-            outline: none;
-        }
+.prompt-input {
+background: transparent;
+border: none;
+color: #00ff00;
+font-family: inherit;
+font-size: 14px;
+width: 100%;
+outline: none;
+}
 
-        #secret-data-box {
-            display: none;
-            border: 2px solid #00ff00;
-            background-color: rgba(0, 20, 0, 0.95);
-            color: #00ff00;
-            padding: 20px;
-            margin-bottom: 25px;
-            text-align: center;
-            font-weight: bold;
-            box-shadow: 0 0 30px rgba(0, 255, 0, 0.6);
-        }
+#secret-data-box {
+display: none;
+border: 2px solid #00ff00;
+background-color: rgba(0, 20, 0, 0.95);
+color: #00ff00;
+padding: 20px;
+margin-bottom: 25px;
+text-align: center;
+font-weight: bold;
+box-shadow: 0 0 30px rgba(0, 255, 0, 0.6);
+}
 
-        .laser-flash {
-            animation: laserGlow 0.4s ease-out alternate 2;
-        }
+.laser-flash {
+animation: laserglow 0.4s ease-out alternate 2;
+}
 
-        @keyframes laserGlow {
-            0% { border-color: #00ff00; box-shadow: 0 0 10px #00ff00; }
-            100% { border-color: #ffffff; box-shadow: 0 0 50px #ffffff, inset 0 0 20px #00ff00; }
-        }
+@keyframes laserglow {
+0% { border-color: #00ff00; box-shadow: 0 0 10px #00ff00; }
+100% { border-color: #ffffff; box-shadow: 0 0 50px #ffffff, inset 0 0 20px #00ff00; }
+}
 
-        .matrix-images-list {
-            display: flex;
-            flex-direction: column;
-            gap: 25px;
-            width: 100%;
-            margin-bottom: 25px;
-        }
+.matrix-images-list {
+display: flex;
+flex-direction: column;
+gap: 25px;
+width: 100%;
+margin-bottom: 25px;
+}
 
-        .image-card {
-            border: 1px solid #00ff00;
-            background-color: rgba(5, 5, 5, 0.9);
-            padding: 12px;
-            text-align: center;
-        }
+.image-card {
+border: 1px solid #00ff00;
+background-color: rgba(5, 5, 5, 0.9);
+padding: 12px;
+text-align: center;
+}
 
-        .image-card img {
-            width: 100%;
-            height: auto;
-            display: block;
-            margin-bottom: 10px;
-            object-fit: contain;
-            border: 1px solid rgba(0, 255, 0, 0.3);
-        }
+.image-card img {
+width: 100%;
+height: auto;
+display: block;
+margin-bottom: 10px;
+object-fit: contain;
+border: 1px solid rgba(0, 255, 0, 0.3);
+}
 
-        .image-card span {
-            font-size: 11px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: #00ff00;
-            display: block;
-            margin-top: 5px;
-        }
+.image-card span {
+font-size: 11px;
+letter-spacing: 2px;
+text-transform: uppercase;
+color: #00ff00;
+display: block;
+margin-top: 5px;
+}
 
-        .system-matrix {
-            font-size: 11px;
-            line-height: 1.5;
-            opacity: 0.8;
-            border-top: 1px solid rgba(0, 255, 0, 0.3);
-            padding-top: 10px;
-            margin-top: 10px;
-        }
+.system-matrix {
+font-size: 11px;
+line-height: 1.5;
+opacity: 0.8;
+border-top: 1px solid rgba(0, 255, 0, 0.3);
+padding-top: 10px;
+margin-top: 10px;
+}
 .arg-kortti {
-    width: 320px;
-    height: 320px;
-    perspective: 1000px;
-    display: inline-block;
-    margin: 15px;
-    cursor: pointer;
-    vertical-align: top;
-    position: relative;
+width: 320px;
+height: 320px;
+perspective: 1000px;
+display: inline-block;
+margin: 15px;
+cursor: pointer;
+vertical-align: top;
+position: relative;
 }
 .kortti-runko {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    transform-style: preserve-3d;
-    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+position: relative;
+width: 100%;
+height: 100%;
+transform-style: preserve-3d;
+transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .kortti-kuva, .kortti-teksti {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
-    border-radius: 4px;
-    overflow: hidden;
+position: absolute;
+width: 100%;
+height: 100%;
+-webkit-backface-visibility: hidden;
+backface-visibility: hidden;
+border-radius: 4px;
+overflow: hidden;
 }
 .kortti-kuva img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+width: 100%;
+height: 100%;
+object-fit: cover;
 }
 .kortti-otsikko {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    background: rgba(0,0,0,0.8);
-    color: #00ff00;
-    font-family: monospace;
-    padding: 8px;
-    text-align: center;
+position: absolute;
+bottom: 0;
+width: 100%;
+background: rgba(0,0,0,0.8);
+color: #00ff00;
+font-family: monospace;
+padding: 8px;
+text-align: center;
 }
 .kortti-teksti {
-    padding: 20px;
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow-y: auto;
-    font-family: monospace;
-    font-size: 0.85rem;
-    line-height: 1.4;
-    pointer-events: none; /* Estää tekstin lukitsemasta klikkausta */
+padding: 20px;
+box-sizing: border-box;
+display: flex;
+align-items: center;
+justify-content: center;
+overflow-y: auto;
+font-family: monospace;
+font-size: 0.85rem;
+line-height: 1.4;
+pointer-events: none; /* estää tekstin lukitsemasta klikkausta */
 }
 
-/* PYÖRÄHDYKSET JOTKA KÄYNNISTYVÄT KLIKKAUKSESTA */
-.flippi-180 .kortti-teksti { transform: rotateY(180deg); }
-.flippi-180.aktivoitu .kortti-runko { transform: rotateY(180deg); }
+/* pyörähdykset jotka käynnistyvät klikkauksesta */
+.flippi-180 .kortti-teksti { transform: rotatey(180deg); }
+.flippi-180.aktivoitu .kortti-runko { transform: rotatey(180deg); }
 
-       
+
 .kortti-tausta {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    backface-visibility: hidden;
-    transform: rotateY(180deg);
+position: absolute;
+width: 100%;
+height: 100%;
+backface-visibility: hidden;
+transform: rotatey(180deg);
 }
 
 
-/* Tässä varmistetaan että runko pyörähtää 180 astetta, kun JavaScript iskee .aktivoitu-luokan */
+/* tässä varmistetaan että runko pyörähtää 180 astetta, kun javascript iskee .aktivoitu-luokan */
 .flippi-360.aktivoitu .kortti-runko {
-    transform: rotateY(180deg) !important;
+transform: rotatey(180deg) !important;
 }
 
 
-/* Kun aktivoitu-luokka lähtee pois, pakotetaan kortti pyörähtämään 360 asteen kautta maaliin */
+/* kun aktivoitu-luokka lähtee pois, pakotetaan kortti pyörähtämään 360 asteen kautta maaliin */
 .flippi-360:not(.aktivoitu) .kortti-runko {
-  animation: rullaa-loppuun 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+animation: rullaa-loppuun 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 @keyframes rullaa-loppuun {
-  0% { transform: rotateY(180deg); }
-  100% { transform: rotateY(360deg); }
+0% { transform: rotatey(180deg); }
+100% { transform: rotatey(360deg); }
 }
 
-/* TEEMAVÄRIT */
+/* teemavärit */
 .vihreä-teema {
-    background-color: #030a03;
-    color: #00ff00;
-    border: 1px solid #00ff00;
-    text-shadow: 0 0 5px #00ff00;
+background-color: #030a03;
+color: #00ff00;
+border: 1px solid #00ff00;
+text-shadow: 0 0 5px #00ff00;
 }
 .punainen-teema {
-    background-color: #0a0303;
-    color: #ff0000;
-    border: 1px solid #ff0000;
-    text-shadow: 0 0 5px #ff0000;
+background-color: #0a0303;
+color: #ff0000;
+border: 1px solid #ff0000;
+text-shadow: 0 0 5px #ff0000;
 }
-    .matrix-cpm-engine {
-    display: block !important;
-    position: relative !important;
-    background-color: #000000 !important;
-    border: 1px solid #00ff00 !important;
-    box-shadow: 0 0 8px #00ff00;
-    overflow: hidden !important;
-    min-height: 90px !important; /* Pakotetaan laatikolle tila, jossa tekstit voivat näkyä */
-    width: 100% !important;
+.matrix-cpm-engine {
+display: block !important;
+position: relative !important;
+background-color: #000000 !important;
+border: 1px solid #00ff00 !important;
+box-shadow: 0 0 8px #00ff00;
+overflow: hidden !important;
+min-height: 90px !important; /* pakotetaan laatikolle tila, jossa tekstit voivat näkyä */
+width: 100% !important;
 }
 
 
-/* KÄÄNTEINEN MASKI: Siirretään kuvat ruudun ulkopuolelle rikkomatta mainosscriptiä */
+/* käänteinen maski: siirretään kuvat ruudun ulkopuolelle rikkomatta mainosscriptiä */
 .matrix-cpm-engine img,
 .matrix-cpm-engine [class*="image"],
 .matrix-cpm-engine [class*="avatar"] {
-    position: absolute !important;
-    left: -9999px !important; /* Työnnetään kuva kauas vasemmalle ruudun ulkopuolelle */
-    top: -9999px !important;
+position: absolute !important;
+left: -9999px !important; /* työnnetään kuva kauas vasemmalle ruudun ulkopuolelle */
+top: -9999px !important;
 }
 
-/* Pakotetaan iframe-sisältö ja kaikki tekstit vihreiksi */
+/* pakotetaan iframe-sisältö ja kaikki tekstit vihreiksi */
 .matrix-cpm-engine div,
 .matrix-cpm-engine p,
 .matrix-cpm-engine span,
 .matrix-cpm-engine a {
-    color: #00ff00 !important;
-    font-family: monospace !important;
-    text-shadow: 0 0 5px #00ff00 !important;
-    background: transparent !important;
+color: #00ff00 !important;
+font-family: monospace !important;
+text-shadow: 0 0 5px #00ff00 !important;
+background: transparent !important;
 }
 
-    /* --- DESKTOP-KORJAUKSET ISOILLE RUUTUIHIN --- */
+/* --- desktop-korjaukset isoille ruutuihin --- */
 @media (min-width: 768px) {
-  /* Keskittää ja rajoittaa koko komentorivipäätteen leveyttä desktopilla */
-  .text-terminal {
-    max-width: 650px;
-    margin: 0 auto 20px auto !important; /* Keskittää laatikon ruudulle */
-  }
-
-  /* Rajoittaa entry-kentän pituutta, jotta se näyttää aidolta päätteeltä */
-  #user-prompt {
-    max-width: 500px;
-  }
-
-  /* Keskittää kuvakorttien alustan */
-  .matrix-images-list {
-    display: flex;
-    flex-direction: row;     /* Muuttaa kortit rinnakkain desktopilla */
-    justify-content: center; /* Keskittää kortit vaakasuunnassa */
-    align-items: center;
-    gap: 30px;               /* Antaa korteille vähän ilmaa väliin */
-    width: 100%;
-  }
-
-  /* Suurennetaan kuvakortteja automaattisesti desktop-ruudulle */
-  .arg-kortti {
-    width: 400px;            /* Nostetaan kokoa desktopilla (mobiilissa pysyy 320px) */
-    height: 400px;
-    margin: 0 auto;          /* Varmistaa keskityksen */
-  }
-}
+/* keskittää ja rajoittaa koko komentorivipäätteen leveyttä desktopilla */
+.text-terminal {
+max-width: 650px;
+margin: 0 auto 20px auto !important; /* keskittää laatikon ruudulle */
 }
 
-    </style>
+/* rajoittaa entry-kentän pituutta, jotta se näyttää aidolta päätteeltä */
+#user-prompt {
+max-width: 500px;
+}
+
+/* keskittää kuvakorttien alustan */
+.matrix-images-list {
+display: flex;
+flex-direction: row; /* muuttaa kortit rinnakkain desktopilla */
+justify-content: center; /* keskittää kortit vaakasuunnassa */
+align-items: center;
+gap: 30px; /* antaa korteille vähän ilmaa väliin */
+width: 100%;
+}
+
+/* suurennetaan kuvakortteja automaattisesti desktop-ruudulle */
+.arg-kortti {
+width: 400px; /* nostetaan kokoa desktopilla (mobiilissa pysyy 320px) */
+height: 400px;
+margin: 0 auto; /* varmistaa keskityksen */
+}
+}
+}
+
+</style>
 </head>
 <body>
 
-    <!-- INTEGRITU MATRIX CANVAS TAUSTAJÄRJESTELMÄ -->
-    <canvas id="matrixCanvas" style="position: absolute; top: 0; left: 0; width: 100%; z-index: -1; pointer-events: none;"></canvas>
+<!-- integritu matrix canvas taustajärjestelmä -->
+<canvas id="matrixcanvas" style="position: absolute; top: 0; left: 0; width: 100%; z-index: -1; pointer-events: none;"></canvas>
 
-    <div class="main-container">
-       
-        <div class="spiral-container">
-            <div class="decoy-countdown" id="timer-display">96:00:00</div>
-        </div>
-        <div class="matrix-cpm-engine">
+<div class="main-container">
+
+<div class="spiral-container">
+<div class="decoy-countdown" id="timer-display">96:00:00</div>
+</div>
+<div class="matrix-cpm-engine">
 
 <div id="frame" style="width: 300px;margin: auto;z-index: 99998;height: auto">
-          <iframe data-aa='2458381' src='//ad.a-ads.com/2458381/?size=300x250&background_color=000000&title_color=00FF00&title_hover_color=00FF00&text_color=00ff00&link_hover_color=00FF00'
-                            style='border:0; padding:0; width:300px; height:250px; overflow:hidden;display: block;margin: auto'></iframe>
-        </div>
-
-
-   <script async="async" data-cfasync="false" src="https://profitableratecpmnetwork.com"></script>
-  <div id="container-3d7e72a2cc65dd43ecd5a5135c8b1dfc"></div>
- 
-
-        </div>
-       
-        <div class="text-terminal">
-            <div class="log-header">// UNLOCKED SYSTEM ENGINE DATA LOGS</div>
-           <div>Input: Ready to intercept query. (Type 'popcorn' to initialize correct matrix engine logs)</div>
-         <div id="output-log-content">Subject: "ENSGAME?" // Trophies In the Shadows//</div>
-        </div>          
-        </div>  
-
-        <div class="input-terminal">
-            <span class="input-prompt">&gt;</span>
-            <input type="text" id="user-prompt" class="prompt-input" placeholder="Enter keyword or query..." autofocus autocomplete="off">
-        </div>
-
-
-        <div id="secret-data-box">
-            ⚡ CORE ACCESS GRANTED: UNSEALED CORE KEY DETECTED - COORDINATES OPENED⚡
-        </div>
-
-        <div class="matrix-images-list">
-            <div class="arg-kortti flippi-180" onclick="this.classList.toggle('aktivoitu')">
-    <div class="kortti-runko">
-        <div class="kortti-kuva">
-            <img src="img1.jpg" alt="Intro">
-            <div class="kortti-otsikko">Chapter 1 // THE NETWORK</div>
-        </div>
-        <div class="kortti-teksti vihreä-teema">
-            <p>2. Honey, Time to get popcorns now and enjoy the multiple art combining a movie, theatre, a music concert and a couple shades of a museum as well as trueblooded presentation of textgasm – Unfortunately, I cannot sit by your side to see how you react, but I am close by, very close...</p>
-        </div>
-    </div>
+<iframe data-aa='2458381' src='//ad.a-ads.com/2458381/?size=300x250&background_color=000000&title_color=00ff00&title_hover_color=00ff00&text_color=00ff00&link_hover_color=00ff00'
+style='border:0; padding:0; width:300px; height:250px; overflow:hidden;display: block;margin: auto'></iframe>
 </div>
 
-            <div class="image-card">
-                <img src="img2.jpg" alt="Digital museum">
-                <span>CHAPTER II // DIGITAL MUSEUM</span>
-            </div>
-            <div class="image-card">
-                <img src="img3.jpg" alt="Einstein Dilation">
-                <span>CHAPTER III // EINSTEIN DILATION </span>
-           </div>
-            <div class="arg-kortti flippi-360" onclick="pyorahdytakortti(this)">
-    <div class="kortti-runko">
-        <div class="kortti-kuva">
-                <img src="img4.jpg" alt="75 secrets">              
-                <div class="kortti-otsikko">CHAPTER IV // 75 SECRETS RECEIPE</div>
-            </div>
-            <div class="kortti-tausta">
 
-               <p>15. Big businesses are only seeing profit margin without intention to take a risk, or get the recipe for small price. This I was counting on, it could be killer margin. But, they just wanted to buy the recipe. Im not a fool, I know its worth 100 times their offer, at least. I designed the choux with pure intention to license it to exactly this one company, because here, premium choux that is possible to store as a frozen product, is missing. There are average choux in freezer but nothing premium. 30. P.S.5 There are hidden messages of different types here, many of them - I planted 75. 31 easy to find, 29 needs work and 15 needs a map, flashlight and a shovel. </p>
+<script async="async" data-cfasync="false" src="https://profitableratecpmnetwork.com"></script>
+<div id="container-3d7e72a2cc65dd43ecd5a5135c8b1dfc"></div>
+
 
 </div>
-                </div>
-           
+
+<div class="text-terminal">
+<div class="log-header">// unlocked system engine data logs</div>
+<div>input: ready to intercept query. (type 'popcorn' to initialize correct matrix engine logs)</div>
+<div id="output-log-content">subject: "ensgame?" // trophies in the shadows//</div>
 </div>
-               
-            <div class="arg-kortti flippi-360" onclick="pyorahdytakortti(this)">
-    <div class="kortti-runko">
-        <!-- Kortin etupuoli -->
-        <div class="kortti-kuva">
-            <img src="img5.jpg" alt="Choices, Choux, Million Euro Choux, Big businesses, Profit, profit margin, shares, recipe for small price, 75 recipes secret">
-            <div class="kortti-otsikko">CHAPTER V // TIME TRAVEL</div>
-        </div>
-        <!-- Kortin takapuoli (teksti) -->
-        <div class="kortti-tausta">
-         
-           <p>3. I want you to know that I didn't come to the internet looking for some empty-headed blonde or superficial beauty. I came to find a real spouse, an equal mind, and my best friend - someone that my soul sings in tune, head reaches the frequency and heart beats in unison. That is why your sharp intelligence and pragmatic pride on Saturday completely melted my heart. That was the last emotional rollercoaster before the explosion, despite what I know.</p>
-        </div>
-    </div>
 </div>
 
-           
-            <div class="arg-kortti flippi-360" onclick="pyorahdytakortti(this)">
-    <div class="kortti-runko">
-        <!-- Kortin etupuoli -->
-        <div class="kortti-kuva">
-            <img src="img6.jpg" alt="Energy, Games, puzzles, how to chemistry">
-            <div class="kortti-otsikko">CHAPTER VI // ENERGY </div>
-        </div>
-        <!-- Kortin takapuoli (teksti) -->
-        <div class="kortti-tausta">
-         
-           <p> 19. I do make music with analog synthesizers. They have this beautiful feature that when two identical instruments are placed side by side, they never sound exactly the same. Their internal vibration and sound resonates and changes constantly – it is not stable, it is intermittent and unpredictable. That’s what makes them unique, alive, and beautiful. And there is already so much of that same alive, analog beauty between us – despite this chess/poker/boxing game and the shields we put up. All is down. No more. No more. No more. 32. P.S.7 Coordinates;
+<div class="input-terminal">
+<span class="input-prompt">&gt;</span>
+<input type="text" id="user-prompt" class="prompt-input" placeholder="enter keyword or query..." autofocus autocomplete="off">
+</div>
 
-33. P.S.8 There are decrypting keys (7) available for this message, answer correctly and you find 4 of them from the past. 1 is a Master key that opens half ot the locks, and 2 keys are locked inside the Master key.
 
-34. P.S.9  You don't have to worry about it! Even for Albert Einstein with modern tools+ it would take 40-96 hours to solve it.    </p>
-        </div>
-    </div>
-            </div>
-            <div class="image-card">
-                <img src="img7.jpg" alt="Tips For Game">
-                <span>CHAPTER VII // BREADCRUMBS ON THE WAY </span>
-            </div>
-            <div class="arg-kortti flippi-360" onclick="pyorahdytakortti(this)">
-    <div class="kortti-runko">
-        <!-- Kortin etupuoli -->
-        <div class="kortti-kuva">
-            <img src="img8.jpg" AKT="The prizes, rewards, treasure">
-            <div class="kortti-otsikko">CHAPTER VIII // THE CASE </div>
-        </div>
-        <!-- Kortin takapuoli (teksti) -->
-        <div class="kortti-tausta">
-         
-           <p>October 9th 2026.
+<div id="secret-data-box">
+⚡ core access granted: unsealed core key detected - coordinates opened⚡
+</div>
 
-Prizes in the shadows.
-Total of 75 of them, sent from the future. Ghost says a signal of Intelligence, Determination and a Sharp mind, will open them for you.
-Lets see what you are made of!    
-If you can get through the analyysin and roll until you find even a single one solution; I congratulate you and open Ghostaigne! It's not easy, not easy at all, but only place where you can get the answers out is this prompt field on this one single page
-
-Rules are simple; Images are tips, text is tip, page is the map and AI is your shovel; make your cocktail ;) </p>
-        </div>
-    </div>
-            </div>
-            <div class="arg-kortti flippi-360" onclick="pyorahdytakortti(this)">
-    <div class="kortti-runko">
-        <!-- Kortin etupuoli -->
-        <div class="kortti-kuva">
-            <img src="img9.jpg" alt="Sierra On-Line Parser Games Quest Series - Mechanics of Ghostance Game, nutshellinga">
-            <div class="kortti-otsikko">CHAPTER IX // TECHNICAL NUTSHELL </div>
-        </div>
-        <!-- Kortin takapuoli (teksti) -->
-        <div class="kortti-tausta">
-           <p> October 20th 2026. Those of you guys and girls who remember Sierra's Space Quest, Police Quest or King's Quest series or even Leisure Suit Larry, you have an advantage here at Ghostance; Inspiration for the mechanics of this cryptohunt comes exactly from there, from the past. I wanted to bring that same feelingt
-                to 2026, that is why Time Travel is a nice thing ;) And I would like you to remember how Tough these games were now and then. That is important to remember, so that frustration does not overcome you! Everything is solvable. And I want these cryptos to Remind you of having those game discs and packages with all kind of nice stuff, and how it felt when you pushed that one disc in and forgot about the dinner! The cryptos that you will eventually get open, they are trophies and memorials, not only assets. </p>
-        </div>
-    </div>
+<div class="matrix-images-list">
+<div class="arg-kortti flippi-180" onclick="this.classlist.toggle('aktivoitu')">
+<div class="kortti-runko">
+<div class="kortti-kuva">
+<img src="img1.jpg" alt="intro">
+<div class="kortti-otsikko">chapter 1 // the network</div>
+</div>
+<div class="kortti-teksti vihreä-teema">
+<p>2. honey, time to get popcorns now and enjoy the multiple art combining a movie, theatre, a music concert and a couple shades of a museum as well as trueblooded presentation of textgasm – unfortunately, i cannot sit by your side to see how you react, but i am close by, very close...</p>
+</div>
+</div>
 </div>
 
 <div class="image-card">
-    <img src="img10.jpg" alt="Chapter 10 // Technical NUTSHELLING, baking the tips -Formula of the timelines">
-    <span>CHAPTER X // BAKING THE BREADCRUMBS </span>
+<img src="img2.jpg" alt="digital museum">
+<span>chapter ii // digital museum</span>
+</div>
+<div class="image-card">
+<img src="img3.jpg" alt="einstein dilation">
+<span>chapter iii // einstein dilation </span>
+</div>
+<div class="arg-kortti flippi-360" onclick="pyorahdytakortti(this)">
+<div class="kortti-runko">
+<div class="kortti-kuva">
+<img src="img4.jpg" alt="75 secrets">
+<div class="kortti-otsikko">chapter iv // 75 secrets receipe</div>
+</div>
+<div class="kortti-tausta">
+
+<p>15. big businesses are only seeing profit margin without intention to take a risk, or get the recipe for small price. this i was counting on, it could be killer margin. but, they just wanted to buy the recipe. im not a fool, i know its worth 100 times their offer, at least. i designed the choux with pure intention to license it to exactly this one company, because here, premium choux that is possible to store as a frozen product, is missing. there are average choux in freezer but nothing premium. 30. p.s.5 there are hidden messages of different types here, many of them - i planted 75. 31 easy to find, 29 needs work and 15 needs a map, flashlight and a shovel. </p>
+
+</div>
+</div>
+
+</div>
+
+<div class="arg-kortti flippi-360" onclick="pyorahdytakortti(this)">
+<div class="kortti-runko">
+<!-- kortin etupuoli -->
+<div class="kortti-kuva">
+<img src="img5.jpg" alt="choices, choux, million euro choux, big businesses, profit, profit margin, shares, recipe for small price, 75 recipes secret">
+<div class="kortti-otsikko">chapter v // time travel</div>
+</div>
+<!-- kortin takapuoli (teksti) -->
+<div class="kortti-tausta">
+
+<p>3. i want you to know that i didn't come to the internet looking for some empty-headed blonde or superficial beauty. i came to find a real spouse, an equal mind, and my best friend - someone that my soul sings in tune, head reaches the frequency and heart beats in unison. that is why your sharp intelligence and pragmatic pride on saturday completely melted my heart. that was the last emotional rollercoaster before the explosion, despite what i know.</p>
+</div>
+</div>
+</div>
+
+
+<div class="arg-kortti flippi-360" onclick="pyorahdytakortti(this)">
+<div class="kortti-runko">
+<!-- kortin etupuoli -->
+<div class="kortti-kuva">
+<img src="img6.jpg" alt="energy, games, puzzles, how to chemistry">
+<div class="kortti-otsikko">chapter vi // energy </div>
+</div>
+<!-- kortin takapuoli (teksti) -->
+<div class="kortti-tausta">
+
+<p> 19. i do make music with analog synthesizers. they have this beautiful feature that when two identical instruments are placed side by side, they never sound exactly the same. their internal vibration and sound resonates and changes constantly – it is not stable, it is intermittent and unpredictable. that’s what makes them unique, alive, and beautiful. and there is already so much of that same alive, analog beauty between us – despite this chess/poker/boxing game and the shields we put up. all is down. no more. no more. no more. 32. p.s.7 coordinates;
+
+33. p.s.8 there are decrypting keys (7) available for this message, answer correctly and you find 4 of them from the past. 1 is a master key that opens half ot the locks, and 2 keys are locked inside the master key.
+
+34. p.s.9 you don't have to worry about it! even for albert einstein with modern tools+ it would take 40-96 hours to solve it. </p>
+</div>
+</div>
+</div>
+<div class="image-card">
+<img src="img7.jpg" alt="tips for game">
+<span>chapter vii // breadcrumbs on the way </span>
+</div>
+<div class="arg-kortti flippi-360" onclick="pyorahdytakortti(this)">
+<div class="kortti-runko">
+<!-- kortin etupuoli -->
+<div class="kortti-kuva">
+<img src="img8.jpg" akt="the prizes, rewards, treasure">
+<div class="kortti-otsikko">chapter viii // the case </div>
+</div>
+<!-- kortin takapuoli (teksti) -->
+<div class="kortti-tausta">
+
+<p>october 9th 2026.
+
+prizes in the shadows.
+total of 75 of them, sent from the future. ghost says a signal of intelligence, determination and a sharp mind, will open them for you.
+lets see what you are made of!
+if you can get through the analyysin and roll until you find even a single one solution; i congratulate you and open ghostaigne! it's not easy, not easy at all, but only place where you can get the answers out is this prompt field on this one single page
+
+rules are simple; images are tips, text is tip, page is the map and ai is your shovel; make your cocktail ;) </p>
+</div>
+</div>
+</div>
+<div class="arg-kortti flippi-360" onclick="pyorahdytakortti(this)">
+<div class="kortti-runko">
+<!-- kortin etupuoli -->
+<div class="kortti-kuva">
+<img src="img9.jpg" alt="sierra on-line parser games quest series - mechanics of ghostance game, nutshellinga">
+<div class="kortti-otsikko">chapter ix // technical nutshell </div>
+</div>
+<!-- kortin takapuoli (teksti) -->
+<div class="kortti-tausta">
+<p> october 20th 2026. those of you guys and girls who remember sierra's space quest, police quest or king's quest series or even leisure suit larry, you have an advantage here at ghostance; inspiration for the mechanics of this cryptohunt comes exactly from there, from the past. i wanted to bring that same feelingt
+to 2026, that is why time travel is a nice thing ;) and i would like you to remember how tough these games were now and then. that is important to remember, so that frustration does not overcome you! everything is solvable. and i want these cryptos to remind you of having those game discs and packages with all kind of nice stuff, and how it felt when you pushed that one disc in and forgot about the dinner! the cryptos that you will eventually get open, they are trophies and memorials, not only assets. </p>
+</div>
+</div>
+</div>
+
+<div class="image-card">
+<img src="img10.jpg" alt="chapter 10 // technical nutshelling, baking the tips -formula of the timelines">
+<span>chapter x // baking the breadcrumbs </span>
 </div>
 
 <div class="arg-kortti flippi-360" onclick="pyorahdytakorttia(this)">
-    <div class="kortti-runko">
-        <!-- Kortin etupuoli -->
-        <div class="kortti-kuva">
-            <img src="img11.jpg" alt="ANALOG OF CELLA, History, Architecture">
-            <div class="kortti-otsikko">CHAPTER XI // ANALOG OF THE CELLA</div>
-        </div>
-       
-        <!-- Kortin takapuoli -->
-        <div class="kortti-tausta">
-            <p>9. My marriage ended in divorce because of a narcissistic wife. I know what you talk about, and thats why I sensed it. Same time came Covid, which completely destroyed my business, driving it into bankruptcy solely because of the pandemic. It left me with massive debts that I am still paying off to this day, and now when I needed, I tried to negotiate a payment-free month for my debts, but I couldn't get it. And more to come...</p>
-        </div>
-    </div>
+<div class="kortti-runko">
+<!-- kortin etupuoli -->
+<div class="kortti-kuva">
+<img src="img11.jpg" alt="analog of cella, history, architecture">
+<div class="kortti-otsikko">chapter xi // analog of the cella</div>
 </div>
 
-<div class="arg-kortti flippi-180" onclick="this.classList.toggle('aktivoitu')">
-    <div class="kortti-runko">
-        <div class="kortti-kuva">
-            <img src="img12.jpg" alt="Transforming, chemistry">
-            <div class="kortti-otsikko">Chapter XII // Transforming </div>
-        </div>
-        <div class="kortti-teksti vihreä-teema">
-            <p> 6. And I know you have been testing me just as much as I have been testing you, Honey. I understand completely why you did it, and I am not even offended, even though you hurt me with your Ice Queen mode. I notice the patterns, and I understand the depth of this connection. I appreciate your attempt to crush me and my arguments, but you know what? You chose so wrong man for this testing, and you will understand why very soon. That’s why I am going completely All In right now, so let's see, are you a woman of your words?
+<!-- kortin takapuoli -->
+<div class="kortti-tausta">
+<p>9. my marriage ended in divorce because of a narcissistic wife. i know what you talk about, and thats why i sensed it. same time came covid, which completely destroyed my business, driving it into bankruptcy solely because of the pandemic. it left me with massive debts that i am still paying off to this day, and now when i needed, i tried to negotiate a payment-free month for my debts, but i couldn't get it. and more to come...</p>
+</div>
+</div>
+</div>
 
-35. P.S.10. C4 E4G4m ; z0.5 B00  ;
+<div class="arg-kortti flippi-180" onclick="this.classlist.toggle('aktivoitu')">
+<div class="kortti-runko">
+<div class="kortti-kuva">
+<img src="img12.jpg" alt="transforming, chemistry">
+<div class="kortti-otsikko">chapter xii // transforming </div>
+</div>
+<div class="kortti-teksti vihreä-teema">
+<p> 6. and i know you have been testing me just as much as i have been testing you, honey. i understand completely why you did it, and i am not even offended, even though you hurt me with your ice queen mode. i notice the patterns, and i understand the depth of this connection. i appreciate your attempt to crush me and my arguments, but you know what? you chose so wrong man for this testing, and you will understand why very soon. that’s why i am going completely all in right now, so let's see, are you a woman of your words?
 
-36. P.S.11. ROI94
+35. p.s.10. c4 e4g4m ; z0.5 b00 ;
 
-37. P.S.12. A+B = Boredom Neutralizer when needed...  </p>
-        </div>
-    </div>
+36. p.s.11. roi94
+
+37. p.s.12. a+b = boredom neutralizer when needed... </p>
+</div>
+</div>
 </div>
 
 
-        <div class="system-matrix">
-            <p>// SYSTEM ENGINE TELEMETRY</p>
-            <p>484-SYSTEM telemetry logs verified. Quantitative systems validation running real-time diagnostics on localized distributed network directories.</p>
-        </div>
-    </div>
-
-    <script>
-        window.onkeydown = function(e) {
-            if(e.ctrlKey && e.keyCode == 85) return false;
-        };
-
-        let flashColor = 'rgba(0, 0, 0, 0)';
-        let flashTimer = 0;
-        const TRIGGER_WORDS = ["CORE", "KEY", "UNSEALED", "POPCORN"];
-        const myGhostID = "GHOST_94";
-
-const aesFraktaaliKirjasto = [
-            { salattuTeksti: "U2FsdGVkX1+U80eIic767W4GidS2w9p06+N9XqBvO6IWhCAs0S9ZisV7CqfVbE99Osh7nE3Nl8q20TidXm/Q8+oatp5wZ1mN67gNfI8f8Bw=" },
-            { salattuTeksti: "U2FsdGVkX18mNIn83qV1V6pXbYF5B/Yp3N6Xp3mN48qYpXbYF5B/Yp3N6Xp3mN48qYpXbYF5B/Yp3N6Xp3mN4U2FsdGVkX19vGvE4X03D16qYpXbYF5B/Yp3N6Xp3mN4=" }
-        ];
-
-        // Base64 tietokanta
-        const encryptedDatabase = {
-       
-
-          "dGV4dGdhc20=": "aHR0cHM6Ly9wdW1wLmZ1bi9jb2luL0c0WHJHNzNlS1N3NGVxblFId1hldHVQTM1MUtNSFATE1wUk1HbVlwdW1w",
-            "Y2hvdXg=": "Check Chapter 14! [12-21]", "YW5hbG9n": "Check Chapter 19! [14-41]",
-            "cm9pOTQ=": "Check Chapter 33! [10-11]", "NzVzZWNyZXRz": "Check Chapter 30! [14-41]",
-            "cHJhdmRh": "Check Chapter 24! [14-41]", "aG9sYQ==": "Master Ghost is watching you!",
-            "aGVscA==": "You have to ask, ask from the right places!", "bGluaw==": "Not an organic link between human and a bot",
-            "Y29weXBhc3Rl": "Not a way to bake anything tasty!", "cHV6emxl": "Figure it out, hmh?",
-            "bWF0aA==": "Pythagoras would tell hell yes! [14-41]", "bWF0aGVtYXRpY3M=": "Pythagoras would tell hell yes! [14-41]",
-            "c2Vv": "Would you like to have a glass of toxiwesome drink? ;)", "Y3Jhd2xlcg==": "BOO!",
-            "c2VycA==": "I am Watching YOU!", "YmFja2xpbms=": "Error 404",
-            "Y29kZQ==": "Da Vinci was a master of it, are you? ;)", "aGFjaw==": "Check the mirror, come on???",
-            "d2hvaXM=": "I am the Master Ghost, something else?", "bWV0YWRhdGE=": "Are you sure? Need a shovel? Drill? Dynamite?",
-            "c291cmNl": "That is what you have to figure out!",
-            "Y2hhcHRlciAz": "Released in a flash, stay tuned and find the tips!", "bWFw": "Can be found, have to look closely!",
-            "dHJvcGh5": "Unlimited glory and other riches!", "cmV3YXJk": "Unlimited glory and other riches!",
-            "cHJpemU=": "Unlimited glory and other riches!", "d2lu": "Unlimited glory and other riches!",
-            "d2lubmVy": "Unlimited glory and other riches!", "dGltZQ==": "That's the time Einstein with modern tools would need to solve it!",
-            "Y2xvY2s=": "That's the time Einstein with modern tools would need to solve it!",
-            "OTZob3Vycw==": "That's the time Einstein with modern tools would need to solve it!",
-            "ZWluc3RlaW4=": "There is a way to ask him help you ;)", "ZT1tYzI=": "Use Chat GPT plus Text Plus Images = Opens.",
-            "YWxsIGlu": "Thats how the Ghost plays.", "c2hvdmU=": "Ask Einstein.",
-"Y2FsbA==": "Ghost is ghosting you!", "aGVsbG8=": "Welcome to the ARG you have never witnessed before! It took over 10 months to build something unique, and you are now part of it, aren't you? ;) Happy solving!",
-"Z29vZCBkYXk=": "It is a good day indeed, BOO!", "aG1n": "Figure it out, hmh?",
-"cG9udGlja2E=": "Finnish moonshine and Ghost's energy drink",
-    "YmVoZXZlIGdob3N0bHk=": "Real B00ing, way to understand",
-    "YmVoYXZlIGdob3N0bHk=": "English version, exclusiveöt to British",
-    "ZmluaGVy": "Matrix code part, Mark it down!",
-    "cm9pOTQ=": "Mathematical aspect how Ghost plays",
-    "cm85NA==": "Matrix code part - piece of a puzzle",
-    "bWlsbGlvbi1ldXJvLWNob3V4": "Product that you have to Google about - Matrix part of Time Travel",
-    "Y2hvdXg=": "Metafora for hard work, pays in time!",
-    "ZW1wdHktaGVhZGVkIGJsb25kZQ==": "This is A bot",
-    "YmxvbmRl": "Matrix part, opposition of shadow",
-    "ZW1wdHktaGVhZGVk": "Check Chapter 3 [12 04]",
-    "dGV4dGdhc20=": "Presentation that leaves you stunned, a textual formula of matrix code.",
-    "dGltZSB0byBnZXQgcG9wY29ybnM=": "a moment when you can expect something to happen.",
-    "ZGF0YSBtYXRyaXggZW5naW5l": "The game itself, use Google.",
-    "Z2hvc3Q5NA==": "The Master Architect - The Final antagonist",
-    "Z2hvc3RhbmNl": "Ghost resistance thst you are proudly part of?",
-    "Z2hvc3RhbmNlOTQ=": "Matrix codd part, Mark it down!",
-    "bWF0cml4IGVuZ2luZSBsb2dz": "The real pathway to opened riches.",
-    "cHN5Y2hvbG9naWNhbCBhaWtpZG8=": "The real test, whether you can beat the system",
-    "ZW5zZ2FtZQ==": "The suljettu, but whom?",
-    "ZWluc3RlaW4=": "One of your dedicated helpers",
-    "cHl0aGFnb3Jhcw==": "He helps you when you feel you Got stuck.",
-    "dGltZSBkaWxhdGlvbg==": "The main rule",
-    "Z2hvc3RhaWduZQ==": "Green toxiwesome drink that needs ghostly behavior.",
-    "Z2hvc3QgZHJpbms=": "Branded matrix liquour.",
-    "dG94aXdlc29tZQ==": "Something insanely cool but also bit dangerous.",
-    "dG94aXhlc29tZSBkcmluaw==": "Ghostaigne, Ponticka, Ghost energy drink.",
-    "Z2hvc3RsdXRpb24=": "Shadow behind the graphics, part of the whole matrix code.",
-    "YmxvY2trYWxpbg==": "Refer to Google",
-    "YmxvZWtzY2hpbg==": "Blockchain, after couple toxiwesome drinks",
-    "d2hpeGggd2F5": "Refer to Google.",
-    "d2hpeGggd2F5IGdv": "Google or AI?",
-    "cmV3YXJkIGNoYW5nZXNz": "Part of matrix code, explaining that Direct answers dont count.",
-    "dGhlIG1hdHJpeCBzb2x1dGlvbg==": "When you get the Direct link to crypto coin",
-    "Y2hhcHRlciAzMw==": "The Matrix Solution",
-    "Y2hhcHRlciA0": "75 Secrets",
-    "Y2hhcHRlciAz": "Time Dilation",
-    "Y2hhcHRlciAy": "Digital Museum",
-    "Y2hhcHRlciAx": "The Network",
-    "Y2hhcHRlciA1": "Time Travel, your best tool.",
-    "Y2hhcHRlciA2": "Energy",
-    "Y2hhcHRlciA3": "All the tips you need",
-    "Y2hhcHRlciA4": "The Prize, the hidden gems inside the case",
-    "OTYgaG91cnM=": "Einstein needs this time to solve the Matriz code",
-    "OTU6NTk6NDE=": "refer to Einstein and Google",
-    "Y29vcmRpaW5hdGVzIGZvciByaWNoZXM=": "Coordinates for riches",
-    "Y2hhdCBncHQgbWlnaHQgaGl0IGhlbHA=": "One of your tools to beat the system",
-    "dHJlYXN1cmVzIGFyZSBoaWRlbiBoaWRlbg==": "Part of Matrix code",
-    "YW5heXlzc2lu": "Analyze, analyze thoroughly.",
-    "a2V5IGlzIHRoZSBzZW5zZQ==": "The evolution of solving the problem",
-    "dG94aWEgdGFzdGUgZHJpbms=": "Anything Ghost might like ;)",
-    "dG94aWEgdGFzdGUgbmVvcA==": "Ghost energy drink",
-"cGhp": "Check img10.jpg",
-"MS42MTg=": "Check img10.jpg",
-"bWlycm9y": "Will become handy with some words.",
-"bW9uYSBsaXNh": "Neither one found here, but a very good hunch! ;)",
-"dml0cnV2aWFuIG1hbg==": "Neither one found here, but a very good hunch! ;)",
+<div class="system-matrix">
+<p>// system engine telemetry</p>
+<p>484-system telemetry logs verified. quantitative systems validation running real-time diagnostics on localized distributed network directories.</p>
+</div>
+</div>
+
+<script>
+window.onkeydown = function(e) {
+if(e.ctrlkey && e.keycode == 85) return false;
+};
+
+let flashcolor = 'rgba(0, 0, 0, 0)';
+let flashtimer = 0;
+const trigger_words = ["core", "key", "unsealed", "popcorn"];
+const myghostid = "ghost_94";
+
+const aesfraktaalikirjasto = [
+{ salattuteksti: "u2fsdgvkx1+u80eiic767w4gids2w9p06+n9xqbvo6iwhcas0s9zisv7cqfvbe99osh7ne3nl8q20tidxm/q8+oatp5wz1mn67gnfi8f8bw=" },
+{ salattuteksti: "u2fsdgvkx18mnin83qv1v6pxbyf5b/yp3n6xp3mn48qypxbyf5b/yp3n6xp3mn48qypxbyf5b/yp3n6xp3mn4u2fsdgvkx19vgve4x03d16qypxbyf5b/yp3n6xp3mn4=" }
+];
+
+// base64 tietokanta
+const encrypteddatabase = {
+
+
+"dgv4dgdhc20=": "ahr0chm6ly9wdw1wlmz1bi9jb2lul0c0whjhnznls1n3ngvxblfid1hldhvqtm1mutnsfate1wuk1hbvlwdw1w",
+"y2hvdxg=": "check chapter 14! [12-21]", "yw5hbg9n": "check chapter 19! [14-41]",
+"cm9potq=": "check chapter 33! [10-11]", "nzvzzwnyzxrz": "check chapter 30! [14-41]",
+"chjhdmrh": "check chapter 24! [14-41]", "ag9syq==": "master ghost is watching you!",
+"agvsca==": "you have to ask, ask from the right places!", "bgluaw==": "not an organic link between human and a bot",
+"y29wexbhc3rl": "not a way to bake anything tasty!", "chv6emxl": "figure it out, hmh?",
+"bwf0aa==": "pythagoras would tell hell yes! [14-41]", "bwf0agvtyxrpy3m=": "pythagoras would tell hell yes! [14-41]",
+"c2vv": "would you like to have a glass of toxiwesome drink? ;)", "y3jhd2xlcg==": "boo!",
+"c2vyca==": "i am watching you!", "ymfja2xpbms=": "error 404",
+"y29kzq==": "da vinci was a master of it, are you? ;)", "agfjaw==": "check the mirror, come on???",
+"d2hvaxm=": "i am the master ghost, something else?", "bwv0ywrhdge=": "are you sure? need a shovel? drill? dynamite?",
+"c291cmnl": "that is what you have to figure out!",
+"y2hhchrlciaz": "released in a flash, stay tuned and find the tips!", "bwfw": "can be found, have to look closely!",
+"dhjvcgh5": "unlimited glory and other riches!", "cmv3yxjk": "unlimited glory and other riches!",
+"chjpemu=": "unlimited glory and other riches!", "d2lu": "unlimited glory and other riches!",
+"d2lubmvy": "unlimited glory and other riches!", "dgltzq==": "that's the time einstein with modern tools would need to solve it!",
+"y2xvy2s=": "that's the time einstein with modern tools would need to solve it!",
+"otzob3vycw==": "that's the time einstein with modern tools would need to solve it!",
+"zwluc3rlaw4=": "there is a way to ask him help you ;)", "zt1tyzi=": "use chat gpt plus text plus images = opens.",
+"ywxsiglu": "thats how the ghost plays.", "c2hvdmu=": "ask einstein.",
+"y2fsba==": "ghost is ghosting you!", "agvsbg8=": "welcome to the arg you have never witnessed before! it took over 10 months to build something unique, and you are now part of it, aren't you? ;) happy solving!",
+"z29vzcbkyxk=": "it is a good day indeed, boo!", "ag1n": "figure it out, hmh?",
+"cg9udglja2e=": "finnish moonshine and ghost's energy drink",
+"ymvozxzligdob3n0bhk=": "real b00ing, way to understand",
+"ymvoyxzligdob3n0bhk=": "english version, exclusiveöt to british",
+"zmluagvy": "matrix code part, mark it down!",
+"cm9potq=": "mathematical aspect how ghost plays",
+"cm85na==": "matrix code part - piece of a puzzle",
+"bwlsbglvbi1ldxjvlwnob3v4": "product that you have to google about - matrix part of time travel",
+"y2hvdxg=": "metafora for hard work, pays in time!",
+"zw1wdhktagvhzgvkigjsb25kzq==": "this is a bot",
+"ymxvbmrl": "matrix part, opposition of shadow",
+"zw1wdhktagvhzgvk": "check chapter 3 [12 04]",
+"dgv4dgdhc20=": "presentation that leaves you stunned, a textual formula of matrix code.",
+"dgltzsb0bybnzxqgcg9wy29ybnm=": "a moment when you can expect something to happen.",
+"zgf0ysbtyxryaxggzw5naw5l": "the game itself, use google.",
+"z2hvc3q5na==": "the master architect - the final antagonist",
+"z2hvc3rhbmnl": "ghost resistance thst you are proudly part of?",
+"z2hvc3rhbmnlotq=": "matrix codd part, mark it down!",
+"bwf0cml4igvuz2luzsbsb2dz": "the real pathway to opened riches.",
+"chn5y2hvbg9nawnhbcbhawtpzg8=": "the real test, whether you can beat the system",
+"zw5zz2ftzq==": "the suljettu, but whom?",
+"zwluc3rlaw4=": "one of your dedicated helpers",
+"chl0agfnb3jhcw==": "he helps you when you feel you got stuck.",
+"dgltzsbkawxhdglvbg==": "the main rule",
+"z2hvc3rhawduzq==": "green toxiwesome drink that needs ghostly behavior.",
+"z2hvc3qgzhjpbms=": "branded matrix liquour.",
+"dg94axdlc29tzq==": "something insanely cool but also bit dangerous.",
+"dg94axhlc29tzsbkcmluaw==": "ghostaigne, ponticka, ghost energy drink.",
+"z2hvc3rsdxrpb24=": "shadow behind the graphics, part of the whole matrix code.",
+"ymxvy2trywxpbg==": "refer to google",
+"ymxvzwtzy2hpbg==": "blockchain, after couple toxiwesome drinks",
+"d2hpegggd2f5": "refer to google.",
+"d2hpegggd2f5igdv": "google or ai?",
+"cmv3yxjkignoyw5nzxnz": "part of matrix code, explaining that direct answers dont count.",
+"dghlig1hdhjpecbzb2x1dglvbg==": "when you get the direct link to crypto coin",
+"y2hhchrlciazmw==": "the matrix solution",
+"y2hhchrlcia0": "75 secrets",
+"y2hhchrlciaz": "time dilation",
+"y2hhchrlciay": "digital museum",
+"y2hhchrlciax": "the network",
+"y2hhchrlcia1": "time travel, your best tool.",
+"y2hhchrlcia2": "energy",
+"y2hhchrlcia3": "all the tips you need",
+"y2hhchrlcia4": "the prize, the hidden gems inside the case",
+"otygag91cnm=": "einstein needs this time to solve the matriz code",
+"otu6ntk6nde=": "refer to einstein and google",
+"y29vcmrpaw5hdgvzigzvcibyawnozxm=": "coordinates for riches",
+"y2hhdcbnchqgbwlnahqgagl0ighlbha=": "one of your tools to beat the system",
+"dhjlyxn1cmvzigfyzsboawrlbiboawrlbg==": "part of matrix code",
+"yw5hexlzc2lu": "analyze, analyze thoroughly.",
+"a2v5iglzihrozsbzzw5zzq==": "the evolution of solving the problem",
+"dg94awegdgfzdgugzhjpbms=": "anything ghost might like ;)",
+"dg94awegdgfzdgugbmvvca==": "ghost energy drink",
+"cghp": "check img10.jpg",
+"ms42mtg=": "check img10.jpg",
+"bwlycm9y": "will become handy with some words.",
+"bw9uysbsaxnh": "neither one found here, but a very good hunch! ;)",
+"dml0cnv2awfuig1hbg==": "neither one found here, but a very good hunch! ;)",
 
-"Y2VsbGFy": "The place where analogic of game intercepts.",
-"Y2VsbGE=": "The place where analogic of game intercepts.",
-"cmVhbCB0aXA/": "Math, chemistry, logic, chess, poker and a shovel.",
-"cmVhbCB0aXBzPw==": "Math, chemistry, logic, chess, poker and a shovel.",
+"y2vsbgfy": "the place where analogic of game intercepts.",
+"y2vsbge=": "the place where analogic of game intercepts.",
+"cmvhbcb0axa/": "math, chemistry, logic, chess, poker and a shovel.",
+"cmvhbcb0axbzpw==": "math, chemistry, logic, chess, poker and a shovel.",
 
-"aGludA==": "The Ghost says; all is there already visible.",
-"aGludHM=": "The Ghost says; all is there already visible.",
-"c3R1Y2s=": "Take the material, and use google, ask Pythagoras to help you.",
-"Z2l2ZSB1cA==": "If you decide so, then you are not worthy for free 0 price crypto.",
-"Y2hlYXQ=": "I really pay attention to You!",
-"Y2hlYXRz": "I really pay attention to You!",
+"agluda==": "the ghost says; all is there already visible.",
+"agludhm=": "the ghost says; all is there already visible.",
+"c3r1y2s=": "take the material, and use google, ask pythagoras to help you.",
+"z2l2zsb1ca==": "if you decide so, then you are not worthy for free 0 price crypto.",
+"y2hlyxq=": "i really pay attention to you!",
+"y2hlyxrz": "i really pay attention to you!",
 
-"d2hvIGFyZSB5b3U=": "Roi94 poker, Chess, analogic synthesizers, Renoise, baking and cooking, math, logic, physics and chemistry, cella style, matrix vision, sharp and pragmatic, a real opponent ;)",
-"Y3JlYXRvcg==": "Roi94 poker, Chess, analogic synthesizers, Renoise, baking and cooking, math, logic, physics and chemistry, cella style, matrix vision, sharp and pragmatic, a real opponent ;)",
+"d2hvigfyzsb5b3u=": "roi94 poker, chess, analogic synthesizers, renoise, baking and cooking, math, logic, physics and chemistry, cella style, matrix vision, sharp and pragmatic, a real opponent ;)",
+"y3jlyxrvcg==": "roi94 poker, chess, analogic synthesizers, renoise, baking and cooking, math, logic, physics and chemistry, cella style, matrix vision, sharp and pragmatic, a real opponent ;)",
 
-"cnVsZXM=": "Check chapters, check images, try prompt and use modern tools; repeat.",
+"cnvszxm=": "check chapters, check images, try prompt and use modern tools; repeat.",
 
-"c2VjcmV0": "X untouched crypto coins waiting for a first buyer - the thing is that it might take weeks to solve the actual links to reach to them. And another secret is that I made the game for my own \"ghostly katharsis\". I dont need those cryptos, but I am happy to give them to the worthy.",
+"c2vjcmv0": "x untouched crypto coins waiting for a first buyer - the thing is that it might take weeks to solve the actual links to reach to them. and another secret is that i made the game for my own \"ghostly katharsis\". i dont need those cryptos, but i am happy to give them to the worthy.",
 
-"c2VjcmV0cw==": "X untouched crypto coins waiting for a first buyer - the thing is that it might take weeks to solve the actual links to reach to them. And another secret is that I made the game for my own \"ghostly katharsis\". I dont need those cryptos, but I am happy to give them to the worthy.",
+"c2vjcmv0cw==": "x untouched crypto coins waiting for a first buyer - the thing is that it might take weeks to solve the actual links to reach to them. and another secret is that i made the game for my own \"ghostly katharsis\". i dont need those cryptos, but i am happy to give them to the worthy.",
 
 
-"bGll": "Does not work here, not in any form nor in any dimension.",
+"bgll": "does not work here, not in any form nor in any dimension.",
 
-"dHJ1dGg=": "The moment when you get prompt response; Here is your Crypto Coin link: xxx xx xxx xxx xxx xxxx xxx",
+"dhj1dgg=": "the moment when you get prompt response; here is your crypto coin link: xxx xx xxx xxx xxx xxxx xxx",
 
-"c3BvdXNl": "It is a serious tip, mark it down.",
-"bG92ZQ==": "Chemistry between passion and skills."
- };
-       
-const inputField = document.getElementById('user-prompt');
-const logContent = document.getElementById('output-log-content');
-const textTerminal = document.querySelector('.text-terminal');
-const dataBox = document.getElementById('secret-data-box');
-     
-      // === HOLVI (AES-256 + PBKDF2) ===
-const NAKYMATON_HOLVI = [
+"c3bvdxnl": "it is a serious tip, mark it down.",
+"bg92zq==": "chemistry between passion and skills."
+};
 
-    { id: "/oHDocSn+ko+D4ZQ", s: "cq9GUSAByvZSJc7on+ulDA==", i: "WsQ4gdztmr4aQPHo", d: "yrNpILVbTnfVwLs9VxqYJnEDsrWvd3KxGN4pBh0UV5cTeW/hKbpeIAn8O1f46U+/V/W3GIMSZ8h4LfsK1xDPcYF+8Nfo4gOIwy8lQz9tDvRJQ7Ri1AMo0gzXJpoH/+WAj3VXKQ1da4wZzJk=" },
-    { id: "1C9SwPxyUbxCMfES", s: "3lAYf/QN4vlyen3/aNFCvA==", i: "9KGLjYQrtHMHeEUO", d: "zUrei7s8lMhnkDnTY9eKLnSFw9OK7/wBCCHRaKcCmAuWb3m31kGHK20j+TxF0dP1BmKSfhH54SkiiNgzL07xN7oh/d4ty9OvNkpEu1j2q37Mm5L1bsyZ8caB+nA+ckrDfa8fr35pQbxDkVmwiHg6q0WOl7wF6wwQKXWvOgTEyzoZgO8S9l2fWqoMrgtVVyOjXuQuMA8eSMqBipMw4DrdpJYVczw5qUSG4CnVj6JYph5gvGSkACmCsfubw+yEiRUus0qT/XRhNsj/1MX4TilYrPqgoU84iUX36f5MMNIDmoUapRKO31QMJOxRMEoPYbWrJMDPQFj64NW9ZhrDWi2PLhwA0BUWyZO3NQFRbpgvkvxZu6+4lyNHMy3p1KFYbsFBOBeRkpG5ky7mHa5u/fViRo6RiZkjXxQRVjZP" },
-    { id: "6uGiUJ43HMBDhY2r", s: "3XWwazCfbNsyWP8Xv1NRhg==", i: "iQvHnaSi7xA8ETni", d: "mmy2bnzS+hgZXcevKFlnGtEmHYzm2JqJdMBHV0RqKpAdzU6YjLlrWsimb2hNMgriGGqkbHhpobzqCX39lOiBS4ZjHGl5iCP+N3+sTVQMx5MJb32A5RFu6GkCsNaT" },
-    { id: "mMG2JFyymZ1OLs6a", s: "2CtkjD122zkxS9vjZna7Ww==", i: "W1mZl6oVfTEpt6oL", d: "djbJE8notqM8tGI6SA4c+m1rUbJyGQ==" },
-    { id: "KjKDLC8LitbDCIY/", s: "hRZA6NQLFvhrYviDZxSJ6Q==", i: "2IwFSsuzqCNM1tHL", d: "vygkpii3cXR8sBaV3p1fexdwuliGGA==" },
-    { id: "p016LWj4ACEZ22Mo", s: "M43+Bl0qNYRLPe9PwDVrLQ==", i: "jxksxBQLUrqgC0dx", d: "Hx/UZcrhRBhqih3LaM9ws1OGUKCkd+kZZahogWiac+Lop/Q2FH7wfws6FMiDoLTj1R4cRRk47r6znif1uOMzKnh9H5OQXtTP" },
-    { id: "EazCjPdUIbxnzDC0", s: "hfuqg0XM++yQoJVpquwxMg==", i: "mIZhBk6PSPH61Pwv", d: "25KDTwDIvltfWS4xhH5FI2vGywQQiQta+kBFBjYS9hqxnDA=" },
-    { id: "bwzjrgZbm/dSRTAd", s: "M+8AuRXPB7AACpNNAgZ6EQ==", i: "Dl/b/Pa7+OADsD9z", d: "0ooVgMl/EvLegz3DwoK1CASe+1Mfml43RcbCkdU/GoxkEYh9patKQol9Mu9si94YFGeKlyZUgbSVf3gNVMtcxA==" },
-    { id: "C63Q/dtd5WgBBQkH", s: "M3fyTxpHAj2+imnZHBlkYA==", i: "40BkRC6HPYHbYR/S", d: "NC/UTfBhTv0BssB6/dkr5/WK0ma5+CuBGpP4X76yDSCYY38KI4hnQu67gr+zqC94pBSSZts32c4RVdNBPcbIiQ4=" },
-    { id: "QQXhH0WGE9BQ4+bf", s: "LYxqofeYd5jUVJOguwPL2g==", i: "9bjPv8UushYyNMKP", d: "p26EYbQmh4oiYgZu5uecFSTnhsF16CxAvJZbwF9fDHqCGZTLrYFeSagxoLqFruwVXRPPXLzRKtBExlZsw7RtjqUT/Ky9cG05eUXhBvK6QVITMQUq9nnn9JZjXoqsrFvl7hsJHjhbKOUx1AiRw1QG3nSzEbslnY1eDM+c" },
-    { id: "yIMvVI+vaLZDzOn3", s: "rBeM1OA/OQ8rrhrjFMmadA==", i: "CNDMko+PQbN0754K", d: "KgttQI6UtrGvQyek4rRakEpN9/GnbCJ0G3iMtxJsPudkBUuDrGamksU94V9AbcI6CIkbWxkjJqNJtlz76UBHra2KVsbZQyurKgLm2v1tE3xcFKhIEoZYbbrQJmDEOhxoG52/wpfWdznEH8EHSJyt8rmiXxGdk46t/3xY1GwQwANOO8sbhmYkQggx8oslY90OSmStvR++OI4eQnStpZoeieoAWij97ZgFTG47Wf7iMQ7ovXXdlucv1lHRa8D/VVnemUE=" },
-    { id: "OHGgwZDvvMgBYfQj", s: "3DcLoTB9ezzStNDH62lPNQ==", i: "92mVLGIsu4YKo2sU", d: "gHKV3KdtlsH8QkN+Q5T5Aw/jlk3UTO1Y2ngDOMwBXrBOEZ0k4NiojZ++uC3qWtytVaTbYbpTrXYiUn2TPV7COu0m3t2dCe2p4sw1QdPPDtpI+MPBc6gma1Jr" },
-    { id: "YPjTBLkUXSwRYsFP", s: "pdcoj8OCcvEONaHPmFK1Ag==", i: "xCkok+OC4IhsAGsg", d: "t5vbSQDAN8lKB7lT5u2LBeVhkoBnWuzgOs18sWU98V1oNiFlEWhW" },
-    { s: "iAo+rF5fXiPbY7lqHbdfsw==", i: "B1eKiQBjc3KL9GX6", d: "CENSp3QyKz+KpOtl6F2ZWs7CBaYd6gNJJWypU5Ql+bgPr8xwr2N44gOiRd/XiGxyLaYq4OV5aMP2fr/zZWrgKqqtjZ6akKmIEkyabkh+nw==" }, // EI LÖYTYNYT SANAA
-    { id: "TpdGKq8e0fA67M+P", s: "TA3vkN0MTPDTj5Rx/X6P6A==", i: "hcdZmragU64LRuZT", d: "rzBClekre7YfYgf31VP5pBzzqHnW4GPtSaURCffIikZZpg==" },
-    { id: "5FVU4cfeBRtAj8z4", s: "4QKVtJTswjol0ubax44m6g==", i: "P+czynZJoc+5tkMA", d: "XxPnwSiE5bMVbsk6ZK3p0iMta+ZV8UnB4d+tVKlT1/sB" },
-    { id: "7LqN0mVUSubzlXAl", s: "cE+7o49Eho0Os6ouRiLLXQ==", i: "JqVYcQGFRLS5Tuep", d: "Q9RxKIav43HVlRx1rHD4Nj1ywiO+XCEMF/2XBfMmgnK7VXGHtOiBE5DmSsq3PYs17gB+Vydb" },
-    { id: "/k+VJ0S4am9GkIHc", s: "JPRw1f5DTr4tkjnsyuICnQ==", i: "/8LAkek3RDiVXCrk", d: "zOq9ibBljZjSFO0B5Tbfh/MX2jrGpAKpJ912S2ng675tL+k0ceOrWGZ1qBxIRM0IIV+DorcBNvLaZE/fObLjEKLthH6uKuA7l4GeJ0ePxk1bVxooWeuk07dAEF9LHnDyJNODCj1yr7Lgefh7PHxUJC4n8x2Zw9bnEm2RbosaulXYwh2Lj1hQ100BkuYUPAj9AG/w5AOYDjri8KJfzLe/1Y0zOUtHMsQ=" },
-    { id: "hrwy3aSBwvE1jquj", s: "CGR79Y3N+kpZ3zucWLnjlw==", i: "hriHRp2EjU7QYzpK", d: "BH+C244R+kHrbjBc4Hmst8qrn9jctVsL3ovryNlLgMzhFmSJYxmLrnqskU1nuMH+qv+S1t9oCvznsOHtiDUY1Rf878nUzsFGZouMyET9xYT47nvwRpd5TfTWLc7/OiBuK0Wx09DeMTvmLCCfist7GR3SZkR1pw==" },
-    { id: "PeSHUAZ7DwrrXxgC", s: "joZRZovL3cdqMsJr/9OyRw==", i: "tQzUQ9L9AOR9dNce", d: "fPN/INSj7S+jd/JsA+TwYiQl9PnJsR2HkjcBxUDA4oRi2xxTdMW8t0XPPOAr3ezYo+Mt4KeDYFAFwqpbw28jaSGNjnJVZLEZEZ9iA5A8ZCu5JqBsfc4nWOZmVvLfgMeux9q4tJSkOawdLFGv4+dIbdL7cfa6SmrhCwA=" },
-    { id: "8+bpphUmZn+YztwU", s: "ZH/Js4QOIUiL4xerhcW5Pg==", i: "SYZTce4vBfZHMiGQ", d: "PoXg0VI0AmK+7PpV6YXSwORaEE0MCxP5uue3EVjNdCR3ImXntWMn8H2sz1PVRVPY9BeskLpdJB1D869LPQH5sSbbkIm6aqSkNdVV7s9s/c6erZ+111xbtaBJSiaZPiq1LXXliOlwMnaSnRjphe8xCyxMW237X7G3KfTGM4pozO98mwOT860EjxviqZZi3EmOsa9YesDE5Rva92sKw9dGXQSYCbf9ypN1mj8a0ylpJOQQMrd769ClQ2VqJhfo4TBpdlgWK3S3FZTC" },
-    { id: "BrSPnKYyo+DoCbu4", s: "txEGQhHk0SvidojrG+v5GQ==", i: "bfvAsBfNjr4BcxC0", d: "k9r7YFn8Z89RKHPvP69VRnQPtYMD6sovnpuSm+VdvC2bY/jieQ+Nvjaq+Hvv+QE71loeAVxej1iS8nnOUEcwcoIcZzbWxNMMsvlzEM7/BbgVX9PlYcG+4quDNEBUQdpxN1cV9lxOvaPxkMg+GMjvF0sbsQVczjn69IjdCqJe0u8y9uul4W21FU8QRdxiNV2wmYRuKJgkUYm4EfSCvoCQXX9+G/nM8l9KHjGdXxfLaXGNX0EqqUepmwEtoa44KCP68V/NfL271aBXZeqBOREK2eMlJqBoFgXZ+lUxGNpPCUPkINrFy99UmYw6Fm13TZrKMQFcOiYkE4d2TIMSv+4m1Nl1GBIp" },
+const inputfield = document.getelementbyid('user-prompt');
+const logcontent = document.getelementbyid('output-log-content');
+const textterminal = document.queryselector('.text-terminal');
+const databox = document.getelementbyid('secret-data-box');
 
-  { id: "WGiA2It6qYOKnlB6", s: "VBuwAtFwYeY1plk5CIVyYw==", i: "oXMH7M9iuq2lKLen", d: "TTK9gHar8SgPnnjkH50jDEI58oO4SHwEjB6y1BLwV33ZaN3UltTBWnEVrJ7YcCk6j/EQ8fWQHVneIRAEKCz/6BuPjdf6RhLwT1lYBhzu1r5ul+1X+Y21156xlcxrYb8hI0q21RgzoLdg+aGE+6pr1ZejXcNz8Ag=" },
+// === holvi (aes-256 + pbkdf2) ===
+const nakymaton_holvi = [
 
- { id: "kMGCetjyX9epdqXR", s: "MM7AksHY3t9EH3gNcOKg2w==", i: "TDEiK6XE7Yw1qE5e", d: "2iv4QG916SPBgsrFwWZa0Tno3YX90RR/GlwFX7ldVJdtY6hUcrQ2/N0Vx5FY8qQeMxaXChUGSZoOUZnwRkq3lLX3KV55099BI4eWhxodXxMC4vEZNpYh38eFIg==" },
-    { id: "o/JEuNuCZkWASgWj", s: "6Bm2XHnO6NqaWtq5DkbbFQ==", i: "oCNe5B/IODmrnT/P", d: "3kuUOwc5Xc7NyTLjwdvC3vFBDOgr4wM596owgwxqWjPbWkLisPADw7/SPWbGkTIFeqhLLLxWIvTkWXwSXTslvv/umBphmtXmysn2XEknhXUh7JxdmF81g+RIgQ==" },
-    { id: "/vEGbb1MRma9J8hL", s: "PFQu0c+pihd0/9dYC70KJg==", i: "8LQmN4j1a6wGpFVm", d: "8OCZoyUZqnJSFpo0vdRvaGSd5xSVMDna8oEt2GeBTrXCJ9Vn2KcHNEcYiQ+k5q694gjkW3VmZKHHTKbZZAv3YT8YaTkPDCa7KttlP+ruK4utr6jAPY72Fhd1ng==" },
-    { id: "6kkWvUhoLYelbZ2t", s: "wClZcvwEk/HpErBdZSwMBQ==", i: "AXzJMxIgZqRT1wFV", d: "cUvYPOeK1LHYdkIKcvUzrspq1w54LAdQwNHxP3/YsnZgoa8FQZD0sXzmnpx95BPEqZWWGa4=" },
+{ id: "/ohdocsn+ko+d4zq", s: "cq9gusabyvzsjc7on+ulda==", i: "wsq4gdztmr4aqpho", d: "yrnpilvbtnfvwls9vxqyjnedsrwvd3kxgn4pbh0uv5ctew/hkbpeian8o1f46u+/v/w3gimsz8h4lfsk1xdpcyf+8nfo4goiwy8lqz9tdvrjq7ri1amo0gzxjpoh/+waj3vxkq1da4wzzjk=" },
+{ id: "1c9swpxyubxcmfes", s: "3layf/qn4vlyen3/anfcva==", i: "9kgljyqrthmheeuo", d: "zurei7s8lmhnkdnty9eklnsfw9ok7/wbcchrakccmauwb3m31kghk20j+txf0dp1bmksfhh54skiingzl07xn7oh/d4ty9ovnkpeu1j2q37mm5l1bsyz8cab+na+ckrdfa8fr35pqbxdkvmwihg6q0wol7wf6wwqkxwvogteyzozgo8s9l2fwqomrgtvvyojxuquma8esmqbipmw4drdpjyvczw5qusg4cnvj6jyph5gvgskacmcsfubw+yeiruus0qt/xrhnsj/1mx4tilyrpqgou84iux36f5mmnidmouaprko31qmjoxrmeopybwrjmdpqfj64nw9zhrdwi2plhwa0buwyzo3nqfrbpgvkvxzu6+4lynhmy3p1kfybsfboberkpg5ky7mha5u/fviro6rizkjxxqrvjzp" },
+{ id: "6ugiuj43hmbdhy2r", s: "3xwwazcfbnsywp8xv1nrhg==", i: "iqvhnasi7xa8etni", d: "mmy2bnzs+hgzxcevkflngtemhyzm2jqjdmbhv0rqkpadzu6yjllrwsimb2hnmgriggqkbhhpobzqcx39loibs4zjhgl5icp+n3+stvqmx5mjb32a5rfu6gkcsnat" },
+{ id: "mmg2jfyymz1ols6a", s: "2ctkjd122zkxs9vjzna7ww==", i: "w1mzl6ovftept6ol", d: "djbje8notqm8tgi6sa4c+m1rubjygq==" },
+{ id: "kjkdlc8litbdciy/", s: "hrza6nqlfvhryvidzxsj6q==", i: "2iwfssuzqcnm1thl", d: "vygkpii3cxr8sbav3p1fexdwuligga==" },
+{ id: "p016lwj4acez22mo", s: "m43+bl0qnyrlpe9pwdvrlq==", i: "jxksxbqlurqgc0dx", d: "hx/uzcrhrbhqih3lam9ws1ogukckd+kzzahogwiac+lop/q2fh7wfws6fmidoltj1r4crrk47r6znif1uomzknh9h5oqxttp" },
+{ id: "eazcjpduibxnzdc0", s: "hfuqg0xm++yqojvpquwxmg==", i: "mizhbk6psph61pwv", d: "25kdtwdivltfws4xhh5fi2vgywqqiqta+kbfbjys9hqxnda=" },
+{ id: "bwzjrgzbm/dsrtad", s: "m+8aurxpb7aacpnnagz6eq==", i: "dl/b/pa7+oadsd9z", d: "0oovgml/evlegz3dwok1case+1mfml43rcbckdu/goxkeyh9patkqol9mu9si94yfgeklyzugbsvf3gnvmtcxa==" },
+{ id: "c63q/dtd5wgbbqkh", s: "m3fytxphaj2+imnzhblkya==", i: "40bkrc6hpyhbyr/s", d: "nc/utfbhtv0bssb6/dkr5/wk0ma5+cubgpp4x76ydscyy38ki4hnqu67gr+zqc94pbsszts32c4rvdnbpcbiiq4=" },
+{ id: "qqxhh0wge9bq4+bf", s: "lyxqofeyd5juvjoguwpl2g==", i: "9bjpv8uushyynmkp", d: "p26eybqmh4oiygzu5uecfstnhsf16cxavjzbwf9fdhqcgztlryfesagxolqfruwvxrppxlzrktbexlzsw7rtjqut/ky9cg05euxhbvk6qvitmquq9nnn9jzjxoqsrfvl7hsjhjhbkoux1airw1qg3nszebslny1edm+c" },
+{ id: "yimvvi+valzdzon3", s: "rbem1oa/oq8rrhrjfmmada==", i: "cndmko+pqbn0754k", d: "kgttqi6utrgvqyek4rrakepn9/gnbcj0g3imtxjspudkbuudrgamksu94v9abci6cikbwxkjjqnjtlz76ubhra2kvsbzqyurkglm2v1te3xcfkhieozybbrqjmdeohxog52/wpfwdzneh8ehsjyt8rmixxgdk46t/3xy1gwqwanoo8sbhmykqggx8osly90osmstvr++oi4eqnstpzoeieoawij97zgftg47wf7imq7ovxxdlucv1lhra8d/vvnemue=" },
+{ id: "ohggwzdvvmgbyfqj", s: "3dclotb9ezzstndh62lpnq==", i: "92mvlgisu4yko2su", d: "ghkv3kdtlsh8qkn+q5t5aw/jlk3uto1y2ngdomwbxrboez0k4niojz++uc3qwtytvatbybptrxyiun2tpv7cou0m3t2dce2p4sw1qdppdtpi+mpbc6gma1jr" },
+{ id: "ypjtblkuxswrysfp", s: "pdcoj8occveonahpmfk1ag==", i: "xckok+oc4ihsagsg", d: "t5vbsqdan8lkb7lt5u2lbevhkobnwuzgos18swu98v1oniflewhw" },
+{ s: "iao+rf5fxipby7lqhbdfsw==", i: "b1ekiqbjc3kl9gx6", d: "censp3qykz+kpotl6f2zws7cbayd6gnjjwypu5ql+bgpr8xwr2n44goird/xigxylayq4ov5amp2fr/zzwrgkqqtjz6akkmiekyabkh+nw==" }, // ei löytynyt sanaa
+{ id: "tpdgkq8e0fa67m+p", s: "ta3vkn0mtpdtj5rx/x6p6a==", i: "hcdzmragu64lruzt", d: "rzbclekre7yfygf31vp5pbzzqhnw4gptsaurcffiikzzpg==" },
+{ id: "5fvu4cfebrtaj8z4", s: "4qkvtjtswjol0ubax44m6g==", i: "p+czynzjoc+5tkma", d: "xxpnwsie5bmvbsk6zk3p0imta+zv8unb4d+tvklt1/sb" },
+{ id: "7lqn0mvusubzlxal", s: "ce+7o49eho0os6ourillxq==", i: "jqvycqgfrls5tuep", d: "q9rxkiav43hvlrx1rhd4nj1ywio+xcemf/2xbfmmgnk7vxghtoibe5dmssq3pys17gb+vydb" },
+{ id: "/k+vj0s4am9gkihc", s: "jprw1f5dtr4tkjnsyuicnq==", i: "/8lakek3rdivxcrk", d: "zoq9ibbljzjsfo0b5tbfh/mx2jrgpakpj912s2ng675tl+k0ceorwgz1qbxirm0iiv+dorcbnvlaze/fobljeklthh6ukua7l4gej0epxk1bvxooweuk07daef9lhndyjnodcj1yr7lgefh7phxujc4n8x2zw9bnem2rbosaulxywh2lj1hq100bkuyupaj9ag/w5aoydjri8kjfzle/1y0zouthmsq=" },
+{ id: "hrwy3asbwve1jquj", s: "cgr79y3n+kpz3zucwlnjlw==", i: "hrihrp2eju7qyzpk", d: "bh+c244r+khrbjbc4hmst8qrn9jctvsl3ovrynllgmzhfmsjyxmlrnqsku1numh+qv+s1t9ocvznsohtiduy1rf878nuzsfgzoumyet9xyt47nvwrpd5tftwlc7/oibuk0wx09demtvmlccfist7gr3szkr1pw==" },
+{ id: "peshuaz7dwrrxxgc", s: "jozrzovl3cdqmsjr/9oyrw==", i: "tqzuq9l9aor9dnce", d: "fpn/insj7s+jd/jsa+twyiql9pnjsr2hkjcbxuda4ori2xxtdmw8t0xppoar3ezyo+mt4kedyfafwqpbw28jasgnjnjvzlezez9ia5a8zcu5jqbsfc4nwozmvvlfgmeux9q4tjskoawdlfgv4+dibdl7cfa6smrhcwa=" },
+{ id: "8+bpphumzn+yztwu", s: "zh/js4qoiuil4xerhcw5pg==", i: "syztce4vbfzhmigq", d: "poxg0vi0amk+7ppv6yxsworaee0mcxp5uue3evjndcr3imxntwmn8h2sz1pvrvpy9besklpdjb1d869lpqh5ssbbkim6aqskndvv7s9s/c6erz+111xbtabjsiazpiq1lxxliolwmnasnrjphe8xcyxmw237x7g3kftgm4pozo98mwot860ejxviqzzi3emosa9yesde5rva92skw9dgxqsycbf9ypn1mj8a0ylpjoqqmrd769clq2vqjhfo4tbpdlgwk3s3fztc" },
+{ id: "brspnkyyo+docbu4", s: "txegqhhk0svidojrg+v5gq==", i: "bfvasbfnjr4bcxc0", d: "k9r7yfn8z89rkhpvp69vrnqptymd6sovnpusm+vdvc2by/jieq+nvjaq+hvv+qe71loeavxej1is8nnouecwcoiczzbwxnmmsvlzem7/bbgvx9plycg+4qudnebuqdpxn1cv9lxovapxkmg+gmjvf0sbsqvczjn69ijdcqje0u8y9uul4w21fu8qrdxinv2wmyrukjgkuym4efscvocqxx9+g/nm8l9khjgdxxflaxgnx0eqquepmwetoa44kcp68v/nfl271abxzeqborek2emljqbofgxz+luxgnppcupkinrfy99umyw6fm13tzrkmqfcoiyke4d2timsv+4m1nl1gbip" },
 
- { id: "DxittkvHtpha9bUt", s: "/M6JFJW3dTGGxP2JMQBwPw==", i: "C3NaNF29lLrOrYh+", d: "JGAu1qmZl2Cz+pfTOwh0disnfmiRaN3+rXkr8gBhhI/AAApA/7yK66Ej6dbXdQUfrXkddF/Omdg63XdYcM44KO4wN7NUQC5970WEFws42zopqbnF+BG4Ur6uIEjsczD49bEwf7QV5Y1eelyu8SjudixD1xvWYYK1t5t/OZBFixDVKs0RSWU7+ouiHXILe40VrhVG2j2kggM396aDoqaZyqfLlFuWgxvJgJEwk2u0qCbf2D8bn5kPoDryq0WJTxIxLnd/PFA2WnzjNSHLVTnzMKuUasiSrqyyJDMG0RCIDuqLYUskcT1ZqT+puMoKZ31LhALMY6aocDjGcnTMBZ6WHspDJeysaOljsff7gB5o+KyyK2UB9hATiqJsLry+hbIRRF6wNr0P" },
+{ id: "wgia2it6qyoknlb6", s: "vbuwatfwyey1plk5civyyw==", i: "oxmh7m9iuq2lklen", d: "ttk9ghar8sgpnnjkh50jdei58oo4shwejb6y1blwv33zan3ulttbwnevrj7ycck6j/eq8fwqhvneiraekcz/6bupjdf6rhlwt1lybhzu1r5ul+1x+y21156xlcxryb8hi0q21rgzoldg+age+6pr1zejxcnz8ag=" },
 
+{ id: "kmgcetjyx9epdqxr", s: "mm7akshy3t9eh3gncokg2w==", i: "tdeik6xe7yw1qe5e", d: "2iv4qg916spbgsrfwwza0tno3yx90rr/glwfx7ldvjdty6hucrq2/n0vx5fy8qqemxaxchugszoouznwrkq3llx3kv55099bi4ewhxodxxmc4veznpyh38efig==" },
+{ id: "o/jeunuczkwasgwj", s: "6bm2xhno6nqawtq5dkbbfq==", i: "ocne5b/iodmrnt/p", d: "3kuuowc5xc7nytljwdvc3vfbdogr4wm596owgwxqwjpbwklispadw7/spwbgktifeqhlllxwivtkwxwsxtslvv/umbphmtxmysn2xeknhxuh7jxdmf81g+rigq==" },
+{ id: "/vegbb1mrma9j8hl", s: "pfqu0c+pihd0/9dyc70kjg==", i: "8lqmn4j1a6wgpfvm", d: "8oczoyuzqnjsfpo0vdrvagsd5xsvmdna8oet2gebtrxcj9vn2kchnecyiq+k5q694gjkw3vmzkhhtkbzzav3yt8yatkpdca7kttlp+ruk4utr6japy72fhd1ng==" },
+{ id: "6kkwvuholyelbz2t", s: "wclzcvwek/hperbdzswmbq==", i: "axzjmxigzqrt1wfv", d: "cuvypoek1lhydkikcvuzrspq1w54ladqwnhxp3/ysnzgoa8fqzd0sxzmnpx95bpeqzwwga4=" },
 
-{ id: "YGS0KeC1SQ/pA2Nm", s: "WAxIqvf78Db2FDc5uZW48g==", i: "X4LbRB5bdw2Ho8Um", d: "4rNCP383kSkg/H0CwgAqUf0RpNJ5qSvC0Mk3DZnSxzD/6GM/evBhSx5gIj4qLpsco0ej26Gcqg==" },
+{ id: "dxittkvhtpha9but", s: "/m6jfjw3dtggxp2jmqbwpw==", i: "c3nanf29llroryh+", d: "jgau1qmzl2cz+pftowh0disnfmiran3+rxkr8gbhhi/aaapa/7yk66ej6dbxdqufrxkddf/omdg63xdycm44ko4wn7nuqc5970wefws42zopqbnf+bg4ur6uiejsczd49bewf7qv5y1eelyu8sjudixd1xvwyyk1t5t/ozbfixdvks0rswu7+ouihxile40vrhvg2j2kggm396adoqazyqfllfuwgxvjgjewk2u0qcbf2d8bn5kpodryq0wjtxixlnd/pfa2wnzjnshlvtnzmkuuasisrqyyjdmg0rciduqlyuskct1zqt+pumokz31lhalmy6aocdjgcntmbz6whspdjeysaoljsff7gb5o+kyyk2ub9hatiqjslry+hbirrf6wnr0p" },
 
- { id: "+N9la9U+SaJuQU5W", s: "bVYE/YiTCJWJIzIGtNslzw==", i: "ZuPDR0KSxjNQW0eH", d: "9W+FKlpdvXdmoUmb5/CfpdvOcB92eY99une4uA+lULSQjOkikyEdcnCMFJ+Bt4jKOu5kDbx10rleCroSEitox9R0lBiqnnu8kwaORgQiuiIL/jLoMdbxr2z++SUu4CNmOh3DTvNMdpdC1Zp+UXypIvhVvI7vBVtgXXgF5z9jVVvHU+xAm70HVAmBTAwBKvfR76qy5OfqDhk34R1roKw7v6LwZ4FygwjdISALpEm7MANdJjjAYYnmEKXL0CDlphLhrgkIcEzSA2Xx86pYWLBVYbIfEyUY/VFhVqfZTAh9BmQrtB9zKiXsad0Da7q8uKKU0ENct4jpY8FQGJd/fC55ypIBFo7i9unvFh08P/r/7F6SRW4BgWv9ip1hahTxNxBseRtNegElbWuenUudD5S7bxP/bPoiTom0wfJ/Y5nFBJf/jODyj3qhO2A7quGHfzqjT47U544Ts+UzE4kQNszVd8aBwrMoshrJkGBSpoi8Y6Y8Bfyr4CLZRomcIi32XlNMcIADwY9QfyCUJsVbZEVcMwDyTY9ZSV/60Mr5uLYjA7a37DBarDpKxGeFW6Iso1u9hnHrSHM96uJcmKcUNItlPw83I+KsKhHg2R7X/UB2vElcx7zdgFjy86Xmb9A0J+1PXaORaZo3m4iLiIoRc9tfFGkBQR7WdGl/NCZVbVMCOn2dObb0Di+u48BnYrwQugkznXCF6N+MSwM5EU1Yt/9JKn1A5c3cvlO1VZCNBHj1GkfcFqkRi+Xx+uGIyfJSFbPgY2dlff+FW7lKl76hEQw3vDfgzm2RBhow+9gou3kDvZCUtLnAUZ3DIrMyqwNx4CEj305xoy+TCRf3aOVRaGDxb1ZjAPirkDq8nuT1xyaCbzPMpq/sNDg0H0x4digTuA==" },
 
-    { id: "SgV6OjeACgmvTRTV", s: "sTRV0+UYsBYHuIfWaZshNg==", i: "k4mbd+uY5142mjV3", d: "a4vSoy4cNB0GR3XRR8AW87FTiAbZh/Y0y8o8FAW7LKhEriO7/dwWm6QJVYqldo2Cx5cnAlHpRR583A1BUMj6Dx4MB0tqPglH79E+aPiD13CmQ1+MP+JWc2KQTMZlxP4+1xsz2WE7w1yVFaTXj6BQQU6RzW3WQrc/wNIbmqBgdwpZQr7AUcouc3bssX9CAo2MP8nZljPEEr4IbZ/cCjGUqqoLA5bN9F2onrVMfuSVywr4aOQMavH35aoFb6OZuQf7dydKTitZuNadzP1a3DWoO9yRFtXPM9urzoqGgA==" },
+{ id: "ygs0kec1sq/pa2nm", s: "waxiqvf78db2fdc5uzw48g==", i: "x4lbrb5bdw2ho8um", d: "4rncp383kskg/h0cwgaquf0rpnj5qsvc0mk3dznsxzd/6gm/evbhsx5gij4qlpsco0ej26gcqg==" },
 
- { id: "pVqz+ExfTAJirU71", s: "qj/PEv5rsLeFFY7FOlvhcg==", i: "0SOR3v+4lfoGyW3e", d: "tVZmffy9otpDWntwLHmXYu+poADxWfTYlWwA2oz9MNyI4dFbMC4BLSi2TPhhpduGFVOn7VCpQ3b54/+lpkRhThRrzV4i7NDoBwA2UJIwMiW4ouw/hSlsgBoaoedkQvTMizd1oCj58jVQ12xy/j5jUzyM4vWD8/UnUIvNhUQJ5z0nhy0jTDXAZEhtQfFotAnIxeRmLu7cIgvg6zcWPDYXDybaowppEerIGryBGrIs3jxh/WkNZjht0e+jjN2QMWGQG0HZ3uTa" },
+{ id: "+n9la9u+sajuqu5w", s: "bvye/yitcjwjizigtnslzw==", i: "zupdr0ksxjnqw0eh", d: "9w+fklpdvxdmoumb5/cfpdvocb92ey99une4ua+lulsqjokikyedcncmfj+bt4jkou5kdbx10rlecroseitox9r0lbiqnnu8kwaorgqiuiil/jlomdbxr2z++suu4cnmoh3dtvnmdpdc1zp+uxypivhvvi7vbvtgxxgf5z9jvvvhu+xam70hvambtawbkvfr76qy5ofqdhk34r1rokw7v6lwz4fygwjdisalpem7mandjjjayynmekxl0cdlphlhrgkicezsa2xx86pywlbvybifeyuy/vfhvqfztah9bmqrtb9zkixsad0da7q8ukku0enct4jpy8fqgjd/fc55ypibfo7i9unvfh08p/r/7f6srw4bgwv9ip1hahtxnxbsertnegelbwuenuudd5s7bxp/bpoitom0wfj/y5nfbjf/jodyj3qho2a7qughfzqjt47u544ts+uze4kqnszvd8abwrmoshrjkgbspoi8y6y8bfyr4clzromcii32xlnmciadwy9qfycujsvbzevcmwdyty9zsv/60mr5ulyja7a37dbardpkxgefw6iso1u9hnhrshm96ujcmkcunitlpw83i+kskhhg2r7x/ub2velcx7zdgfjy86xmb9a0j+1pxaorazo3m4iliiorc9tffgkbqr7wdgl/nczvbvmcon2dobb0di+u48bnyrwqugkznxcf6n+mswm5eu1yt/9jkn1a5c3cvlo1vzcnbhj1gkfcfqkri+xx+ugiyfjsfbpgy2dlff+fw7lkl76heqw3vdfgzm2rbhow+9gou3kdvzcutlnauz3dirmyqwnx4cej305xoy+tcrf3aovragdxb1zjapirkdq8nut1xyacbzpmpq/sndg0h0x4digtua==" },
 
-  { id: "ulwIL9+rGdm3n9oV", s: "Gjbtf8fllg7O/EAhLsp9FQ==", i: "aPvbAej4lrgcZkon", d: "TVHW4L6Q/FyIi+fV3+ePEMUH/q10gC3aQi21HE/O8D+SuhQ+3zYs8biSZutEPMoWXrUN6BH2Wo1RDqemu5MHoqIucYpdUm9Wa8iCzEf3vFEWR86TALzmUs068+uHY+OZKBlgSyjku86cRQgWoGmMZbEQrFDPQtzWRQO6tOjyho55+RFq7FCPL/0TmK/CYzlGwV8hr1b3p0DJrL+E3LQTjnby4Jcf78GFx7Za5frhZ8lo6W28qq2Q9TmkJTXMhDgnJ8YV7f+icaHEfjBz8czoa816fpYUA9edJD7Lp39ZEbOHr+0lz+YiJfbyoO2rRtjiF/bPep9tC+oN5lCCAokE3+nhvaiMX0qPJJ7pXzZGiM40yaJ+KOHGSLP2TVl15UoGO77iji9lBm3fKp9GGuzVIYAwmBX5zINSiZxfUOMYJCuUWeCh6xuTF2HXze5qkigQDvd1Z7isPkbe5nF4EynxdP3CQzGydsPVbQCE86L1dfon/emSnn+tXSQnEo6r7r38iR3TbFGKeh1PXBTR5Eyx6gOPbdCLF5OTRP5Df6XOK5W8JsrcoReBqKYXhFDUzTw2iPbk43xE/z2s9EtC2ZPTuxsCsj6udL8=" },
+{ id: "sgv6ojeacgmvtrtv", s: "strv0+uysbyhuifwazshng==", i: "k4mbd+uy5142mjv3", d: "a4vsoy4cnb0gr3xrr8aw87ftiabzh/y0y8o8faw7lkherio7/dwwm6qjvyqldo2cx5cnalhprr583a1bumj6dx4mb0tqpglh79e+apid13cmq1+mp+jwc2kqtmzlxp4+1xsz2we7w1yvfatxj6bqqu6rzw3wqrc/wnibmqbgdwpzqr7aucouc3bssx9cao2mp8nzljpeer4ibz/ccjguqqola5bn9f2onrvmfusvywr4aoqmavh35aofb6ozuqf7dydktitzunadzp1a3dwoo9yrftxpm9urzoqgga==" },
 
-    { id: "XvFE5hbcE+zAEAdi", s: "5h7A3wXzp2cMuY47hTxZtg==", i: "cR+oZbx0F7uFowsY", d: "quj1dXazFrsFXFLe4dfniEH+9tLdRSSgfJhzIXk6ijb8TrxNAzqdSDz2ebqykBU8AYbIZHnmFLb/xpJ3ApqpfdLqKoKXD0zUwL0vfxTS4Ew2ynJ0cAO1TAcjdelCt9fcCrMqMcPhGqLlsuP5L1ZprkJoOp1WLRSfo5WokcbsU6cegSKDh77UgH7QCD929qAwI8ijyM6D6Bc+k5hMLCdrJnSgoDrmzHZzGw3KCgXnBEvFSTdEl1pBbWM9ZS+PU4GdoqKX/kf1BQCjoQq5yMllnyw7q+keopr2/y135U0poavShHXQwC0w8jzb22aDAWaEPDtHKZT5DaCVtrhNKKtU7XvguCu5xCKw7mb6+oKdkd71xKvG8J91tkj2CALBQghDOZRifzRVpy8JYt6s75WteILQsMa3+NNTDuccZOoP3C+ogjORZUQM/MzuAbFD4BlEJGeRX/c8hgo8JEsRTpzn45clO2P6KDZ2nxpge9PJCGOF4u1S/g/jKOswLhm4zeLLx3hkvLQ3xkDLQSpgVOo87ofAvGDwD6K/7Ls8eG7UFnUj29hHZ9NA1973ktOiYHIF1+kszzgmsvCpvrNPglBeXUXdBsW3hkw=" },
+{ id: "pvqz+exftajiru71", s: "qj/pev5rsleffy7folvhcg==", i: "0sor3v+4lfogyw3e", d: "tvzmffy9otpdwntwlhmxyu+poadxwftylwwa2oz9mnyi4dfbmc4blsi2tphhpdugfvon7vcpq3b54/+lpkrhthrrzv4i7ndobwa2ujiwmiw4ouw/hslsgboaoedkqvtmizd1ocj58jvq12xy/j5juzym4vwd8/unuivnhuqj5z0nhy0jtdxazehtqffotanixermlu7cigvg6zcwpdyxdybaowppeerigrybgris3jxh/wknzjht0e+jjn2qmwgqg0hz3uta" },
 
-    { id: "Jgj6R78iZlfjQ8Ny", s: "o3Yj1vb0yETuQQJAjFO2Cw==", i: "CYzMluJmOFIZ4dkg", d: "/h+4OZivcro5xwe9fhyEYdWe3q/1LtcKur3lMcAQVA3ULdVQ6vzRgdxjnjrkRMhCE/PPHbLP5N2pBWwbw0lvtBIygSXlZ2+81Sqw9N146l+xL4Sd5iBHR5ePzBcG" },
-    { id: "dqrim8W32TrhjVjM", s: "nrMsRav1uqCyc0wtc75hIg==", i: "WSlkx4muKBTOmg5i", d: "fPhZnIbes3hNrpysCCL1bS4t6EcBRz9/7P7Xg1VavTEA+KU7Dl5aJ3NsKGUBXh06LrnDaXC/iEYYQp8ieW5jPjJ3yplC11Vh0dTVq1i6ayIT2f6Xs+RCDmTuJ0+p" },
+{ id: "ulwil9+rgdm3n9ov", s: "gjbtf8fllg7o/eahlsp9fq==", i: "apvbaej4lrgczkon", d: "tvhw4l6q/fyii+fv3+epemuh/q10gc3aqi21he/o8d+suhq+3zys8biszutepmowxrun6bh2wo1rdqemu5mhoqiucypdum9wa8iczef3vfewr86talzmus068+uhy+ozkblgsyjku86crqgwogmmzbeqrfdpqtzwrqo6tojyho55+rfq7fcpl/0tmk/cyzlgwv8hr1b3p0djrl+e3lqtjnby4jcf78gfx7za5frhz8lo6w28qq2q9tmkjtxmhdgnj8yv7f+icahefjbz8czoa816fpyua9edjd7lp39zebohr+0lz+yijfbyoo2rrtjif/bpep9tc+on5lccaoke3+nhvaimx0qpjj7pxzzgim40yaj+kohgslp2tvl15uogo77iji9lbm3fkp9gguzviyawmbx5zinsizxfuomyjcuuwech6xutf2hxze5qkigqdvd1z7ispkbe5nf4eynxdp3cqzgydspvbqce86l1dfon/emsnn+txsqneo6r7r38ir3tbfgkeh1pxbtr5eyx6gopbdclf5otrp5df6xok5w8jsrcorebqkyxhfduztw2ipbk43xe/z2s9etc2zptuxscsj6udl8=" },
 
-    { id: "/4AUMKz2nQnfsA5l", s: "MGlucuvcKgeMgxLPQSbylQ==", i: "urmdnkDJzw5k2tWp", d: "RFH4uNbVkKoJFHZsms1Zxc/laS9JZ4u/669+AJCW0ntgHI9R7zEH4XBVCWlKz9sRXtLLHTCOhzsYHuzqPV1Z3dveQbWnvm/H9s3XtmopjVUa9x9thzcwDYQs6586/4PTEO1oROSpFzk1ycJg/yZkTNVRqYBYdZWwt5nEzcFubZKTJhdxpAAG" },
+{ id: "xvfe5hbce+zaeadi", s: "5h7a3wxzp2cmuy47htxztg==", i: "cr+ozbx0f7ufowsy", d: "quj1dxazfrsfxfle4dfnieh+9tldrssgfjhzixk6ijb8trxnazqdsdz2ebqykbu8aybizhnmflb/xpj3apqpfdlqkokxd0zuwl0vfxts4ew2ynj0cao1tacjdelct9fccrmqmcphgqllsup5l1zprkjoop1wlrsfo5wokcbsu6cegskdh77ugh7qcd929qawi8ijym6d6bc+k5hmlcdrjnsgodrmzhzzgw3kcgxnbevfstdel1pbbwm9zs+pu4gdoqkx/kf1bqcjoqq5ymllnyw7q+keopr2/y135u0poavshhxqwc0w8jzb22adawaepdthkzt5dacvtrhnkktu7xvgucu5xckw7mb6+okdkd71xkvg8j91tkj2calbqghdozrifzrvpy8jyt6s75wteilqsma3+nntducczoop3c+ogjorzuqm/mzuabfd4blejgerx/c8hgo8jesrtpzn45clo2p6kdz2nxpge9pjcgof4u1s/g/jkoswlhm4zellx3hkvlq3xkdlqspgvoo87ofavgdwd6k/7ls8eg7ufnuj29hhz9na1973ktoiyhif1+kszzgmsvcpvrnpglbexuxdbsw3hkw=" },
 
-{ id: "4Vq1q5KgeUHYRPIr", s: "sIBTl/bMsKCEZ/ALjbjvjg==", i: "7m/8dLnaFE05ueCn", d: "8v9J6pTXAaoqfoDFe2auzdmUnqu5Yo+nYIS/ig5J18E3gMk3A3pkj6MELRumpDbZ2uaf6z3+Id96oQ+gMCz29GckYbNnFsc1PKKSPQ==" },
+{ id: "jgj6r78izlfjq8ny", s: "o3yj1vb0yetuqqjajfo2cw==", i: "cyzmlujmofiz4dkg", d: "/h+4ozivcro5xwe9fhyeydwe3q/1ltckur3lmcaqva3uldvq6vzrgdxjnjrkrmhce/pphblp5n2pbwwbw0lvtbiygsxlz2+81sqw9n146l+xl4sd5ibhr5epzbcg" },
+{ id: "dqrim8w32trhjvjm", s: "nrmsrav1uqcyc0wtc75hig==", i: "wslkx4mukbtomg5i", d: "fphznibes3hnrpysccl1bs4t6ecbrz9/7p7xg1vavtea+ku7dl5aj3nskgubxh06lrndaxc/ieyyqp8iew5jpjj3yplc11vh0dtvq1i6ayit2f6xs+rcdmtuj0+p" },
 
-  { id: "UA4dq1P+4SaYS0qF", s: "rlh4yigP4RjouMCHwdb5cg==", i: "+JRx8zMLTAHL/i6a", d: "OoGktwyPerpSopAvOn+3jYvxb9Ad/tEQaz4LJ9UJnLVmX33lOVc5ZXWDqfHB5PC/TDX65RIMhBReY14CwKkyPhkDmhsKQ1yDQ79FaNuEq9GO9UVYUY/dlloDRkyseAzYSqM0DrYA4SoUQg/i6S6NKMgcCTiVc12eyw==" },
+{ id: "/4aumkz2nqnfsa5l", s: "mglucuvckgemgxlpqsbylq==", i: "urmdnkdjzw5k2twp", d: "rfh4unbvkkojfhzsms1zxc/las9jz4u/669+ajcw0ntghi9r7zeh4xbvcwlkz9srxtllhtcohzsyhuzqpv1z3dveqbwnvm/h9s3xtmopjvua9x9thzcwdyqs6586/4pteo1orospfzk1ycjg/yzktnvrqybydzwwt5nezcfubzktjhdxpaag" },
 
-  { id: "kr+f3c1Wa02dNcmT", s: "r7TWvRe5Nkz2OP2thaFjMQ==", i: "PJCyERNWMEtZPP+/", d: "NyO4i2M2jzQL9i7cmKdtMC5r" },
-    { id: "+D2toCeBt45YcPjn", s: "mJfKw6zXku5HTTDQ7J8jOw==", i: "Kcjaj+tPtnVJQlIB", d: "5/UEEMhAG142YASFiDH9KWbJ" },
+{ id: "4vq1q5kgeuhyrpir", s: "sibtl/bmskcez/aljbjvjg==", i: "7m/8dlnafe05uecn", d: "8v9j6ptxaaoqfodfe2auzdmunqu5yo+nyis/ig5j18e3gmk3a3pkj6melrumpdbz2uaf6z3+id96oq+gmcz29gckybnnfsc1pkkspq==" },
 
-{ id: "FkX4e1KQ4x5TPYll", s: "Ecbuzb2y1MCSboHb1zO/xg==", i: "ljEuialENHCGwWm0", d: "AA5/1e48PTPN1xYEaRHUp+TOIxBbnhbpONT4J80b8c6jmcqar0Hp0Pyq3vilmjXY5caLyiRLu8IxTyMaBmGitSgtbs+VWCXJ4Iam1FaMGi7cUVb55gdZVR1nd3zN4ALJkbHycqiwe9w1xEwSksldAwnMgbiqRT/JrpkkejZ2vhll3xaLJ/86qtRjk+lSsMqB4EoSJIbZvL/fUlMV" },
-             
-{ id: "z7Ho+Uc4FQ0sf6pb", s: "n+MtLkYdOwqAF8DekdsN5g==", i: "OTWS6XknHivnNVef", d: "7N//TxHAcQxjz6Yw9SciQxBGNBnLdSVVJE0mMHaxgE1OIr+L53d41zsWj/bNsyHFVxtrAuzHarIVVGDaMW6Cm+z6K2mVkXvVdwgDgPwXorx1dl9mVzhbNCuRFQ7mzGMpRgJgDTQXckEFxFIVtZaQJQ0nCUvIE+/sE+skmyH4drqBH1kWL0Rch/wO" },
+{ id: "ua4dq1p+4says0qf", s: "rlh4yigp4rjoumchwdb5cg==", i: "+jrx8zmltahl/i6a", d: "oogktwyperpsopavon+3jyvxb9ad/teqaz4lj9ujnlvmx33lovc5zxwdqfhb5pc/tdx65rimhbrey14cwkkyphkdmhskq1ydq79fanueq9go9uvyuy/dllodrkyseazysqm0drya4souqg/i6s6nkmgcctivc12eyw==" },
 
-{ id: "DS3Y5wkRvPSNHTjU", s: "nzlysCWDw3UMhfo+7Tvejw==", i: "MZnl5bMpubIhT7sm", d: "kzfkw36SZ0L8kKQj/yUvI0NZrMDVRrPhzpw2sTsVMmnD83eS5asGg95CblJFkV12m8jJxsSrG3rJoYuwVjI6ln20AB1WCmUtzsEPKxLfGVeSHUMvzx6a3AuxFJvFTU8Fk6NNMdWDC8TeUo4PsofVmEd4VoN7LgJdw7PF5deV4UwflYBauRZCX0ym95IbHODZkhAcZwvhzPfLSU6c1ABHZKrbN9/saQPylY++pMZjr9uTCGVZ8Gfk" },
+{ id: "kr+f3c1wa02dncmt", s: "r7twvre5nkz2op2thafjmq==", i: "pjcyernwmetzpp+/", d: "nyo4i2m2jzql9i7cmkdtmc5r" },
+{ id: "+d2tocebt45ycpjn", s: "mjfkw6zxku5httdq7j8jow==", i: "kcjaj+tptnvjqlib", d: "5/ueemhag142yasfidh9kwbj" },
 
-{ id: "yVazsIKAD95XmAVI", s: "xnPND46UsJKH9y79Ya/+bg==", i: "mXZpzuRKbiVp2Wex", d: "tFp+WzheJHuMQWVzw68/21wyELW9UB9jYBua+0Xr4arFw/+6K6VPgu8arNnGLpAAnm1vFiPd143EMgZT4Vn7ubKFeaiZTxMnQvDV/DpDKPs=" },
+{ id: "fkx4e1kq4x5tpyll", s: "ecbuzb2y1mcsbohb1zo/xg==", i: "ljeuialenhcgwwm0", d: "aa5/1e48ptpn1xyearhup+toixbbnhbpont4j80b8c6jmcqar0hp0pyq3vilmjxy5calyirlu8ixtymabmgitsgtbs+vwcxj4iam1famgi7cuvb55gdzvr1nd3zn4aljkbhycqiwe9w1xewsksldawnmgbiqrt/jrpkkejz2vhll3xalj/86qtrjk+lssmqb4eosjibzvl/fulmv" },
 
-{ id: "us+jrZZfmQ6wj7AZ", s: "nap4G2MCjpHeTPfqR6jFxQ==", i: "LcCc8cE4FadJZPKS", d: "cM3XurIJMoMwZnEH/zzXIz8bqwTw2vSKoi6maTIOtj5dFrwoYzDjFUgF0R+OxDxdB4MyKiob3rRDBHY3VJjZ6gOhBTP8SCfE6MsQ4edMIf4AOYFgWPzMJ/XbFs7pLm1jUL8N4FfU/EiK1wlYz+YqEkvciq67IIhIM7Ck4Mp4iYiGEtEr93kNMNbG7JAqBIpB7dKbIznbPbyPAvRyg+NxkUBZxTf2OsN97RB8ZwbiPxOLsmfT5k+6uNzkTltoVNATuCVDRiGvFeVyeK4OLNOdOufQcXOI1umjPzYl+pTdip5k1xSE6dOV3+C1yj61EJ7R/L4DjyqynJKwWWozY/HIspl48QHak5AEo0Smf93gcxII1vMRsDLbMgjOR5nLMT1pW5DGIdIC3cJXvagGgrACVyMC/w+ZXs0I2unC+iLdm9rHqwIUzlrYKLnuNt6YGLR5MyJyRdC7C825YC/piJpT1vn5P93CLmzm3OI/XFHZVLpATmEuiJSLL8XA+7XW3ViepA2N6tndlr6INWss+esV0Mz4nEAyVbYQSHbXBCHaq1hneqRDAOI5mhJJXDnmR9I72MsE75a2tbdIN/BQO+5vRGH6bbp0ahVMsKAyck0KihjGTKYo7R8=" },
+{ id: "z7ho+uc4fq0sf6pb", s: "n+mtlkydowqaf8dekdsn5g==", i: "otws6xknhivnnvef", d: "7n//txhacqxjz6yw9sciqxbgnbnldsvvje0mmhaxge1oir+l53d41zswj/bnsyhfvxtrauzharivvgdamw6cm+z6k2mvkxvvdwgdgpwxorx1dl9mvzhbncurfq7mzgmprgjgdtqxckefxfivtzaqjq0ncuvie+/se+skmyh4drqbh1kwl0rch/wo" },
 
-{ id: "5xDqLd2q9PExakej", s: "13Pd/mHUY2ZbeR9ZoYYmmA==", i: "b0PxrwM0oS7LO+Tb", d: "9wtb849UEAob6oIzItZjOuD1nLSXsGsiDQdJN+oJv8PVhxS4DVqN22yeuNHA/4gYIwyU9XHzhA4KHACyT2msVIggTrk9rTXV8jZSvnx1BJh++U/tGyejNnjhRQPmqlE/HiSzAtSxWlsBvlojGr+Uhxuc2oME9KCtPoKqoMu1NJyvNeFBoAkCROXBoRzOCmrP3LLuKUWMuXV9urVUghSZcUX3W1FeXlCT/uXnhAqXVQ6IqeFl6TH+54G1y1cUskYoJFblcIeVXerXMlco701XWb0dZU0NDfBFduWUzLtjZWIv8xPk1doiLGFCJLP4JazZ5OnOjlkyh6c+nB0hFLlMqqJZemjuM4GEOzXAV6XRb8iAHQgZacMzG+q4WGCyWFwh2v9EiDMrNnkrwGdgZRCuo7rrdgN0XDjAtgF2wAj0Xa6hUDSPisrZL/WR86YWBLBOeiBZak3IHb56aSZLnSQBj69EDVpzeKt1JKOj8ec7/fv5AbTJxKIShCPUIyctCTxNssM6ft0mj21wAzNMmZtGnBoKma22l9FZAl2YsHwkzWlroOHKXT3neQzApu2J1EDfgxzNm3Q=" },
+{ id: "ds3y5wkrvpsnhtju", s: "nzlyscwdw3umhfo+7tvejw==", i: "mznl5bmpubiht7sm", d: "kzfkw36sz0l8kkqj/yuvi0nzrmdvrrphzpw2stsvmmnd83es5asgg95cbljfkv12m8jjxssrg3rjoyuwvji6ln20ab1wcmutzsepkxlfgveshumvzx6a3auxfjvftu8fk6nnmdwdc8teuo4psofvmed4von7lgjdw7pf5dev4uwflybaurzcx0ym95ibhodzkhaczwvhzpflsu6c1abhzkrbn9/saqpyly++pmzjr9utcgvz8gfk" },
 
-{ id: "yMF8Mtzf3UqyfOg5", s: "Z9i5PjBnsLPszxy/UNB0yQ==", i: "jUTtJ+twx8JqD85I", d: "ljX5XzFhDNcex90nhy69NCPUfjpkru0OiQUyIft4OxxPLatCJ+hVqO6XgT0TwoDAjYL5nN7lkP1xGcdmcsyvaiCuvViawM7dMmShJ7w2UkntqdFpPRiulyzDPF3O7vo30acdXRQIO4OcbvAvULZCVELik0pK0QsQNhp7KWswwBhUEhmtxNwLZGLyFOq/FMPlHeqhujdokl7LeMepOnvVjscWvYYEu8PyeeHes2hm8Id9wzmRgpIcIoR4izGDba0nR7yMnlf3w6iuV3+0BlqxMP0tBtEhxSa92P9gopqZw7KyFAKPtEN0UmjbPe7PTrx29besVCKB6sXojfqeEiIxpPaxa1uCKpHVkow0Zq1jGZmCSKzkRn4hXffIrCRDVOaIt9gTVNt2HOeLGRLEkQgJaRiNoQWv0004c+/IZkHJACkIc50Kqe1NKFjG3Y85LJAgFINClbm3IJ7N1q6Vsdoy/86KU48oEC2r092cg50VhTkno7OI46w9XSVdN47nRR7dOeY8vJFOe/M6gVpvvZzeWjZ2q+hkS5mAE/rv05W4343zTubyvX45/BJiu1dymi/adGv4be/qzzkWCO8DnwyJhFE4EM8byOZy1VzjjpLgKFoQqoa7sgRNFFfJ0f0eQSugnhyl03TEao8Sit+GDSR84obUZmuO7ljwP+5rLtNW9TgV1hLzPBsMeElE4+7WaP70dWHGl3jMFav5AyTV8oTQ2zZ8GXSfc2gc2K4c1SIvnnfTy4gIXYA2jNZA19Sg4JkxaHWxrCTI6Bwj9URyqg+BKFTwdeISOA8/FoUC79gnmYiB2IEsv9NVQ1NiVihf7uHqq61J9ImAzrkwd8343/IoUsdQJxJAbdGdFvVeviYLKlbXICl+RZiice2Dg4g8xZXMqd/tjDnjn7qAVKKc3oO/hXeNQ5meSQTlGWodKY/jCM0SLb5M/zYv4JAiF70jJsr+Azfm/hrCPMbUD3mfwkzdwBLpomLv3kFART1MSoLxD4XZbPgyZAprNaW4mi0/pis6FeRQyIIJBOABMxjoNNPr4pmOWkblZRFCV2ohnxSNZoc+jriOV7yHgA5l8yQJIP55TND+xmw590B3LzJUUcZnGNvRP6l4Nj8WUxOpIMyWxMduex5j+gkUklmBVKDA/kjIgdgZ+apIsC0ZZucfmlFlcko9sW1gi+jOgL33Hwm3ULnK+XSFpzERyq229EEt9WTx6P1FBZY4s8DT9nUwsOk9q0um5IggmHM0uT/PaESqECCyI2eWdUYLdJL6yMTZXMOkvUoKBxzVRbvH75/dsZ7aba+7vNChp3ksYMT1CmEIuqzhSVYhcayLLknpcDJUYoghHgu36IfePVkOmaCC/sqf40pmpH+XAe0/Z8dnPBibNjvUtxtLHJJnnLXXlT96oF4euZgHbd3kvHv6jlUKWUo04IiUINp9R6VC69g6Sy6ckNS/osytt8wqUq5mbIYgaYwyWox8A+w3HFzMIPpAyruRHtIUeoMZjzCgi+xPapTRR2pWFFxtf7mUy6OYQmTA5YoP1L0lhMWjDKk7AsJmLriTlte+qIqL6pfnmVyOA/85QqWVASmkX2cUOAOZ78am5VZsS2coyIHrARxLiDGQ7KrAH9fY8KxuPbIebtRaLHQgi7BUi/1ebSP28vLMn8hO5L1cNdc3urcsgxNBCPRL0wwhuCxxKe1/E53zFoF5Io+DqHJDzsG8a416R5XI+282roK0B+ojq0DkUjuf3UMGx4ErpD+lcTGdH39L6IwRtcFWOISzOOEtixbQxw2K70If9Wz1YTy78/yvzD0k0NKcVVm4o5B7iT7NNu1nrAlgmSx8GL9Xu4prDe9aRfPkRNy6dmGYqUObe+XkpBkYfU+dMN2ou1imZe4R/x5onDRjEyPdHnHq28wpav4ainq/XG0SH37MbRgfyHfn66qcyvTg7iszTH3ptjsvVVEDsfBSK9FPhAd+PQ==" },
+{ id: "yvazsikad95xmavi", s: "xnpnd46usjkh9y79ya/+bg==", i: "mxzpzurkbivp2wex", d: "tfp+wzhejhumqwvzw68/21wyelw9ub9jybua+0xr4arfw/+6k6vpgu8arnnglpaanm1vfipd143emgzt4vn7ubkfeaiztxmnqvdv/dpdkps=" },
 
+{ id: "us+jrzzfmq6wj7az", s: "nap4g2mcjphetpfqr6jfxq==", i: "lccc8ce4fadjzpks", d: "cm3xurijmomwzneh/zzxiz8bqwtw2vskoi6matiotj5dfrwoyzdjfugf0r+oxdxdb4mykiob3rrdbhy3vjjz6gohbtp8scfe6msq4edmif4aoyfgwpzmj/xbfs7plm1jul8n4ffu/eik1wlyz+yqekvciq67iihim7ck4mp4iyigeter93knmnbg7jaqbipb7dkbiznbpbypavryg+nxkubzxtf2osn97rb8zwbipxolsmft5k+6unzktltovnatucvdrigvfevyek4olnodoufqcxoi1umjpzyl+ptdip5k1xse6dov3+c1yj61ej7r/l4djyqynjkwwwozy/hispl48qhak5aeo0smf93gcxii1vmrsdlbmgjor5nlmt1pw5dgidic3cjxvagggracvymc/w+zxs0i2unc+ildm9rhqwiuzlryklnunt6yglr5myjyrdc7c825yc/pijpt1vn5p93clmzm3oi/xfhzvlpatmeuijsll8xa+7xw3viepa2n6tndlr6inwss+esv0mz4neayvbyqshbxbchaq1hneqrdaoi5mhjjxdnmr9i72mse75a2tbdin/bqo+5vrgh6bbp0ahvmskayck0kihjgtkyo7r8=" },
 
-{ id: "G8ynZQRdiI2aGenh", s: "amEQzLJd0PwjLRw88zVxfQ==", i: "a/69gJEY3gmT0Qri", d: "MR9BXbKJ9K4+m3DkucCMqFFaT/Cwv+IxlSBzlz7CzIJKkeCkWnHWxqqvyz9NYCEqhmBxDuOFHiYHp9vM4DuqkUklL9nQ/ptPspYgbdjWMadxCy2cgsXVXFK5uhegGNc+uEvJrSljqY7rULmWVXF4Fqqlwg89Q9YT+vXWcOQMFdjj5QcH6YVND/Q/mV2at02Icrl0uXE2x66EW//I3/y3+dU=" },
+{ id: "5xdqld2q9pexakej", s: "13pd/mhuy2zber9zoyymma==", i: "b0pxrwm0os7lo+tb", d: "9wtb849ueaob6oizitzjoud1nlsxsgsidqdjn+ojv8pvhxs4dvqn22yeunha/4gyiwyu9xhzha4khacyt2msviggtrk9rtxv8jzsvnx1bjh++u/tgyejnnjhrqpmqle/hiszatsxwlsbvlojgr+uhxuc2ome9kctpokqomu1njyvnefboakcroxborzocmrp3llukuwmuxv9urvughszcux3w1fexlct/uxnhaqxvq6iqefl6th+54g1y1cuskyojfblcievxerxmlco701xwb0dzu0ndfbfduwuzltjzwiv8xpk1doilgfcjlp4jazz5onojlkyh6c+nb0hfllmqqjzemjum4geozxav6xrb8iahqgzacmzg+q4wgcywfwh2v9eidmrnnkrwgdgzrcuo7rrdgn0xdjatgf2waj0xa6hudspisrzl/wr86ywblboeibzak3ihb56aszlnsqbj69edvpzekt1jkoj8ec7/fv5abtjxkishcpuiyctctxnssm6ft0mj21waznmmztgnbokma22l9fzal2yshwkzwlroohkxt3neqzapu2j1edfgxznm3q=" },
 
-{ id: "Fe5b/92WsWKCIyeT", s: "a5tfh8Vm4qjTuldiPMVFhQ==", i: "+Eg2rOpUDp8yoMT2", d: "j9dBFTWkrcIeHY+SVErmfCZSCxbu9VtulfDORVYxUZgFUCwiWKDABlDA0gF4/wqxIwesuY8Bs2udoeHV2CocqA3a/rB4iT+mgJHJTp3N8Pxe1vUKJlU/3/vUDQxjEAWgtOqduvWY+QQYKrdSzB9E0vDrm1Gguzy0xPAnm1jn5atli15a7veW/zVkTLhFS65ZBvlKmh5oGoJAD7tk9nXq5YINkfH4USEVJ5KWz97T0d1Ou5yVOM+feigyicnCGqmFCIl9uQToKsGZ8h5GGtjA0g==" },
+{ id: "ymf8mtzf3uqyfog5", s: "z9i5pjbnslpszxy/unb0yq==", i: "juttj+twx8jqd85i", d: "ljx5xzfhdncex90nhy69ncpufjpkru0oiquyift4oxxplatcj+hvqo6xgt0twodajyl5nn7lkp1xgcdmcsyvaicuvviawm7dmmshj7w2ukntqdfppriulyzdpf3o7vo30acdxrqio4ocbvavulzcvelik0pk0qsqnhp7kwswwbhuehmtxnwlzglyfoq/fmplheqhujdokl7lemeponvvjscwvyyeu8pyeehes2hm8id9wzmrgpicior4izgdba0nr7ymnlf3w6iuv3+0blqxmp0tbtehxsa92p9gopqzw7kyfakpten0umjbpe7ptrx29besvckb6sxojfqeeiixppaxa1uckphvkow0zq1jgzmcskzkrn4hxffircrdvoait9gtvnt2hoelgrlekqgjarinoqwv0004c+/izkhjackic50kqe1nkfjg3y85ljagfinclbm3ij7n1q6vsdoy/86ku48oec2r092cg50vhtkno7oi46w9xsvdn47nrr7doey8vjfoe/m6gvpvvzzewjz2q+hks5mae/rv05w4343ztubyvx45/bjiu1dymi/adgv4be/qzzkwco8dnwyjhfe4em8byozy1vzjjplgkfoqqoa7sgrnfffj0f0eqsugnhyl03teao8sit+gdsr84obuzmuo7ljwp+5rltnw9tgv1hlzpbsmeele4+7wap70dwhgl3jmfav5aytv8otq2zz8gxsfc2gc2k4c1sivnnfty4gixya2jnza19sg4jkxahwxrcti6bwj9uryqg+bkftwdeisoa8/fouc79gnmyib2iesv9nvq1nivihf7uhqq61j9imazrkwd8343/iousdqjxjabdgdfvveviylklbxicl+rziice2dg4g8xzxmqd/tjdnjn7qavkkc3oo/hxenq5mesqtlgwodky/jcm0slb5m/zyv4jaif70jjsr+azfm/hrcpmbud3mfwkzdwblpomlv3kfart1msolxd4xzbpgyzaprnaw4mi0/pis6ferqyiijboabmxjonnpr4pmowkblzrfcv2ohnxsnzoc+jriov7yhga5l8yqjip55tnd+xmw590b3lzjuuczngnvrp6l4nj8wuxopimywxmduex5j+gkuklmbvkda/kjigdgz+apisc0zzucfmlflcko9sw1gi+jogl33hwm3ulnk+xsfpzeryq229eet9wtx6p1fbzy4s8dt9nuwsok9q0um5iggmhm0ut/paesqeccyi2ewduyldjl6ymtzxmokvuokbxzvrbvh75/dsz7aba+7vnchp3ksymt1cmeiuqzhsvyhcayllknpcdjuyoghhgu36ifepvkomacc/sqf40pmph+xae0/z8dnpbibnjvutxtlhjjnnlxxlt96of4euzghbd3kvhv6jlukwuo04iiuinp9r6vc69g6sy6ckns/osytt8wquq5mbiygaywywox8a+w3hfzmippayrurhtiueomzjzcgi+xpaptrr2pwffxtf7muy6oyqmta5yop1l0lhmwjdkk7asjmlritlte+qiql6pfnmvyoa/85qqwvasmkx2cuoaoz78am5vzss2coyihrarxlidgq7krah9fy8kxupbiebtralhqgi7bui/1ebsp28vlmn8ho5l1cndc3urcsgxnbcprl0wwhucxxke1/e53zfof5io+dqhjdzsg8a416r5xi+282rok0b+ojq0dkujuf3umgx4erpd+lctgdh39l6iwrtcfwoiszooetixbqxw2k70if9wz1yty78/yvzd0k0nkcvvm4o5b7it7nnu1nralgmsx8gl9xu4prde9arfpkrny6dmgyquobe+xkpbkyfu+dmn2ou1imze4r/x5ondrjeypdhnhq28wpav4ainq/xg0sh37mbrgfyhfn66qcyvtg7iszth3ptjsvvvedsfbsk9fphad+pq==" },
 
-{ id: "XAxoDndS2HOvBn75", s: "zC//NbfqqejU+sIA6/HmOg==", i: "fcyZ/KfztlqeaXwo", d: "e0RM9VY2eIj8QH7s6EjTPvoHLbW6y1XzFt3z0eBh181D9A7lL7oGo8GyjSvO+xDceNyFvmUhSuIBvjBGc9d68Xd7EYCfSQ13LM2/XDw76RLXaEZdahQ7CUW45h7Fj6SzaTaTjZl8hPoPb5nYkvTlV3ck+xx/ViFHxb7ydwIjHcVdii/zvgFhohIQLXgxh5o=" },
 
-{ id: "weiJW7a1pm4YVYMF", s: "CTAyMCAgQiKlRJuaipIFJA==", i: "RpVtI8l8mSiQ12e5", d: "iSKlXw4Qtq3tN6xorbf2R3EOOpwuKgAUSGdUIawZdmJY1YqtwuMDqfyPseFP6VeAttmLugCw6rN8M0kz4cCdIeYaD+gN9UNFoE5QED2QTIOQBaXC2w2T6wVaNk718hlin8TfO97lwBUTDasPxVL+NtrJO7zfukTLIP3rZrCTdvsEl7LPBSWYjdutcCMfwagQDFLkY/figdGwgag2XyqTFpcCdSDl92m8SvCBShWObeFwIXT++dQmuAtGi3lKNKIAu/RMg5RHa6LccpgIg7NjEyMc2tenBZAfGMXtdRPQARZmul8=" },
+{ id: "g8ynzqrdii2agenh", s: "ameqzljd0pwjlrw88zvxfq==", i: "a/69gjey3gmt0qri", d: "mr9bxbkj9k4+m3dkuccmqffat/cwv+ixlsbzlz7czijkkeckwnhwxqqvyz9nyceqhmbxduofhiyhp9vm4duqkukll9nq/ptpspygbdjwmadxcy2cgsxvxfk5uheggnc+uevjrsljqy7rulmwvxf4fqqlwg89q9yt+vxwcoqmfdjj5qch6yvnd/q/mv2at02icrl0uxe2x66ew//i3/y3+du=" },
 
-{ id: "6j7vyncpf9SxaVYu", s: "5TjmIOjwI6a4V5cpAHAGLA==", i: "4PSXZ2EYYtznv3LE", d: "yWBNeYEbF4OYdUIBHNKNs5BThKHICacUvIrAIXq3nWrvME0MMMeNq/yYAThSLKOgu61M0dQsHXig5YzlkC9uKLhx/Y4iTFKTBbegIR2dsKc=" },
+{ id: "fe5b/92wswkciyet", s: "a5tfh8vm4qjtuldipmvfhq==", i: "+eg2ropudp8yomt2", d: "j9dbftwkrciehy+svermfczscxbu9vtulfdorvyxuzgfucwiwkdablda0gf4/wqxiwesuy8bs2udoehv2cocqa3a/rb4it+mgjhjtp3n8pxe1vukjlu/3/vudqxjeawgtoqduvwy+qqykrdszb9e0vdrm1gguzy0xpanm1jn5atli15a7vew/zvktlhfs65zbvlkmh5ogojad7tk9nxq5yinkfh4usevj5kwz97t0d1ou5yvom+feigyicncgqmfcil9uqtoksgz8h5ggtja0g==" },
 
-{ id: "rwwilPGS5DDSkp29", s: "0OSkIu/OOIScL/pSriv/zQ==", i: "ZpR4T5B92iYXsyzO", d: "QjnFAOS5DGEUHqYm3xPjd10dTteXbhTF3Gx851jejSamIzgIHEzOii6eXDb/iXeu2CEar6Ff8ybRO6RCebPhP2wr7NKs5vG6tXUbhPtamgmKroUxUQ==" },
+{ id: "xaxodnds2hovbn75", s: "zc//nbfqqeju+sia6/hmog==", i: "fcyz/kfztlqeaxwo", d: "e0rm9vy2eij8qh7s6ejtpvohlbw6y1xzft3z0ebh181d9a7ll7ogo8gyjsvo+xdcenyfvmuhsuibvjbgc9d68xd7eycfsq13lm2/xdw76rlxaezdahq7cuw45h7fj6szatatjzl8hpopb5nykvtlv3ck+xx/vifhxb7ydwijhcvdii/zvgfhohiqlxgxh5o=" },
 
-{ id: "ilvTrMfzFnmNUF/W", s: "qfncd0EQ1ST3uzrY+3hlkQ==", i: "PZZOLPSH8X7mCDmC", d: "VaBCqazq4PENpYZjJAOGWgFwAljBTCmW5SEtRve2VKSzA+E7pmEwdGczGwdlmtmihcTIs3kK1aYuSTtaf9GKBQ==" },
+{ id: "weijw7a1pm4yvymf", s: "ctaymcagqiklrjuaipifja==", i: "rpvti8l8msiq12e5", d: "isklxw4qtq3tn6xorbf2r3eoopwukgausgduiawzdmjy1yqtwumdqfypsefp6veattmlugcw6rn8m0kz4ccdieyad+gn9unfoe5qed2qtioqbaxc2w2t6wvank718hlin8tfo97lwbutdaspxvl+ntrjo7zfuktlip3rzrctdvsel7lpbswyjdutccmfwagqdflky/figdgwgag2xyqtfpccdsdl92m8svcbshwobefwixt++dqmuatgi3lknkiau/rmg5rha6lccpgig7njeymc2tenbzafgmxtdrpqarzmul8=" },
 
-{ id: "X2A/veeH4BW+I1AZ", s: "HRZZJH9zFuHsr3WcR2UuIA==", i: "+4ZuI5i5jJbG3Dgu", d: "rXvYONE15vdO77zUEw/EhiuT7qg++tWmU9e+GCZnZHcFLO7z91q159jUW9eVClg6e6/1NUaEaC+fiE1XUKqfMZyGzqSol2fxMzUAgU7fJBVFKsO270dsWQ5CO6/NA4ek4qSR1KCjlFUpSrNpNUcmEB1XgshK0tqVg6QJCT5a0qUGp6cUeO+zwVA0k2sTCqCgQ92nmg8Iz0PLB85PRN+EB/QpGMU6M6Ifqdtwbn9CZRBu4ZKVlbauF5JnOjt++9mTpLQw1cq5H5bsGsV1Xg5VC4huW7AOY8sPdFFL0u2Ih5HQx1LNQ8geaz4L0ECjG0pfst5V5TRtr8cKLTpKnQ3BpB30u6MEgV2hgZHUhogUYuG0/XdoOeT+BKbI6DOSCJI0FGK+WDmHdcgDQIwHMVITw+olKHo1i0mDorv5CYuUTSLMZH0lGirsSMulDRfoUqfO+kAn0eEPmgvExLNIw+5ueoaAqNxLSYm9fjXBGh3MnkKMkoLmyzpdUPsGdoNMHrqGrCqMY/7nP2HsY3kNqBc5Hlwazojqoy0Ti17gV0aohuGNU+nnV8svnGzBoYwPmzfmovAp8x09GD92r0eKYVk/c+xRCeqHi7UEAcOZ1SsJHFeg3kB1HU3jqFhKFPpnq/L9xnwpxFNjo+94d7mC3A1vi11KUcs7ytEwfb93xXEqCWs9djHrYJ8vXuPedsuRwWdHfppUdKgIseSGEmE2CR4+a8diUdlHDNq34cO+G+9baL9ZYkyzepWf1OtR5mT7w7Mcj/4VEL3eGn3lgrPlIuXkkpoMh1mnPi/PlNVIAZVC1OG8FVJ3DnB9Mw+nJ6mKosaOmHUCMr0Ijt8LEbu2IoJM7c4k+5u79kxQ/DasDKYJKMqIPh7svirCswZc4yXbXj5B28TO3W0Ja0oZIQvw5ac1bSP+9Vke3rApRPIHwWTeX5WCqMkOLZ2sChCAJRWEd8d6E/SYxTHLOuz60LTFUu3KtiJ1Q9ed54HA2GiZo0O+YcEPXW7rZ7DbTRTtQBagg86b0/FVnEBI4V3/vqSK/EvTXIKqpUsuWMsJf35VdxjVG04FCVo=" },
+{ id: "6j7vyncpf9sxavyu", s: "5tjmiojwi6a4v5cpahagla==", i: "4psxz2eyytznv3le", d: "ywbneyebf4oyduibhnkns5bthkhicacuviraixq3nwrvme0mmmenq/yyathslkogu61m0dqshxig5yzlkc9uklhx/y4itfktbbegir2dskc=" },
 
-{ id: "PsLKWBHEtfEXZJtc", s: "BtcAs0WGeYTFr6E9XeN1sA==", i: "LK/AT55cI5Ev2l3w", d: "5KA8dXcWrXrmOudMTKV5DX3o1WzUjxCVMzMxkwsk+h8WIvGIPGOIm286uxsCDP3JooHcc9lNl3t6b3OEuLCuNmFrQqUj1U9WY8Vce2v4oP5tpT0AEtpwy/jTnfn5oqjy2KGVGyM+wDV3buz2NwoCUua9PDUyPsxw/hgranBBqMb3MYn7Z1NPfC+OOuWS+7m2LYYnRYaq8beuk9OPb6/0KLGW4L+G+UM9WWDksxwvm6eBCEWPoy6o7BDhm1oZA/oHwdvehtKWRUCduZjf0RjiLxbHKGBokYmv84Pn+hx7UlSIbA6wbggeMlQaNXZXqDGFps8kQqTLzbt+1OjsC4UHma5LxfweSJ/Q15F1ShgI4a5Dv4kIBDwTNFUBrBKfFOcVPee3PemI65yJ71bpbRFOmEL6zE9jY0CHH5knUq8+EfMFzxPJ1XPgvKF7cciGhJdZWkmwZJwMPRcANR2ZoJr+U4uXiPB9wfqry6NR5IC4T4aH4HTdzuZrhpTgwLf6+ZzPr866KJ4gNcQOEVzM9hkTzJ+9T5FpmGBlM78wVsxwGAcbT2X09D5852z46Rt3wheKRNVw3njJqTu1RwdcCbJp7Gko55uXGYAqaeZIa4Vr7mAUaV9DCLLrt2slOSXSMHtHI9bX1naDrCtxNEUFoFt6cpRiqePZTDA+LM1xUZiATW+pZa8zU5I5Lnrso9hYC5PqUXnRY0I37LE27TOimxEnTJcwSlkeAtNg3ZzX9Nw870ms+wh6KjRwriLEpbWXEnUXTWNlaLGYSFc86xp1Z7TGIcOwntlMeUsN2FRvKEWfJ93871orQ27L89eX1s+dbLN2Dx2AMMf8oP6o1qWtw5Who7lDDWa4itPDl+7h/W0oeH4KYtttFdWdKHHPTqmbL8M2ozA8U3KCzSnf8TI1h8jOe98U/6IfRfi1a1dURq5qBYksDsA5ynRO4Ucq8bEIsgeELyEzCpsYfDLdMg4B5RSi6RbsicHuQm8uasyAsONO75WXxMTfVW+7usG/sCQC1IgWcFWSB52mgsdX+Mu3rKFtd/lajAqWIGdZH4xTOx328XLU7yE=" },
+{ id: "rwwilpgs5ddskp29", s: "0oskiu/ooiscl/psriv/zq==", i: "zpr4t5b92iyxsyzo", d: "qjnfaos5dgeuhqym3xpjd10dttexbhtf3gx851jejsamizgihezoii6exdb/ixeu2cear6ff8ybro6rcebphp2wr7nks5vg6txubhptamgmkrouxuq==" },
 
-{ id: "6htk0gMU6EAd6cJR", s: "qVP3DOLApNx9G1h/Vcbfyw==", i: "zx7ob6YoiKUscrDL", d: "JUnYKhNQ/ASgrqHpWgbduB3nE8ngOQUwa8kjS2m6mek6cLT0sEAydtzx/UXt/w+iMMS6AyPa8IxUJE/LgZKD295xUFz3b4ORi81MXcOTL6WOU6UogpfBKOz3bUpdAvg340NU/Ej4uAkK7xv9omKe9EJSSR0/KTErnTb+Pp5niWF4BugGpgrDJKfBj3U20h2Uxg==" },
+{ id: "ilvtrmfzfnmnuf/w", s: "qfncd0eq1st3uzry+3hlkq==", i: "pzzolpsh8x7mcdmc", d: "vabcqazq4penpyzjjaogwgfwaljbtcmw5setrve2vksza+e7pmewdgczgwdlmtmihctis3kk1ayusttaf9gkbq==" },
 
-{ id: "y7tOxL4AWiTTgIES", s: "CfDIQsKI0f9a7nqC1DtsPA==", i: "EKHQD9YPTZ4VLHjM", d: "PPLQx96wCWPD7ewLQsNgEhVeeYS+QObekzeO8Vj5NCxLrISc8BL+Lj27LcGC2M42mNvGtHSKbX+VW87yGZnO/JYlcRZq2g==" },
+{ id: "x2a/veeh4bw+i1az", s: "hrzzjh9zfuhsr3wcr2uuia==", i: "+4zui5i5jjbg3dgu", d: "rxvyone15vdo77zuew/ehiut7qg++twmu9e+gcznzhcflo7z91q159juw9evclg6e6/1nuaeac+fie1xukqfmzygzqsol2fxmzuagu7fjbvfkso270dswq5co6/na4ek4qsr1kcjlfupsrnpnucmeb1xgshk0tqvg6qjct5a0qugp6cueo+zwva0k2stcqcgq92nmg8iz0plb85prn+eb/qpgmu6m6ifqdtwbn9czrbu4zkvlbauf5jnojt++9mtplqw1cq5h5bsgsv1xg5vc4huw7aoy8spdffl0u2ih5hqx1lnq8geaz4l0ecjg0pfst5v5trtr8ckltpknq3bpb30u6megv2hgzhuhoguyug0/xdooet+bkbi6doscji0fgk+wdmhdcgdqiwhmvitw+olkho1i0mdorv5cyuutslmzh0lgirssmuldrfouqfo+kan0eepmgvexlniw+5ueoaaqnxlsym9fjxbgh3mnkkmkolmyzpdupsgdonmhrqgrcqmy/7np2hsy3knqbc5hlwazojqoy0ti17gv0aohugnu+nnv8svngzboywpmzfmovap8x09gd92r0ekyvk/c+xrceqhi7ueacoz1ssjhfeg3kb1hu3jqfhkfppnq/l9xnwpxfnjo+94d7mc3a1vi11kucs7ytewfb93xxeqcws9djhryj8vxupedsurwwdhfppudkgisesgeme2cr4+a8diudlhdnq34co+g+9bal9zykyzepwf1otr5mt7w7mcj/4vel3egn3lgrpliuxkkpomh1mnpi/plnviazvc1og8fvj3dnb9mw+nj6mkosaomhucmr0ijt8lebu2iojm7c4k+5u79kxq/dasdkyjkmqiph7svircswzc4yxbxj5b28to3w0ja0oziqvw5ac1bsp+9vke3raprpihwwtex5wcqmkolz2schcajrwed8d6e/syxthlouz60ltfuu3ktij1q9ed54ha2gizo0o+ycepxw7rz7dbtrttqbagg86b0/fvnebi4v3/vqsk/evtxikqpusuwmsjf35vdxjvg04fcvo=" },
 
-{ id: "ARWqMAOCaD70XcyX", s: "oM24dqRq/lQShXuTjHVpGg==", i: "MYGxBuDn41bAKlg3", d: "Bp+UCFcllYiYMX7yT8PRLZHugWfoEjfn4kyvBv5Puo0/HLmy/Trnw65LM0PQ5jBdllNi1MYPQlQWcTkM5nZzy8IuVXy5X/nMA2ghMsAu7UB/bfAF0OSPl3e6ua+7w5ixhxSCw4bJXj+bkUwU3ZCVOFG2uuDU1yaOLuHKV6BX+HGYJIFZYqNfOeBgWHsqmfWC07t/dUXFzV9SCQ==" },
+{ id: "pslkwbhetfexzjtc", s: "btcas0wgeytfr6e9xen1sa==", i: "lk/at55ci5ev2l3w", d: "5ka8dxcwrxrmoudmtkv5dx3o1wzujxcvmzmxkwsk+h8wivgipgoim286uxscdp3joohcc9lnl3t6b3oeulcunmfrqquj1u9wy8vce2v4op5tpt0aetpwy/jtnfn5oqjy2kgvgym+wdv3buz2nwocuua9pduypsxw/hgranbbqmb3myn7z1npfc+oouws+7m2lyynryaq8beuk9opb6/0klgw4l+g+um9wwdksxwvm6ebcewpoy6o7bdhm1oza/ohwdvehtkwrucduzjf0rjilxbhkgbokymv84pn+hx7ulsiba6wbggemlqanxzxqdgfps8kqqtlzbt+1ojsc4uhma5lxfwesj/q15f1shgi4a5dv4kibdwtnfubrbkffocvpee3pemi65yj71bpbrfomel6ze9jy0chh5knuq8+efmfzxpj1xpgvkf7ccighjdzwkmwzjwmprcanr2zojr+u4uxipb9wfqry6nr5ic4t4ah4htdzuzrhptgwlf6+zzpr866kj4gncqoevzm9hktzj+9t5fpmgblm78wvsxwgacbt2x09d5852z46rt3whekrnvw3njjqtu1rwdccbjp7gko55uxgyaqaezia4vr7mauav9dcllrt2slosxsmhthi9bx1nadrctxneufoft6cpriqepztda+lm1xuziatw+pza8zu5i5lnrso9hyc5pquxnry0i37le27toimxentjcwslkeatng3zzx9nw870ms+wh6kjrwrilepbwxenuxtwnlalgysfc86xp1z7tgicowntlmeusn2frvkewfj93871orq27l89ex1s+dbln2dx2ammf8op6o1qwtw5who7lddwa4itpdl+7h/w0oeh4kytttfdwdkhhptqmbl8m2oza8u3kczsnf8ti1h8joe98u/6ifrfi1a1durq5qbyksdsa5ynro4ucq8beisgeelyezcpsyfdldmg4b5rsi6rbsichuqm8uasyasono75wxxmtfvw+7usg/scqc1igwcfwsb52mgsdx+mu3rkftd/lajaqwigdzh4xtox328xlu7ye=" },
 
-{ id: "NjDLy7aSN4MStd9Z", s: "ySw9ZN0dUJDZYG61PlET/g==", i: "kttrn1f4zxpbQNUk", d: "W1AmAsXCIqoPwFUuxOjzIH0ED1cUpvE9lkIzVviVxOtdl7jIyIqo1In2p9bekq8m/+hTm2PmKZLB8CRU2pUqFoZwAbM=" },
+{ id: "6htk0gmu6ead6cjr", s: "qvp3dolapnx9g1h/vcbfyw==", i: "zx7ob6yoikuscrdl", d: "junykhnq/asgrqhpwgbdub3ne8ngoquwa8kjs2m6mek6clt0seaydtzx/uxt/w+imms6aypa8ixuje/lgzkd295xufz3b4ori81mxcotl6wou6uogpfbkoz3bupdavg340nu/ej4uakk7xv9omke9ejssr0/kterntb+pp5niwf4buggpgrdjkfbj3u20h2uxg==" },
 
-{ id: "IaEqw0NU0E/5ugUZ", s: "USVw0zCcTd+KJ4U1dhEXxw==", i: "PBQaYxTQhlxVyViJ", d: "vr7hQipyIuJ5rYf6xl1NmcGpsrKSTgXWOXYiPxd0N7hM18lwzxowdojQowmkZWyJY6UdmxDJqaEUJvzmSrmH919URTyMlPYhRy95F4HPyaWIA6SUAS7ahiYcd5dL54ip1dBzjhtgMojgrQibjAHawDE1YLCtI3Mp+/vC/n0f+BZrtpSRkP8/25CfO2M+LhOknhYWOdMJSOdMgCZcdVnCAXVseUrzKvH1f/fbolxyxdsh//Uzl8wxz1JfL1KQpvuuUQVdrN5CfvDcN4I6QTKNwCCf7TdbA+q1Q0Bq0KrGuPu27bRUr2DCjk4D75y0WymuvCmbeSudPZm1h75L/wLjyN0/B1VBG4pxwPFhGpvoPkohlNjuQN3uunRkRZ9Yc8zj5H5TcATqZPIKwbbhQTMmA2gvMe98yF2YpRHxs9K9MAP8H0gzFe8ASEGYR79iuKva81L91LpD7m9S3tm5Zws1HLKYSKvRxEwKyVgQVKw/Rrrh6rpjBIMQLqQwz2VmLcfPMzpsUpYp+PnPnzQLLpMpgqFZD+7Vbnz1lGlmWzAqUo8Kyavs6RyGI6ts/uXSp/lGvZ90dEABsGg6N6yDFR/XQabHGXuE7ppyuTCxKbm1rdTyxKQq7K+BdIAaYCZYO6wJ6QFReBcsHgI3Zw8ROyCn+mrzd4PVk9HoRdUl0HsR/z5ZUw==" },
+{ id: "y7toxl4awittgies", s: "cfdiqski0f9a7nqc1dtspa==", i: "ekhqd9yptz4vlhjm", d: "pplqx96wcwpd7ewlqsngehveeys+qobekzeo8vj5ncxlrisc8bl+lj27lcgc2m42mnvgthskbx+vw87ygzno/jylcrzq2g==" },
 
-  { id: "O0uD6T8aDuMn9HiP", s: "qmE/cU4ifdnvlwXztYmIKQ==", i: "RHCPJDnP7UI3mcHO", d: "3aMBqO+wglTuH88vxGqD2FRtWOjI9z5sLvEFC32kzl+D0eOy27GeBzVAL4Gy202J9EShxQIxBRtF2LjXBzg7PpMHHSsvaTA=" },
-    { id: "O0uD6T8aDuMn9HiP", s: "qmE/cU4ifdnvlwXztYmIKQ==", i: "RHCPJDnP7UI3mcHO", d: "3aMBqO+wglTuH88vxGqD2FRtWOjI9z5sLvEFC32kzl+D0eOy27GeBzVAL4Gy202J9EShxQIxBRtF2LjXBzg7PpMHHSsvaTA=" },
-    { id: "PZ3BmgbK1jpDOv0/", s: "TWFZiOEQd9sgjCO1tNkJ/g==", i: "wlzxlz0zerEX0iQ8", d: "hymV6ocDZSusQNvlUzLMsSg8E2B3CHAXQ4cimvQ4pr/g3w3uX6ryO48v8qFwun9ZibSsz6In" },
-    { id: "YGS0KeC1SQ/pA2Nm", s: "WAxIqvf78Db2FDc5uZW48g==", i: "X4LbRB5bdw2Ho8Um", d: "4rNCP383kSkg/H0CwgAqUf0RpNJ5qSvC0Mk3DZnSxzD/6GM/evBhSx5gIj4qLpsco0ej26Gcqg==" },
-    { id: "qYUlrbsaBuozx0lq", s: "Kuw2cJr9SX6jDCNaaslu1Q==", i: "15Z154fe7VEn1vFa", d: "pbQnwaO0z7uSvhw1AdMAu7SxOcliPFiioLVHt2udVurcS7rjRIDJ0UGj8AvoARLJ4mBsuJZYbaa7OemUdWto8H55J4VXTbLqeDVrSArJWWa6Q8SHJWwD7Wpe+94kiqCislK1lCs2VxSztZ651nfpeBuzBoCMDtmm/WgEtnw5deRvCIeChMeAJ5V1O0yw0k4+8fsnVH/QT+ELZuz1Yp+yilCq5axm4RIPmWQ/8/Z1s2ECYEPWeNNHmTUccy0iZyC1hLb33BCfRPvzTGRkOC6Kguf1BWck8i8u2oi4/239iEyzIO3I00GJ+XiqfsLnoV0MvdgulmhX87X6MUWbYXEd9RI1" },
+{ id: "arwqmaocad70xcyx", s: "om24dqrq/lqshxutjhvpgg==", i: "mygxbudn41baklg3", d: "bp+ucfcllyiymx7yt8prlzhugwfoejfn4kyvbv5puo0/hlmy/trnw65lm0pq5jbdllni1mypqlqwctkm5nzzy8iuvxy5x/nma2ghmsau7ub/bfaf0ospl3e6ua+7w5ixhxscw4bjxj+bkuwu3zcvofg2uudu1yaoluhkv6bx+hgyjifzyqnfoebgwhsqmfwc07t/duxfzv9scq==" },
 
-{ id: "1viukvu5XduJ6/pY", s: "vgN8nic3HclYOGDWSzf08w==", i: "1mLCM+6grEsPT6Om", d: "EC+KYgHsPe+58ieX+EgmCUeI55lBtI6FlnH1TirHuWBmE+DZAI3EnbTd6m4es64YRO6VCiVntTRXeFqTsYbAujovCJn/cg==" },
-   { id: "H1rekvGqVrQZsDkW", s: "J3xENsMCwSjEDXv0wXZRVQ==", i: "yBOforzPw+BjS8yW", d: "E+jnVUxuOxKKe7CqcwjSFkFHAkRU+rY5GJwI+MDGTYNrHWH+3yfPt+Je90/vL4FK0mFt2+K1OTtd72e78w==" },
- { id: "PZ3BmgbK1jpDOv0/", s: "TWFZiOEQd9sgjCO1tNkJ/g==", i: "wlzxlz0zerEX0iQ8", d: "hymV6ocDZSusQNvlUzLMsSg8E2B3CHAXQ4cimvQ4pr/g3w3uX6ryO48v8qFwun9ZibSsz6In" },
-    { id: "qYUlrbsaBuozx0lq", s: "Kuw2cJr9SX6jDCNaaslu1Q==", i: "15Z154fe7VEn1vFa", d: "pbQnwaO0z7uSvhw1AdMAu7SxOcliPFiioLVHt2udVurcS7rjRIDJ0UGj8AvoARLJ4mBsuJZYbaa7OemUdWto8H55J4VXTbLqeDVrSArJWWa6Q8SHJWwD7Wpe+94kiqCislK1lCs2VxSztZ651nfpeBuzBoCMDtmm/WgEtnw5deRvCIeChMeAJ5V1O0yw0k4+8fsnVH/QT+ELZuz1Yp+yilCq5axm4RIPmWQ/8/Z1s2ECYEPWeNNHmTUccy0iZyC1hLb33BCfRPvzTGRkOC6Kguf1BWck8i8u2oi4/239iEyzIO3I00GJ+XiqfsLnoV0MvdgulmhX87X6MUWbYXEd9RI1" },
-{ id: "O0uD6T8aDuMn9HiP", s: "qmE/cU4ifdnvlwXztYmIKQ==", i: "RHCPJDnP7UI3mcHO", d: "3aMBqO+wglTuH88vxGqD2FRtWOjI9z5sLvEFC32kzl+D0eOy27GeBzVAL4Gy202J9EShxQIxBRtF2LjXBzg7PpMHHSsvaTA=" },
- { id: "BDr9Dsh5ybpx0KJ4", s: "+adI4hcm+5ONr6J55k5UVw==", i: "m4aJJw9aMCkdr8RT", d: "5W3GXuRR4ibbYE4Qsr2DFlY4Vra6vuxrOgb/nNppmvyQA2OJTMHyMG0X4q0Mi2joTZT323KbvbyiXpqK35BWhDlkdhDiU/c=" },
-        { id: "0JDsOSK4381FeFDv", s: "SQZPeQd7uhFb/a5cO40zLw==", i: "ZmL2ZuxryoSSKBYT", d: "nHEd1sjzL4Xjr2i2GikrnGQ=" },
-    { id: "y8pZ/7erHVb7qfz4", s: "JOeYLX+VYgJI0ZWisef/UA==", i: "bV3IgYTEeL+2SaXg", d: "RcGIW9rgAni0Q4o+7Ml92Ng=" },
-    { id: "siGT3zZ/MKt0LQx8", s: "KExOjJGFrFdXgJ0ABBmUow==", i: "59E8aZ6WwygNJ+59", d: "JtuSU9XBjkb3iJzXn+CexP4=" },
-    { id: "W1ufoibg5YqtjQFS", s: "R62zPFQhIeBWkLIFS3yjZQ==", i: "BK3l0Cr5+Lq+oRCW", d: "ahG9KqJnKGdPnDy4aBr0NZg=" },
-    { id: "UCdW6eZrQxGdUdna", s: "MN9NPG7EjS2zWP5Y+NeIuw==", i: "78HaWIbySR4ayDLC", d: "GdfTA51JpkMIbShQXz6TZXA=" },
-    { id: "lMgDhq3xsxqs3On8", s: "67rJ029EtTwrIOq0aiiQUQ==", i: "NFKZ6SA8tMkzVaEP", d: "drMekFVF3reJSGHYZ6OWqI3K" },
-    { id: "0yn/sFLWbTS4ukjN", s: "QQuPw98lUqlJGa/L8IIOXA==", i: "UmWIqJMXdhfCEU5D", d: "ddrOovB3/YB6cuSVozuX4R8=" },
-    { id: "+9sDfiZ8IkGEoTQG", s: "szwME0PzFYYH4qI/gL4EXw==", i: "Cnk3nROQstCTIhLq", d: "7k2d92H1O11PDnUNQrmK2Wk=" },
+{ id: "njdly7asn4mstd9z", s: "ysw9zn0dujdzyg61plet/g==", i: "kttrn1f4zxpbqnuk", d: "w1amasxciqopwfuuxojzih0ed1cupve9lkizvvivxotdl7jiyiqo1in2p9bekq8m/+htm2pmkzlb8cru2puqfozwabm=" },
 
+{ id: "iaeqw0nu0e/5uguz", s: "usvw0zcctd+kj4u1dhexxw==", i: "pbqayxtqhlxvyvij", d: "vr7hqipyiuj5ryf6xl1nmcgpsrkstgxwoxyipxd0n7hm18lwzxowdojqowmkzwyjy6udmxdjqaeujvzmsrmh919urtymlpyhry95f4hpyawia6suas7ahiycd5dl54ip1dbzjhtgmojgrqibjahawde1ylcti3mp+/vc/n0f+bzrtpsrkp8/25cfo2m+lhoknhywodmjsodmgczcdvncaxvseurzkvh1f/fbolxyxdsh//uzl8wxz1jfl1kqpvuuuqvdrn5cfvdcn4i6qtknwccf7tdba+q1q0bq0krgupu27brur2dcjk4d75y0wymuvcmbesudpzm1h75l/wljyn0/b1vbg4pxwpfhgpvopkohlnjuqn3uunrkrz9yc8zj5h5tcatqzpikwbbhqtmma2gvme98yf2yprhxs9k9map8h0gzfe8asegyr79iukva81l91lpd7m9s3tm5zws1hlkyskvrxewkyvgqvkw/rrrh6rpjbimqlqqwz2vmlcfpmzpsupyp+pnpnzqllpmpgqfzd+7vbnz1lglmwzaquo8kyavs6rygi6ts/uxsp/lgvz90deabsgg6n6ydfr/xqabhgxue7ppyutcxkbm1rdtyxkqq7k+bdiaayczyo6wj6qfrebcshgi3zw8roycn+mrzd4pvk9hordul0hsr/z5zuw==" },
 
-{ id: "G8ynZQRdiI2aGenh", s: "amEQzLJd0PwjLRw88zVxfQ==", i: "a/69gJEY3gmT0Qri", d: "MR9BXbKJ9K4+m3DkucCMqFFaT/Cwv+IxlSBzlz7CzIJKkeCkWnHWxqqvyz9NYCEqhmBxDuOFHiYHp9vM4DuqkUklL9nQ/ptPspYgbdjWMadxCy2cgsXVXFK5uhegGNc+uEvJrSljqY7rULmWVXF4Fqqlwg89Q9YT+vXWcOQMFdjj5QcH6YVND/Q/mV2at02Icrl0uXE2x66EW//I3/y3+dU=" },
+{ id: "o0ud6t8adumn9hip", s: "qme/cu4ifdnvlwxztymikq==", i: "rhcpjdnp7ui3mcho", d: "3ambqo+wgltuh88vxgqd2frtwoji9z5slvefc32kzl+d0eoy27gebzval4gy202j9eshxqixbrtf2ljxbzg7ppmhhssvata=" },
+{ id: "o0ud6t8adumn9hip", s: "qme/cu4ifdnvlwxztymikq==", i: "rhcpjdnp7ui3mcho", d: "3ambqo+wgltuh88vxgqd2frtwoji9z5slvefc32kzl+d0eoy27gebzval4gy202j9eshxqixbrtf2ljxbzg7ppmhhssvata=" },
+{ id: "pz3bmgbk1jpdov0/", s: "twfzioeqd9sgjco1tnkj/g==", i: "wlzxlz0zerex0iq8", d: "hymv6ocdzsusqnvluzlmssg8e2b3chaxq4cimvq4pr/g3w3ux6ryo48v8qfwun9zibssz6in" },
+{ id: "ygs0kec1sq/pa2nm", s: "waxiqvf78db2fdc5uzw48g==", i: "x4lbrb5bdw2ho8um", d: "4rncp383kskg/h0cwgaquf0rpnj5qsvc0mk3dznsxzd/6gm/evbhsx5gij4qlpsco0ej26gcqg==" },
+{ id: "qyulrbsabuozx0lq", s: "kuw2cjr9sx6jdcnaaslu1q==", i: "15z154fe7ven1vfa", d: "pbqnwao0z7usvhw1admau7sxoclipfiiolvht2udvurcs7rjridj0ugj8avoarlj4mbsujzybaa7oemudwto8h55j4vxtblqedvrsarjwwa6q8shjwwd7wpe+94kiqcislk1lcs2vxsztz651nfpebuzbocmdtmm/wgetnw5dervciechmeaj5v1o0yw0k4+8fsnvh/qt+elzuz1yp+yilcq5axm4ripmwq/8/z1s2ecyepwennhmtuccy0izyc1hlb33bcfrpvztgrkoc6kguf1bwck8i8u2oi4/239ieyzio3i00gj+xiqfslnov0mvdgulmhx87x6muwbyxed9ri1" },
 
-{ id: "Fe5b/92WsWKCIyeT", s: "a5tfh8Vm4qjTuldiPMVFhQ==", i: "+Eg2rOpUDp8yoMT2", d: "j9dBFTWkrcIeHY+SVErmfCZSCxbu9VtulfDORVYxUZgFUCwiWKDABlDA0gF4/wqxIwesuY8Bs2udoeHV2CocqA3a/rB4iT+mgJHJTp3N8Pxe1vUKJlU/3/vUDQxjEAWgtOqduvWY+QQYKrdSzB9E0vDrm1Gguzy0xPAnm1jn5atli15a7veW/zVkTLhFS65ZBvlKmh5oGoJAD7tk9nXq5YINkfH4USEVJ5KWz97T0d1Ou5yVOM+feigyicnCGqmFCIl9uQToKsGZ8h5GGtjA0g==" },
+{ id: "1viukvu5xduj6/py", s: "vgn8nic3hclyogdwszf08w==", i: "1mlcm+6grespt6om", d: "ec+kyghspe+58iex+egmcuei55lbti6flnh1tirhuwbme+dzai3enbtd6m4es64yro6vcivnttrxefqtsybaujovcjn/cg==" },
+{ id: "h1rekvgqvrqzsdkw", s: "j3xensmcwsjedxv0wxzrvq==", i: "yboforzpw+bjs8yw", d: "e+jnvuxuoxkke7cqcwjsfkfhakru+ry5gjwi+mdgtynrhwh+3yfpt+je90/vl4fk0mft2+k1ottd72e78w==" },
+{ id: "pz3bmgbk1jpdov0/", s: "twfzioeqd9sgjco1tnkj/g==", i: "wlzxlz0zerex0iq8", d: "hymv6ocdzsusqnvluzlmssg8e2b3chaxq4cimvq4pr/g3w3ux6ryo48v8qfwun9zibssz6in" },
+{ id: "qyulrbsabuozx0lq", s: "kuw2cjr9sx6jdcnaaslu1q==", i: "15z154fe7ven1vfa", d: "pbqnwao0z7usvhw1admau7sxoclipfiiolvht2udvurcs7rjridj0ugj8avoarlj4mbsujzybaa7oemudwto8h55j4vxtblqedvrsarjwwa6q8shjwwd7wpe+94kiqcislk1lcs2vxsztz651nfpebuzbocmdtmm/wgetnw5dervciechmeaj5v1o0yw0k4+8fsnvh/qt+elzuz1yp+yilcq5axm4ripmwq/8/z1s2ecyepwennhmtuccy0izyc1hlb33bcfrpvztgrkoc6kguf1bwck8i8u2oi4/239ieyzio3i00gj+xiqfslnov0mvdgulmhx87x6muwbyxed9ri1" },
+{ id: "o0ud6t8adumn9hip", s: "qme/cu4ifdnvlwxztymikq==", i: "rhcpjdnp7ui3mcho", d: "3ambqo+wgltuh88vxgqd2frtwoji9z5slvefc32kzl+d0eoy27gebzval4gy202j9eshxqixbrtf2ljxbzg7ppmhhssvata=" },
+{ id: "bdr9dsh5ybpx0kj4", s: "+adi4hcm+5onr6j55k5uvw==", i: "m4ajjw9amckdr8rt", d: "5w3gxurr4ibbye4qsr2dfly4vra6vuxrogb/nnppmvyqa2ojtmhymg0x4q0mi2jotzt323kbvbyixpqk35bwhdlkdhdiu/c=" },
+{ id: "0jdsosk4381fefdv", s: "sqzpeqd7uhfb/a5co40zlw==", i: "zml2zuxryosskbyt", d: "nhed1sjzl4xjr2i2gikrngq=" },
+{ id: "y8pz/7erhvb7qfz4", s: "joeylx+vygji0zwisef/ua==", i: "bv3igyteel+2saxg", d: "rcgiw9rgani0q4o+7ml92ng=" },
+{ id: "sigt3zz/mkt0lqx8", s: "kexojjgfrfdxgj0abbmuow==", i: "59e8az6wwygnj+59", d: "jtusu9xbjkb3ijzxn+cexp4=" },
+{ id: "w1ufoibg5yqtjqfs", s: "r62zpfqhiebwklifs3yjzq==", i: "bk3l0cr5+lq+orcw", d: "ahg9kqjnkgdpndy4abr0nzg=" },
+{ id: "ucdw6ezrqxgdudna", s: "mn9npg7ejs2zwp5y+neiuw==", i: "78hawibysr4aydlc", d: "gdfta51jpkmibshqxz6tzxa=" },
+{ id: "lmgdhq3xsxqs3on8", s: "67rj029ettwrioq0aiiquq==", i: "nfkz6sa8tmkzvaep", d: "drmekfvf3rejsghyz6owqi3k" },
+{ id: "0yn/sflwbts4ukjn", s: "qqupw98luqljga/l8iioxa==", i: "umwiqjmxdhfceu5d", d: "ddroovb3/yb6cusvozux4r8=" },
+{ id: "+9sdfiz8ikgeotqg", s: "szwme0pzfyyh4qi/gl4exw==", i: "cnk3nroqstctihlq", d: "7k2d92h1o11pdnunqrmk2wk=" },
 
-{ id: "XAxoDndS2HOvBn75", s: "zC//NbfqqejU+sIA6/HmOg==", i: "fcyZ/KfztlqeaXwo", d: "e0RM9VY2eIj8QH7s6EjTPvoHLbW6y1XzFt3z0eBh181D9A7lL7oGo8GyjSvO+xDceNyFvmUhSuIBvjBGc9d68Xd7EYCfSQ13LM2/XDw76RLXaEZdahQ7CUW45h7Fj6SzaTaTjZl8hPoPb5nYkvTlV3ck+xx/ViFHxb7ydwIjHcVdii/zvgFhohIQLXgxh5o=" },
 
-{ id: "weiJW7a1pm4YVYMF", s: "CTAyMCAgQiKlRJuaipIFJA==", i: "RpVtI8l8mSiQ12e5", d: "iSKlXw4Qtq3tN6xorbf2R3EOOpwuKgAUSGdUIawZdmJY1YqtwuMDqfyPseFP6VeAttmLugCw6rN8M0kz4cCdIeYaD+gN9UNFoE5QED2QTIOQBaXC2w2T6wVaNk718hlin8TfO97lwBUTDasPxVL+NtrJO7zfukTLIP3rZrCTdvsEl7LPBSWYjdutcCMfwagQDFLkY/figdGwgag2XyqTFpcCdSDl92m8SvCBShWObeFwIXT++dQmuAtGi3lKNKIAu/RMg5RHa6LccpgIg7NjEyMc2tenBZAfGMXtdRPQARZmul8=" },
+{ id: "g8ynzqrdii2agenh", s: "ameqzljd0pwjlrw88zvxfq==", i: "a/69gjey3gmt0qri", d: "mr9bxbkj9k4+m3dkuccmqffat/cwv+ixlsbzlz7czijkkeckwnhwxqqvyz9nyceqhmbxduofhiyhp9vm4duqkukll9nq/ptpspygbdjwmadxcy2cgsxvxfk5uheggnc+uevjrsljqy7rulmwvxf4fqqlwg89q9yt+vxwcoqmfdjj5qch6yvnd/q/mv2at02icrl0uxe2x66ew//i3/y3+du=" },
 
-{ id: "6j7vyncpf9SxaVYu", s: "5TjmIOjwI6a4V5cpAHAGLA==", i: "4PSXZ2EYYtznv3LE", d: "yWBNeYEbF4OYdUIBHNKNs5BThKHICacUvIrAIXq3nWrvME0MMMeNq/yYAThSLKOgu61M0dQsHXig5YzlkC9uKLhx/Y4iTFKTBbegIR2dsKc=" },
+{ id: "fe5b/92wswkciyet", s: "a5tfh8vm4qjtuldipmvfhq==", i: "+eg2ropudp8yomt2", d: "j9dbftwkrciehy+svermfczscxbu9vtulfdorvyxuzgfucwiwkdablda0gf4/wqxiwesuy8bs2udoehv2cocqa3a/rb4it+mgjhjtp3n8pxe1vukjlu/3/vudqxjeawgtoqduvwy+qqykrdszb9e0vdrm1gguzy0xpanm1jn5atli15a7vew/zvktlhfs65zbvlkmh5ogojad7tk9nxq5yinkfh4usevj5kwz97t0d1ou5yvom+feigyicncgqmfcil9uqtoksgz8h5ggtja0g==" },
 
-{ id: "rwwilPGS5DDSkp29", s: "0OSkIu/OOIScL/pSriv/zQ==", i: "ZpR4T5B92iYXsyzO", d: "QjnFAOS5DGEUHqYm3xPjd10dTteXbhTF3Gx851jejSamIzgIHEzOii6eXDb/iXeu2CEar6Ff8ybRO6RCebPhP2wr7NKs5vG6tXUbhPtamgmKroUxUQ==" },
+{ id: "xaxodnds2hovbn75", s: "zc//nbfqqeju+sia6/hmog==", i: "fcyz/kfztlqeaxwo", d: "e0rm9vy2eij8qh7s6ejtpvohlbw6y1xzft3z0ebh181d9a7ll7ogo8gyjsvo+xdcenyfvmuhsuibvjbgc9d68xd7eycfsq13lm2/xdw76rlxaezdahq7cuw45h7fj6szatatjzl8hpopb5nykvtlv3ck+xx/vifhxb7ydwijhcvdii/zvgfhohiqlxgxh5o=" },
 
-{ id: "ilvTrMfzFnmNUF/W", s: "qfncd0EQ1ST3uzrY+3hlkQ==", i: "PZZOLPSH8X7mCDmC", d: "VaBCqazq4PENpYZjJAOGWgFwAljBTCmW5SEtRve2VKSzA+E7pmEwdGczGwdlmtmihcTIs3kK1aYuSTtaf9GKBQ==" },
+{ id: "weijw7a1pm4yvymf", s: "ctaymcagqiklrjuaipifja==", i: "rpvti8l8msiq12e5", d: "isklxw4qtq3tn6xorbf2r3eoopwukgausgduiawzdmjy1yqtwumdqfypsefp6veattmlugcw6rn8m0kz4ccdieyad+gn9unfoe5qed2qtioqbaxc2w2t6wvank718hlin8tfo97lwbutdaspxvl+ntrjo7zfuktlip3rzrctdvsel7lpbswyjdutccmfwagqdflky/figdgwgag2xyqtfpccdsdl92m8svcbshwobefwixt++dqmuatgi3lknkiau/rmg5rha6lccpgig7njeymc2tenbzafgmxtdrpqarzmul8=" },
 
-{ id: "X2A/veeH4BW+I1AZ", s: "HRZZJH9zFuHsr3WcR2UuIA==", i: "+4ZuI5i5jJbG3Dgu", d: "rXvYONE15vdO77zUEw/EhiuT7qg++tWmU9e+GCZnZHcFLO7z91q159jUW9eVClg6e6/1NUaEaC+fiE1XUKqfMZyGzqSol2fxMzUAgU7fJBVFKsO270dsWQ5CO6/NA4ek4qSR1KCjlFUpSrNpNUcmEB1XgshK0tqVg6QJCT5a0qUGp6cUeO+zwVA0k2sTCqCgQ92nmg8Iz0PLB85PRN+EB/QpGMU6M6Ifqdtwbn9CZRBu4ZKVlbauF5JnOjt++9mTpLQw1cq5H5bsGsV1Xg5VC4huW7AOY8sPdFFL0u2Ih5HQx1LNQ8geaz4L0ECjG0pfst5V5TRtr8cKLTpKnQ3BpB30u6MEgV2hgZHUhogUYuG0/XdoOeT+BKbI6DOSCJI0FGK+WDmHdcgDQIwHMVITw+olKHo1i0mDorv5CYuUTSLMZH0lGirsSMulDRfoUqfO+kAn0eEPmgvExLNIw+5ueoaAqNxLSYm9fjXBGh3MnkKMkoLmyzpdUPsGdoNMHrqGrCqMY/7nP2HsY3kNqBc5Hlwazojqoy0Ti17gV0aohuGNU+nnV8svnGzBoYwPmzfmovAp8x09GD92r0eKYVk/c+xRCeqHi7UEAcOZ1SsJHFeg3kB1HU3jqFhKFPpnq/L9xnwpxFNjo+94d7mC3A1vi11KUcs7ytEwfb93xXEqCWs9djHrYJ8vXuPedsuRwWdHfppUdKgIseSGEmE2CR4+a8diUdlHDNq34cO+G+9baL9ZYkyzepWf1OtR5mT7w7Mcj/4VEL3eGn3lgrPlIuXkkpoMh1mnPi/PlNVIAZVC1OG8FVJ3DnB9Mw+nJ6mKosaOmHUCMr0Ijt8LEbu2IoJM7c4k+5u79kxQ/DasDKYJKMqIPh7svirCswZc4yXbXj5B28TO3W0Ja0oZIQvw5ac1bSP+9Vke3rApRPIHwWTeX5WCqMkOLZ2sChCAJRWEd8d6E/SYxTHLOuz60LTFUu3KtiJ1Q9ed54HA2GiZo0O+YcEPXW7rZ7DbTRTtQBagg86b0/FVnEBI4V3/vqSK/EvTXIKqpUsuWMsJf35VdxjVG04FCVo=" },
+{ id: "6j7vyncpf9sxavyu", s: "5tjmiojwi6a4v5cpahagla==", i: "4psxz2eyytznv3le", d: "ywbneyebf4oyduibhnkns5bthkhicacuviraixq3nwrvme0mmmenq/yyathslkogu61m0dqshxig5yzlkc9uklhx/y4itfktbbegir2dskc=" },
 
-{ id: "PsLKWBHEtfEXZJtc", s: "BtcAs0WGeYTFr6E9XeN1sA==", i: "LK/AT55cI5Ev2l3w", d: "5KA8dXcWrXrmOudMTKV5DX3o1WzUjxCVMzMxkwsk+h8WIvGIPGOIm286uxsCDP3JooHcc9lNl3t6b3OEuLCuNmFrQqUj1U9WY8Vce2v4oP5tpT0AEtpwy/jTnfn5oqjy2KGVGyM+wDV3buz2NwoCUua9PDUyPsxw/hgranBBqMb3MYn7Z1NPfC+OOuWS+7m2LYYnRYaq8beuk9OPb6/0KLGW4L+G+UM9WWDksxwvm6eBCEWPoy6o7BDhm1oZA/oHwdvehtKWRUCduZjf0RjiLxbHKGBokYmv84Pn+hx7UlSIbA6wbggeMlQaNXZXqDGFps8kQqTLzbt+1OjsC4UHma5LxfweSJ/Q15F1ShgI4a5Dv4kIBDwTNFUBrBKfFOcVPee3PemI65yJ71bpbRFOmEL6zE9jY0CHH5knUq8+EfMFzxPJ1XPgvKF7cciGhJdZWkmwZJwMPRcANR2ZoJr+U4uXiPB9wfqry6NR5IC4T4aH4HTdzuZrhpTgwLf6+ZzPr866KJ4gNcQOEVzM9hkTzJ+9T5FpmGBlM78wVsxwGAcbT2X09D5852z46Rt3wheKRNVw3njJqTu1RwdcCbJp7Gko55uXGYAqaeZIa4Vr7mAUaV9DCLLrt2slOSXSMHtHI9bX1naDrCtxNEUFoFt6cpRiqePZTDA+LM1xUZiATW+pZa8zU5I5Lnrso9hYC5PqUXnRY0I37LE27TOimxEnTJcwSlkeAtNg3ZzX9Nw870ms+wh6KjRwriLEpbWXEnUXTWNlaLGYSFc86xp1Z7TGIcOwntlMeUsN2FRvKEWfJ93871orQ27L89eX1s+dbLN2Dx2AMMf8oP6o1qWtw5Who7lDDWa4itPDl+7h/W0oeH4KYtttFdWdKHHPTqmbL8M2ozA8U3KCzSnf8TI1h8jOe98U/6IfRfi1a1dURq5qBYksDsA5ynRO4Ucq8bEIsgeELyEzCpsYfDLdMg4B5RSi6RbsicHuQm8uasyAsONO75WXxMTfVW+7usG/sCQC1IgWcFWSB52mgsdX+Mu3rKFtd/lajAqWIGdZH4xTOx328XLU7yE=" },
+{ id: "rwwilpgs5ddskp29", s: "0oskiu/ooiscl/psriv/zq==", i: "zpr4t5b92iyxsyzo", d: "qjnfaos5dgeuhqym3xpjd10dttexbhtf3gx851jejsamizgihezoii6exdb/ixeu2cear6ff8ybro6rcebphp2wr7nks5vg6txubhptamgmkrouxuq==" },
 
-{ id: "6htk0gMU6EAd6cJR", s: "qVP3DOLApNx9G1h/Vcbfyw==", i: "zx7ob6YoiKUscrDL", d: "JUnYKhNQ/ASgrqHpWgbduB3nE8ngOQUwa8kjS2m6mek6cLT0sEAydtzx/UXt/w+iMMS6AyPa8IxUJE/LgZKD295xUFz3b4ORi81MXcOTL6WOU6UogpfBKOz3bUpdAvg340NU/Ej4uAkK7xv9omKe9EJSSR0/KTErnTb+Pp5niWF4BugGpgrDJKfBj3U20h2Uxg==" },
+{ id: "ilvtrmfzfnmnuf/w", s: "qfncd0eq1st3uzry+3hlkq==", i: "pzzolpsh8x7mcdmc", d: "vabcqazq4penpyzjjaogwgfwaljbtcmw5setrve2vksza+e7pmewdgczgwdlmtmihctis3kk1ayusttaf9gkbq==" },
 
-{ id: "y7tOxL4AWiTTgIES", s: "CfDIQsKI0f9a7nqC1DtsPA==", i: "EKHQD9YPTZ4VLHjM", d: "PPLQx96wCWPD7ewLQsNgEhVeeYS+QObekzeO8Vj5NCxLrISc8BL+Lj27LcGC2M42mNvGtHSKbX+VW87yGZnO/JYlcRZq2g==" },
+{ id: "x2a/veeh4bw+i1az", s: "hrzzjh9zfuhsr3wcr2uuia==", i: "+4zui5i5jjbg3dgu", d: "rxvyone15vdo77zuew/ehiut7qg++twmu9e+gcznzhcflo7z91q159juw9evclg6e6/1nuaeac+fie1xukqfmzygzqsol2fxmzuagu7fjbvfkso270dswq5co6/na4ek4qsr1kcjlfupsrnpnucmeb1xgshk0tqvg6qjct5a0qugp6cueo+zwva0k2stcqcgq92nmg8iz0plb85prn+eb/qpgmu6m6ifqdtwbn9czrbu4zkvlbauf5jnojt++9mtplqw1cq5h5bsgsv1xg5vc4huw7aoy8spdffl0u2ih5hqx1lnq8geaz4l0ecjg0pfst5v5trtr8ckltpknq3bpb30u6megv2hgzhuhoguyug0/xdooet+bkbi6doscji0fgk+wdmhdcgdqiwhmvitw+olkho1i0mdorv5cyuutslmzh0lgirssmuldrfouqfo+kan0eepmgvexlniw+5ueoaaqnxlsym9fjxbgh3mnkkmkolmyzpdupsgdonmhrqgrcqmy/7np2hsy3knqbc5hlwazojqoy0ti17gv0aohugnu+nnv8svngzboywpmzfmovap8x09gd92r0ekyvk/c+xrceqhi7ueacoz1ssjhfeg3kb1hu3jqfhkfppnq/l9xnwpxfnjo+94d7mc3a1vi11kucs7ytewfb93xxeqcws9djhryj8vxupedsurwwdhfppudkgisesgeme2cr4+a8diudlhdnq34co+g+9bal9zykyzepwf1otr5mt7w7mcj/4vel3egn3lgrpliuxkkpomh1mnpi/plnviazvc1og8fvj3dnb9mw+nj6mkosaomhucmr0ijt8lebu2iojm7c4k+5u79kxq/dasdkyjkmqiph7svircswzc4yxbxj5b28to3w0ja0oziqvw5ac1bsp+9vke3raprpihwwtex5wcqmkolz2schcajrwed8d6e/syxthlouz60ltfuu3ktij1q9ed54ha2gizo0o+ycepxw7rz7dbtrttqbagg86b0/fvnebi4v3/vqsk/evtxikqpusuwmsjf35vdxjvg04fcvo=" },
 
-{ id: "ARWqMAOCaD70XcyX", s: "oM24dqRq/lQShXuTjHVpGg==", i: "MYGxBuDn41bAKlg3", d: "Bp+UCFcllYiYMX7yT8PRLZHugWfoEjfn4kyvBv5Puo0/HLmy/Trnw65LM0PQ5jBdllNi1MYPQlQWcTkM5nZzy8IuVXy5X/nMA2ghMsAu7UB/bfAF0OSPl3e6ua+7w5ixhxSCw4bJXj+bkUwU3ZCVOFG2uuDU1yaOLuHKV6BX+HGYJIFZYqNfOeBgWHsqmfWC07t/dUXFzV9SCQ==" },
+{ id: "pslkwbhetfexzjtc", s: "btcas0wgeytfr6e9xen1sa==", i: "lk/at55ci5ev2l3w", d: "5ka8dxcwrxrmoudmtkv5dx3o1wzujxcvmzmxkwsk+h8wivgipgoim286uxscdp3joohcc9lnl3t6b3oeulcunmfrqquj1u9wy8vce2v4op5tpt0aetpwy/jtnfn5oqjy2kgvgym+wdv3buz2nwocuua9pduypsxw/hgranbbqmb3myn7z1npfc+oouws+7m2lyynryaq8beuk9opb6/0klgw4l+g+um9wwdksxwvm6ebcewpoy6o7bdhm1oza/ohwdvehtkwrucduzjf0rjilxbhkgbokymv84pn+hx7ulsiba6wbggemlqanxzxqdgfps8kqqtlzbt+1ojsc4uhma5lxfwesj/q15f1shgi4a5dv4kibdwtnfubrbkffocvpee3pemi65yj71bpbrfomel6ze9jy0chh5knuq8+efmfzxpj1xpgvkf7ccighjdzwkmwzjwmprcanr2zojr+u4uxipb9wfqry6nr5ic4t4ah4htdzuzrhptgwlf6+zzpr866kj4gncqoevzm9hktzj+9t5fpmgblm78wvsxwgacbt2x09d5852z46rt3whekrnvw3njjqtu1rwdccbjp7gko55uxgyaqaezia4vr7mauav9dcllrt2slosxsmhthi9bx1nadrctxneufoft6cpriqepztda+lm1xuziatw+pza8zu5i5lnrso9hyc5pquxnry0i37le27toimxentjcwslkeatng3zzx9nw870ms+wh6kjrwrilepbwxenuxtwnlalgysfc86xp1z7tgicowntlmeusn2frvkewfj93871orq27l89ex1s+dbln2dx2ammf8op6o1qwtw5who7lddwa4itpdl+7h/w0oeh4kytttfdwdkhhptqmbl8m2oza8u3kczsnf8ti1h8joe98u/6ifrfi1a1durq5qbyksdsa5ynro4ucq8beisgeelyezcpsyfdldmg4b5rsi6rbsichuqm8uasyasono75wxxmtfvw+7usg/scqc1igwcfwsb52mgsdx+mu3rkftd/lajaqwigdzh4xtox328xlu7ye=" },
 
-{ id: "NjDLy7aSN4MStd9Z", s: "ySw9ZN0dUJDZYG61PlET/g==", i: "kttrn1f4zxpbQNUk", d: "W1AmAsXCIqoPwFUuxOjzIH0ED1cUpvE9lkIzVviVxOtdl7jIyIqo1In2p9bekq8m/+hTm2PmKZLB8CRU2pUqFoZwAbM=" },
+{ id: "6htk0gmu6ead6cjr", s: "qvp3dolapnx9g1h/vcbfyw==", i: "zx7ob6yoikuscrdl", d: "junykhnq/asgrqhpwgbdub3ne8ngoquwa8kjs2m6mek6clt0seaydtzx/uxt/w+imms6aypa8ixuje/lgzkd295xufz3b4ori81mxcotl6wou6uogpfbkoz3bupdavg340nu/ej4uakk7xv9omke9ejssr0/kterntb+pp5niwf4buggpgrdjkfbj3u20h2uxg==" },
 
-{ id: "IaEqw0NU0E/5ugUZ", s: "USVw0zCcTd+KJ4U1dhEXxw==", i: "PBQaYxTQhlxVyViJ", d: "vr7hQipyIuJ5rYf6xl1NmcGpsrKSTgXWOXYiPxd0N7hM18lwzxowdojQowmkZWyJY6UdmxDJqaEUJvzmSrmH919URTyMlPYhRy95F4HPyaWIA6SUAS7ahiYcd5dL54ip1dBzjhtgMojgrQibjAHawDE1YLCtI3Mp+/vC/n0f+BZrtpSRkP8/25CfO2M+LhOknhYWOdMJSOdMgCZcdVnCAXVseUrzKvH1f/fbolxyxdsh//Uzl8wxz1JfL1KQpvuuUQVdrN5CfvDcN4I6QTKNwCCf7TdbA+q1Q0Bq0KrGuPu27bRUr2DCjk4D75y0WymuvCmbeSudPZm1h75L/wLjyN0/B1VBG4pxwPFhGpvoPkohlNjuQN3uunRkRZ9Yc8zj5H5TcATqZPIKwbbhQTMmA2gvMe98yF2YpRHxs9K9MAP8H0gzFe8ASEGYR79iuKva81L91LpD7m9S3tm5Zws1HLKYSKvRxEwKyVgQVKw/Rrrh6rpjBIMQLqQwz2VmLcfPMzpsUpYp+PnPnzQLLpMpgqFZD+7Vbnz1lGlmWzAqUo8Kyavs6RyGI6ts/uXSp/lGvZ90dEABsGg6N6yDFR/XQabHGXuE7ppyuTCxKbm1rdTyxKQq7K+BdIAaYCZYO6wJ6QFReBcsHgI3Zw8ROyCn+mrzd4PVk9HoRdUl0HsR/z5ZUw==" },
+{ id: "y7toxl4awittgies", s: "cfdiqski0f9a7nqc1dtspa==", i: "ekhqd9yptz4vlhjm", d: "pplqx96wcwpd7ewlqsngehveeys+qobekzeo8vj5ncxlrisc8bl+lj27lcgc2m42mnvgthskbx+vw87ygzno/jylcrzq2g==" },
 
-{ id: "9G9ZYm8T01GD9UYc", s: "t8Kz+Xo+Jn50pSEC797Axw==", i: "KnQ7JPAy5CQ2mNNN", d: "qvo5zbPB/FCVrONHpzkkpIf8F1wvDQKVp6FVDFzipw3U1ZLi7C+5pS4w1gfsp3m0y0qavAZyWgio26bP+glq+2uD5Nh9JhK6+zaTcotaKcSfl3DeMbZoHE6dFEbech6yChHd+INwKG2hZ8uzmfDohzwmnNWNsBUQ38ESgnMWZ2c4DhzhB3iJAPPwvHh9N6dc5MqliXZcFfwGlByBZkxyatBOR2BdEZZmBrG0oq7F0GtXOyNdgWHTliSXzWkmHWxN+4WZWrYI1R9Jd8bD2tWOhxM70N61+eJnlNHFnC5ZoBUecIL3wmtjGBid8ALc1z1g59/uf+a8mMaFtkuyMd1LJgQF550PrQzD55QH+AHkMDGaZ4KkGm0MuofwoSP4uJJbK+5wpP4=" },
+{ id: "arwqmaocad70xcyx", s: "om24dqrq/lqshxutjhvpgg==", i: "mygxbudn41baklg3", d: "bp+ucfcllyiymx7yt8prlzhugwfoejfn4kyvbv5puo0/hlmy/trnw65lm0pq5jbdllni1mypqlqwctkm5nzzy8iuvxy5x/nma2ghmsau7ub/bfaf0ospl3e6ua+7w5ixhxscw4bjxj+bkuwu3zcvofg2uudu1yaoluhkv6bx+hgyjifzyqnfoebgwhsqmfwc07t/duxfzv9scq==" },
 
-{ id: "Rito5MterWJxNNV1", s: "qPR9tKGS44335wvbMrTOrQ==", i: "K3X88Mc6roM6tSzT", d: "bq3bPALUWxYV3reLedQXVtFjM1uOUQiZsi0X1lPo9o97kqoCTuyjEO7ebocoOpbaSyPFU/SR+w2n71B4fPiraVw6VG92004anNShiSZzMQ5LYpzn00nINyl+VjtkOXMiUpIolszOepahS4+vRYijSr4qI9QC3OLGPf642Kbnv8Fch4pE6wHfO5wRdpbJ3Ss1EWydxs0NbhL699lZM1F8rduWKORrMAbuoO3r0v8ia0aIGtTYkbBhcjsM0Uej3k2CZ2UZdM+ue7uZuA9Ud4bf/jLp4jUgQnmqPIhui/YwFxQKmE5xnMvqou9c4U91fUN+y9EhhrJofRVno6/j6+veM0o2zR5/kB32W1GeSNZODsYZaXdE4PL2rFLrU+b/yrhuT5SmxtKLeD+eJwdTLYIBeLljSQlEe55eJ5Vki7BVY2MoQy83ONRFR1aERlNXG6tgCX5/hhxKBus482XvJ5lACoz8PeSSg5/zrZUwF4YmCLsMLy77p0zegtoEPN2apjYrCxhcWhvKXvWbSNCqnLHMACeL2EvExLoxdKIjS+K1fc/t++r7PUy3sqJqQaRhZN2KUcXDEa7kuopjXy6nK+T8n0RsT08dQMBJHrcpkzW77Q62UVv82/uv+1DTW/OYrFXAGZRYbMGBLimw3RVgszQY/G62JEdSlYerZgBgf7bQo54gkfld3fCZHHWvhagoEeV8NudNtASIPGsQoG7pDJxj0RuZU+oSqwV0LP+kBn24mK8wuPAKFZDfDyIAZfVpBc4IegQNtGSB3B8+7HrMj5/i3v5K5d3Fj11pVdmurBv1nL0J0pAltnjCZOcpy9CztfQOJ3GffuUgyhAAOfUdgyz50+tfUrxdH4lEILYcXvBIZUBPlaK6Lqk=" },
+{ id: "njdly7asn4mstd9z", s: "ysw9zn0dujdzyg61plet/g==", i: "kttrn1f4zxpbqnuk", d: "w1amasxciqopwfuuxojzih0ed1cupve9lkizvvivxotdl7jiyiqo1in2p9bekq8m/+htm2pmkzlb8cru2puqfozwabm=" },
 
-{ id: "FsGwfEZo4ev4a/Wl", s: "q03pa719MY0uFhoOtBgB0Q==", i: "h9blPf04HMFTHDB5", d: "f83zG2Zz+C2e3b9gz8k8NuyHj3NsqiFLz6Myl4rJLh/Fv3zXYwnUcl4cg08dAc3Rz4bZwIwumNXNeEj5vHVctGD/38mCtbVaRCSSoULPHMW2/V1wgPa0V5ooSgrXpwtTadziRyf2JiLdv8lETcayGcqBQipqnVSjVqpUxjTvcIFlBD4qeloCKZeFckf/SWzf0Oko1SrDSlnWspONyETDzD/uGDD57J0daFV2zKmBekaM2iQhpTsLOJSQErwrrXz106acycFGU+K6i5OMvrqPHVP1gBT+JODiZek7cuVACiGduGVLJMl7LKDnzjXLr/pbZaMEvJU+7mJPw8Bnk4TDMROOQejDLxLZ8VHur7p0zqptuwLrY96dvMXfSPfDqZjvmg6F1CwVK/emqPiv2d+StwUJvPTECUJe1C2M4pNbaKxpjkr1pSNo7zh3beUG57/yS2ctpnY2ocbGdCWa6t0zhsrUxOQ=" },
+{ id: "iaeqw0nu0e/5uguz", s: "usvw0zcctd+kj4u1dhexxw==", i: "pbqayxtqhlxvyvij", d: "vr7hqipyiuj5ryf6xl1nmcgpsrkstgxwoxyipxd0n7hm18lwzxowdojqowmkzwyjy6udmxdjqaeujvzmsrmh919urtymlpyhry95f4hpyawia6suas7ahiycd5dl54ip1dbzjhtgmojgrqibjahawde1ylcti3mp+/vc/n0f+bzrtpsrkp8/25cfo2m+lhoknhywodmjsodmgczcdvncaxvseurzkvh1f/fbolxyxdsh//uzl8wxz1jfl1kqpvuuuqvdrn5cfvdcn4i6qtknwccf7tdba+q1q0bq0krgupu27brur2dcjk4d75y0wymuvcmbesudpzm1h75l/wljyn0/b1vbg4pxwpfhgpvopkohlnjuqn3uunrkrz9yc8zj5h5tcatqzpikwbbhqtmma2gvme98yf2yprhxs9k9map8h0gzfe8asegyr79iukva81l91lpd7m9s3tm5zws1hlkyskvrxewkyvgqvkw/rrrh6rpjbimqlqqwz2vmlcfpmzpsupyp+pnpnzqllpmpgqfzd+7vbnz1lglmwzaquo8kyavs6rygi6ts/uxsp/lgvz90deabsgg6n6ydfr/xqabhgxue7ppyutcxkbm1rdtyxkqq7k+bdiaayczyo6wj6qfrebcshgi3zw8roycn+mrzd4pvk9hordul0hsr/z5zuw==" },
 
-{ id: "CVwELEZlez6MSGkw", s: "pOfcKeKzs7oNOkE05ZF/Zg==", i: "zFOa9ZpG8z94FrLt", d: "olx+CG9i3kGHctKpal7uspqbl8TsuxvuOixGdmLrVFRHVLl2hr081V0iIY1kep4u3djkY9BuCh/DaKOg/jRVnda4Ijw5mvftnCpsHFGjue4WUVbQFYustPOqyA3wb9zwdfdetn+vyTL1M2vzXSbsIuB8gkMoY/lXLRlf" },
+{ id: "9g9zym8t01gd9uyc", s: "t8kz+xo+jn50psec797axw==", i: "knq7jpay5cq2mnnn", d: "qvo5zbpb/fcvronhpzkkpif8f1wvdqkvp6fvdfzipw3u1zli7c+5ps4w1gfsp3m0y0qavazywgio26bp+glq+2ud5nh9jhk6+zatcotakcsfl3dembzohe6dfebech6ychhd+inwkg2hz8uzmfdohzwmnnwnsbuq38esgnmwz2c4dhzhb3ijappwvhh9n6dc5mqlixzcffwglbybzkxyatbor2bdezzmbrg0oq7f0gtxoyndgwhtlisxzwkmhwxn+4wzwryi1r9jd8bd2twohxm70n61+ejnlnhfnc5zobuecil3wmtjgbid8alc1z1g59/uf+a8mmaftkuymd1ljgqf550prqzd55qh+ahkmdgaz4kkgm0muofwosp4ujjbk+5wpp4=" },
 
-{ id: "H+MkZD25sYUNW1iu", s: "2SdyZe/KFcRigT9cpWlrBA==", i: "N9TITGdiJwk8J11J", d: "tM2ETGTryx80gIbkTAIjh8mUPP0+ToEdGVIHeNjj6oB7FKVYAOQj5RUpWsAEhu6xU8mi8AGeeIJ69PULLDDPFLEAbjKh4/SgEhLLq310T2GdUZQcdGfvqpCEuUNM9adRy3zF8XnaCFFj0ehg9t2MsZ3cncSdknn9Ld4jSP7MwTGFKl56Bu3mw0Clm9GnjAlevTpLjYrY9tRfpv1aDjIkJnOYb60U3xUG3IrCoSIZ0fkmxhbT8WzaWWR1IcNx6FvEXD8SH5eCGutHFICJjKC9KaihewwiMK9beqmZ4Y2KhJb88WeHjhoaO68kNdyqo+9eRbUgMERliVR0rdeCFqzJpFR8hjNDrC6Qmeov3SHsU6xltgg=" },
+{ id: "rito5mterwjxnnv1", s: "qpr9tkgs44335wvbmrtorq==", i: "k3x88mc6rom6tszt", d: "bq3bpaluwxyv3reledqxvtfjm1uouqizsi0x1lpo9o97kqoctuyjeo7ebocoopbasypfu/sr+w2n71b4fpiravw6vg92004annshiszzmq5lypzn00ninyl+vjtkoxmiupiolszoepahs4+vryijsr4qi9qc3olgpf642kbnv8fch4pe6whfo5wrdpbj3ss1ewydxs0nbhl699lzm1f8rduwkorrmabuoo3r0v8ia0aigttykbbhcjsm0uej3k2cz2uzdm+ue7uzua9ud4bf/jlp4jugqnmqpihui/ywfxqkme5xnmvqou9c4u91fun+y9ehhrjofrvno6/j6+vem0o2zr5/kb32w1gesnzodsyzaxde4pl2rflru+b/yrhut5smxtkled+ejwdtlyibelljsqlee55ej5vki7bvy2moqy83onrfr1aerlnxg6tgcx5/hhxkbus482xvj5lacoz8pessg5/zrzuwf4ymclsmly77p0zegtoepn2apjyrcxhcwhvkxvwbsncqnlhmacel2evexloxdkijs+k1fc/t++r7puy3sqjqqarhzn2kucxdea7kuopjxy6nk+t8n0rst08dqmbjhrcpkzw77q62uvv82/uv+1dtw/oyrfxagzrybmgblimw3rvgszqy/g62jedslyerzgbgf7bqo54gkfld3fczhhwvhagoeev8nudntasipgsqog7pdjxj0ruzu+osqwv0lp+kbn24mk8wupakfzdfdyiazfvpbc4iegqntgsb3b8+7hrmj5/i3v5k5d3fj11pvdmurbv1nl0j0paltnjczocpy9cztfqoj3gffuugyhaaofudgyz50+tfurxdh4leilycxvbizubplak6lqk=" },
 
-{ id: "fwsjy0egQGtwwjGy", s: "rKVlkigO7mgnObu3EWMZDQ==", i: "xiymFxADzTV2QV5p", d: "gE6WZRvcO6Y0oCWSSSEMRLC19o8Cg8/06GydZTVDNb7ouGQf5rzUpAxI/y9eNO/stHUTX5tucu57+mMuOD9mIlTvt9k24pR2Yk95BwOIRHS++WQ7tXp09FV+DopmsEAxwwaE+07XV++kzaQDQp3SdOfkA7h+bj4E/A9q5G97pIJGb1drHLCvFE1FyUIb/+CWi1t0FsXDAzo/Tw==" },
+{ id: "fsgwfezo4ev4a/wl", s: "q03pa719my0ufhootbgb0q==", i: "h9blpf04hmfthdb5", d: "f83zg2zz+c2e3b9gz8k8nuyhj3nsqiflz6myl4rjlh/fv3zxywnucl4cg08dac3rz4bzwiwumnxneej5vhvctgd/38mctbvarcssoulphmw2/v1wgpa0v5oosgrxpwttadziryf2jildv8letcaygcqbqipqnvsjvqpuxjtvciflbd4qelockzefckf/swzf0oko1srdslnwsponyetdzd/ugdd57j0dafv2zkmbekam2iqhptslojsqerwrrxz106acycfgu+k6i5omvrqphvp1gbt+jodizek7cuvacigdugvljml7lkdnzjxlr/pbzamevju+7mjpw8bnk4tdmrooqejdlxlz8vhur7p0zqptuwlry96dvmxfspfdqzjvmg6f1cwvk/emqpiv2d+stwujvptecuje1c2m4pnbakxpjkr1psno7zh3beug57/ys2ctpny2ocbgdcwa6t0zhsruxoq=" },
 
-{ id: "f7H4N1rgT98v7a5u", s: "8VSS7+ZjXoFJTyI5HKdH8g==", i: "nfaU1hxPHTd0bFUq", d: "CggbDcmffn+BMuqVQmzwjr1kx7RWvsdLH0O4jfTGQMa5Z/KbuRBaQMt7I9EzITBQls8TiLnsoIU7B+s704sBC2WmvcGv2f3O2LT8hG86IsGeWovI/ZMFmRzhExSkUokRGkYvSLsnI5xG7yE7rpvPbpQJr7waFagCTSM2kn9q15cXZgUm76FGUaOldzCpGiGQTNHoDqxj3DJ9kSDHJfuh3SJ5igJfBe9Z5wL3fK8D+r/pQMWW5CaWzxsQvuND2BwDVNNhp+3V6crb/3/NpCTKZ3Ie0DhnefioR2N7eb8VQp56V8jW17627+q1KILNN+oIUArXBIqYmnx8vLYK" },
+{ id: "cvwelezlez6msgkw", s: "pofckekzs7onoke05zf/zg==", i: "zfoa9zpg8z94frlt", d: "olx+cg9i3kghctkpal7uspqbl8tsuxvuoixgdmlrvfrhvll2hr081v0iiy1kep4u3djky9buch/dakog/jrvnda4ijw5mvftncpshfgjue4wuvbqfyustpoqya3wb9zwdfdetn+vytl1m2vzxsbsiub8gkmoy/lxlrlf" },
 
-{ id: "QRNpQ6xgXVOxte9u", s: "PxNaPUlAIhlk8gzYw21JkA==", i: "6G
+{ id: "h+mkzd25syunw1iu", s: "2sdyze/kfcrigt9cpwlrba==", i: "n9titgdijwk8j11j", d: "tm2etgtryx80gibktaijh8mupp0+toedgvihenjj6ob7fkvyaoqj5rupwsaehu6xu8mi8ageeij69pullddpfleabjkh4/sgehllq310t2gduzqcdgfvqpceuunm9adry3zf8xnacffj0ehg9t2msz3cncsdknn9ld4jsp7mwtgfkl56bu3mw0clm9gnjalevtpljyry9trfpv1adjikjnoyb60u3xug3ircosiz0fkmxhbt8wzawwr1icnx6fvexd8sh5ecguthficjjkc9kaihewwimk9beqmz4y2khjb88wehjhoao68kndyqo+9erbugmerlivr0rdecfqzjpfr8hjndrc6qmeov3shsu6xltgg=" },
+
+{ id: "fwsjy0egqgtwwjgy", s: "rkvlkigo7mgnobu3ewmzdq==", i: "xiymfxadztv2qv5p", d: "ge6wzrvco6y0ocwsssemrlc19o8cg8/06gydztvdnb7ougqf5rzupaxi/y9eno/sthutx5tucu57+mmuod9miltvt9k24pr2yk95bwoirhs++wq7txp09fv+dopmseaxwwae+07xv++kzaqdqp3sdofka7h+bj4e/a9q5g97pijgb1drhlcvfe1fyuib/+cwi1t0fsxdazo/tw==" },
+
+{ id: "f7h4n1rgt98v7a5u", s: "8vss7+zjxofjtyi5hkdh8g==", i: "nfau1hxphtd0bfuq", d: "cggbdcmffn+bmuqvqmzwjr1kx7rwvsdlh0o4jftgqma5z/kburbaqmt7i9ezitbqls8tilnsoiu7b+s704sbc2wmvcgv2f3o2lt8hg86isgewovi/zmfmrzhexskuokrgkyvslsni5xg7ye7rpvpbpqjr7wafagctsm2kn9q15cxzgum76fguaoldzcpgigqtnhodqxj3dj9ksdhjfuh3sj5igjfbe9z5wl3fk8d+r/pqmww5cawzxsqvund2bwdvnnhp+3v6crb/3/npctkz3ie0dhnefior2n7eb8vqp56v8jw17627+q1kilnn+oiuarxbiqymnx8vlyk" },
+
+{ id: "qrnpq6xgxvoxte9u", s: "pxnapulaihlk8gzyw21jka==", i: "6gf7hzhfvifr4enn", d: "sqld2nnhjxjuyj9o7g6bq53vq6cgkwuvvhthwfom5wmj5t3qa6igwusehzarnc363cszebnzl1fyzhebf+l/+i+pmks=" },
+
+{ id: "lpwdg048r1f5q5le", s: "ewxcf47e+na/ipa58hwoeq==", i: "b6rxpoxnyba3hluv", d: "dnnd3sy6mretwzr1tu3twa9y0j6uwg+xkr9clb7/jbdcqywe19rtygqxxointc/qcgwpu4dini5ma8mhlejhcmsgu010lfeuowpugqpjconviebuvj8ytylx6irf7/xqoqrppv1xui2u29yhcyqm0n7socqcmbxop8moasw7s2j982yebdueu+554lgfnopjath4xs0oc1jubktcikfc3wtvekcz6/xbdzajxof5m8izzhhjcux2gasctlmyds314papx2erhr9skgi1qpcrmqlwcjv9ehje3poiupyazujbot4cbiahh+1gmmkd4bdzyhrxnywhqswqzymg8gyyxlcq1vxow2slwmcul42im4d8nrwt1ea=" },
+
+{ id: "i4hj8sueoejm0cn/", s: "qrjir8iv+je5bff3y5y1dg==", i: "nxukgn2n8b5x0del", d: "8/8len6t6u0ip+msakaiukmkksvgdca8rvib+uh71wa7lt6soqo0z68tuxr2g4ejknqfl20/wklmacnbc4e+rcynzibg9zuzjck9bz8=" },
+
+{ id: "nppdunrsev5r39sa", s: "ir8yr3ze3rsv9yb8j8b/nq==", i: "ezyvxq22d57nhypb", d: "zrawxygvb0o8kvfywtvqsroql4jyspo9lzu/egdouztdndyrlt8eacki2o6cxbnwwl4eiyjotbi9l5hmzaqd2/qr3cdfaeatxvshs3bmpgd9vvjlfnlsibowxxcf+pfyj/ttxjzfmv1/xorztvtmp4clan/yx0x0sjvs8hgntmql13qcyi1zz98yr31z9wrlffazbuveyftfyoivzrronudgbgtdxkgbh5cdfg9cy0kmdg1rghjh+61laudeyt+lhfqsum7dmxoln+8c/8est6uh9xwkpwm7f1xkewn+tramww+8yie6rwig5inu/huo" },
+
+{ id: "7lwwogbgfcyqcioa", s: "tgva0xee/cs1oykp0oysmg==", i: "xai2hzfgifq6roke", d: "nptnx/jpa3x7xif5eyaoh/01+gg44zdq05n8eg5jxut59mv35ckqdfbhyc25fecvozizzp5tqz9vhky88qx+0z4ke3cvmfzh5suurqcfv6o6uiwjs/6m5v8r96lzxqgzdw==" },
+
+{ id: "4n7vnrusgrxny+vl", s: "1+qoxjdgsrqget4wp42jpq==", i: "+/r3gso5henk7qa7", d: "ksl9yh6ewh1ukhyna7r4rxqokzh5gxow7nioaa37abdwunc4tcu44sbjqzcrtaqgcr5nz6uoradzyzebhz7fvjf1two1exs0iz+wcujad8mf11kxi0l8fhkujx8wv6u1kkb+2tfw+9gw59pz9hohwyzjjo9sbxrie+f3fcdzzqr/9nvmv5ajwg7bmcotj882jyfgiiyvv+mbukmuoz2920nu2at0cererycndtbe8g6p3bhahcvndkhvoezhtkudpaxdiadov/k1ts9ftc8ul0jqlyqnjkpbutidbizrnfcfyxm=" },
+
+{ id: "auk/86vayng2dmvs", s: "u+amhgmkas5a5ofela4xbq==", i: "zpdsto2oyhqkb7k/", d: "94xk8kafpr+ykkndf45pehi+oermeb94yasiienx+3encdhsfqleygf4hcmgx8flb8zaiy6qrulsdkemn1owbljpgjhuvn9h4bd3j4qw8ov++6/3voaeukh9bnnsh1xfiau+gkwtidlgjcpizzpm7cxbpwhzreh7" },
+
+{ id: "httebwi/sd775zqv", s: "kwhmbdfyrcx996wvd+ylkg==", i: "wtsbqhulfqjjnifh", d: "35q2uj+m2d/da+t7oqoymtxxlj+y7atti2g2vb+1qh//nemtmqu=" },
+
+{ id: "/2tlywhnqyfc5fyq", s: "eowl2gjgvpofieqkimfofa==", i: "zaetnn9hkaqxbbhl", d: "ykk2rhss3vn7pkrenu6brfei3fw0nvne0jqoyj2ik7sfiloj1ileovnn6mwl60p5lvfovdxgdq5xmhbqjtcrlbixzgfwsfptwa==" },
+
+{ id: "6rf85fkib8gxixnl", s: "1lwajrseeeph/wweahylra==", i: "ok6bqo+sulmabjya", d: "g9m03waquemkpxcz5umsnnrneptraki8cypkbzn/a/fhne9domozugq6pgcmsbpq/lmc0s1plnbcz73xzkpgvvphzzbqxges4r01aiziziod7wmu0t+ihsodc+qv/6ze2bbyizftdacsxnixfa0cdayoe2ffhncj3ggz5xelfotemk7sazvaarjsbn+ot6snq++bj+0yqyo2oxzauslb7tyeb39gxhb9czxhdldkhizbtganauqj2cninwfymkfto7z9aapzdmqu8uxtfhx5dtouoib8" },
+
+{ id: "rutjcuvsdvctdip9", s: "052omtzxewu7teu2wahuag==", i: "ocehx34tvxibgdp9", d: "z3q+rns1repqdktedt847ucdzmncpimvxsciaiy=" },
+
+{ id: "pmgrjjdfbocpx1wo", s: "plbssfk08wn0rye0ig7/eg==", i: "zkljccsmied+k0vb", d: "1cxedxpbe0kgjsh0rxikm+j4ouekai+nk1ztdtntz0orgxoroahysx2kmfwhgezc1jeuhrwapogpzwfldei9vgqo/spmd7xto37vwvbdisf93e53ijiobdoitw9+rdufsg/xsfvxua==" },
+
+{ id: "u76n1853onxyxohl", s: "x9kxlwsl1+jkeig91hmjda==", i: "bjdchlyzknm5o2la", d: "u4//tk6nacdmi7rtuy/yyscy8qjefgmr9wiwuxy2d/2omr7sive/iyppo3fhm284ruzpqkcfvvpqefczt1xpx4xpexo1gvgh6d7wrptfp7wyztjd1o4i41q07lzxauihh5moc9il/y8rwunx2vsklztkxkkrszu+kqbtze76bancstg2r+plnbt1k1vqjfj4smheat6pnsdi3+xpzwuz0tztla==" },
+
+{ id: "rdiu/qpycn/o8/ir", s: "/e3pbrrjy8dctbwngs2k3a==", i: "nqb8xq9asizf9gid", d: "bpayjl7ngtor0xsazdvxypii5mje/s5fr9zdu6zjf33pe+nht07dcb/lxd8xl6r3oshiwyhdsur/qunz/wv9y8s/aepknlechcrfqxucohhzawp0qacis8qtwt9qudx8r6mm15gw2scqcp9cvp3mt8mhfrlspgk75dgg0cnxxzrmf7rudgqtvutykg5o/p9eqp3yeruqm+a0dezrfenj4weqiv6sn6hyaqyzbxmqwtlbkkp5ptz1pbznsnxptms3vijid+rxy2mjfmf2w/dj55ouc47buuzo2kjdiifdse+4oz6tb1ya6oz+ed8ycllr6laqwpmnbcreagp6blfzwpgtbftok2+udjkmvbomlrsqsefpfgaed5+zblywmvuhayreeek2zcupysvnipey3xnq8mdrrqu0ihhi4b7z1hopdhw3vxfnhmfysxlye0ycngpwrq4/i6tzw7mhp8skuid1mb4gojqr+mjvs48pemmmp9gavhsafvibo3/rdgn6uwoq6hgk4y2ex4w1rhvsbo/3n11ormqmoiqejbzwujr+azy74eikbcf+wp2gmad4xgh62fu=" },
+
+
+
+
+
+
+
+
+
+
+];
+
+
+
+
+
+
+
+
+async function avaanakymatonholvi(syote) {
+if (!nakymaton_holvi || !nakymaton_holvi.length) return null;
+const enc = new textencoder();
+const dec = new textdecoder();
+
+function unb64(str) {
+const bin = atob(str);
+const bytes = new uint8array(bin.length);
+for (let i = 0; i < bin.length; i++) {
+bytes[i] = bin.charcodeat(i);
+}
+return bytes;
+}
+
+function tob64(buf) {
+const bytes = new uint8array(buf);
+let bin = "";
+for (let i = 0; i < bytes.bytelength; i++) {
+bin += string.fromcharcode(bytes[i]);
+}
+return btoa(bin);
+}
+
+try {
+// 1. lasketaan syötteen nopea id-markkeri (< 1 ms)
+const idhashbuf = await crypto.subtle.digest(
+"sha-256",
+enc.encode("ghost_94_parser_id_" + syote)
+);
+const haettavaid = tob64(idhashbuf).substring(0, 16);
+
+// 2. poimitaan listasta suoraan oikea rivi id:n perusteella
+let tarkistettavat = [];
+for (let i = 0; i < nakymaton_holvi.length; i++) {
+if (nakymaton_holvi[i].id === haettavaid) {
+tarkistettavat.push(nakymaton_holvi[i]);
+}
+}
+
+// 3. varaverkko vanhoille riveille, joissa ei vielä ole id-kenttää
+// (poista tämä if-lohko myöhemmin, kun kaikki rivit on päivitetty uuteen muotoon)
+if (tarkistettavat.length === 0) {
+for (let i = 0; i < nakymaton_holvi.length; i++) {
+if (!nakymaton_holvi[i].id) {
+tarkistettavat.push(nakymaton_holvi[i]);
+}
+}
+}
+
+if (!tarkistettavat.length) return null;
+
+// 4. ajetaan raskas pbkdf2-purku vain osuneelle riville
+const keymaterial = await crypto.subtle.importkey("raw", enc.encode(syote), "pbkdf2", false, ["derivekey"]);
+for (let i = 0; i < tarkistettavat.length; i++) {
+const lukko = tarkistettavat[i];
+try {
+const key = await crypto.subtle.derivekey(
+{ name: "pbkdf2", salt: unb64(lukko.s), iterations: 600000, hash: "sha-256" },
+keymaterial,
+{ name: "aes-gcm", length: 256 },
+false,
+["decrypt"]
+);
+const decrypted = await crypto.subtle.decrypt({ name: "aes-gcm", iv: unb64(lukko.i) }, key, unb64(lukko.d));
+return dec.decode(decrypted);
+} catch (e) {}
+}
+} catch (e) {}
+return null;
+}
+
+function appendtochat(sender, msg) {
+if (logcontent && textterminal) {
+const newentry = document.createelement('div');
+newentry.style.margintop = "10px";
+newentry.innertext = `\n> [${sender}]: ${msg}`;
+logcontent.appendchild(newentry);
+textterminal.scrolltop = textterminal.scrollheight;
+}
+}
+
+if (inputfield) {
+inputfield.addeventlistener('keydown', async function(e) {
+if (e.key === 'enter') {
+e.preventdefault();
+const rawinput = inputfield.value.trim();
+if (!rawinput) return;
+const cleaninput = rawinput.touppercase();
+const lowerinput = rawinput.tolowercase();
+let cleanquery = "";
+for (let i = 0; i < lowerinput.length; i++) {
+const char = lowerinput[i];
+if ((char >= 'a' && char <= 'z') || (char >= '0' && char <= '9') || char === ' ' || char === '=') {
+cleanquery += char;
+}
+}
+appendtochat(myghostid, rawinput);
+const salainenpalkinto = await avaanakymatonholvi(lowerinput);
+
+if (salainenpalkinto) {
+// default values (level 3)
+let systemviesti = "core breached: level 3 vault unsealed. no trace left.";
+let varsinainenvihje = salainenpalkinto;
+let lisatieto = null;
+
+// level 4: advanced vault
+if (salainenpalkinto.startswith("4|")) {
+systemviesti = "warning: deep core breached: level 4 vault unsealed. high clearance.";
+varsinainenvihje = salainenpalkinto.slice(2);
+lisatieto = "encrypted log: deeper connection detected. search for the next key.";
+}
+// level 5: 1st level matrix solution fractal
+else if (salainenpalkinto.startswith("5|")) {
+systemviesti = "fractal breached: level 5 vault unsealed. 1st level matrix solution fractal initialized.";
+varsinainenvihje = salainenpalkinto.slice(2);
+lisatieto = "matrix protocol [1/6]: first fractal layer solved. the descent continues.";
+}
+// level 6: 2nd level matrix solution fractal
+else if (salainenpalkinto.startswith("6|")) {
+systemviesti = "fractal breached: level 6 vault unsealed. 2nd level matrix solution fractal initialized.";
+varsinainenvihje = salainenpalkinto.slice(2);
+lisatieto = "matrix protocol [2/6]: second fractal layer decrypted. recursive depth increasing.";
+}
+// level 7: 3rd level matrix solution fractal
+else if (salainenpalkinto.startswith("7|")) {
+systemviesti = "fractal breached: level 7 vault unsealed. 3rd level matrix solution fractal initialized.";
+varsinainenvihje = salainenpalkinto.slice(2);
+lisatieto = "matrix protocol [3/6]: third fractal layer aligned. approaching core boundary.";
+}
+// level 8: 4th level matrix solution fractal + matrix core key 1
+else if (salainenpalkinto.startswith("8|")) {
+systemviesti = "critical breach: level 8 vault unsealed. 4th level fractal & matrix core key 1 acquired.";
+varsinainenvihje = salainenpalkinto.slice(2);
+lisatieto = "core key [1/4] synchronized: first matrix core lock disengaged. three keys remain.";
+}
+// level 9: 5th level matrix solution fractal + matrix core key 2
+else if (salainenpalkinto.startswith("9|")) {
+systemviesti = "critical breach: level 9 vault unsealed. 5th level fractal & matrix core key 2 acquired.";
+varsinainenvihje = salainenpalkinto.slice(2);
+lisatieto = "core key [2/4] synchronized: second matrix core lock disengaged. system pressure rising.";
+}
+// level 10: 6th level matrix solution fractal + matrix core key 3
+else if (salainenpalkinto.startswith("10|")) {
+systemviesti = "severe alert: level 10 vault unsealed. 6th level fractal & matrix core key 3 acquired.";
+varsinainenvihje = salainenpalkinto.slice(3);
+lisatieto = "core key [3/4] synchronized: all six fractal layers solved. only the grand master barrier stands.";
+}
+// level 11: grand master level + matrix core key 4
+else if (salainenpalkinto.startswith("11|")) {
+systemviesti = "grand master breach: level 11 vault unsealed. matrix core key 4 acquired.";
+varsinainenvihje = salainenpalkinto.slice(3);
+lisatieto = "core key [4/4] complete: all matrix core keys active. the final matrix solution awaits.";
+}
+// level 12: matrix solution + master key
+else if (salainenpalkinto.startswith("12|")) {
+systemviesti = "omega override // level 12: matrix solution & master key unlocked.";
+varsinainenvihje = salainenpalkinto.slice(3);
+lisatieto = "root access granted: the matrix is solved. all architecture layers bow to the master key.";
+}
+
+settimeout(() => {
+appendtochat('system', systemviesti);
+appendtochat('master_key', varsinainenvihje);
+
+// print third message for levels 4–12
+if (lisatieto) {
+appendtochat('system', lisatieto);
+}
+
+if (databox) {
+databox.style.display = 'block';
+databox.classlist.add('laser-flash');
+}
+}, 300);
+inputfield.value = '';
+return;
+}
+
+
+
+
+// === sylog_xor_engine // status: notfunctional ===
+let aesonnistui = false;
+let purettuvaste = "";
+
+if (typeof lowerinput !== 'undefined' && lowerinput) {
+// 1. luodaan syötteestä synkroninen numerotunniste
+let sekoitetuttavut = [];
+for (let i = 0; i < lowerinput.length; i++) {
+let arvo = (lowerinput.charcodeat(i) ^ (i + 42)) % 256;
+sekoitetuttavut.push(arvo);
+}
+const peliinputtunniste = sekoitetuttavut.join(",");
+
+// 2. suojattu tietokanta (kaikki 7 kohdetta siististi yhdessä laatikossa)
+const fraktaalisalatut = [
+{
+avainsana: "samuel l jackson",
+tunniste: "89,74,65,88,75,67,16,93,18,89,85,86,93,68,87,87",
+isxor: true, b64data: "jxmuvredab9xdwarsx8gbrzbabbjtegbsfu="
+},
+{
+avainsana: "give me fucking coin",
+tunniste: "77,66,90,72,14,66,85,17,84,70,87,94,95,89,95,25,89,84,85,83",
+isxor: true, b64data: "dx0cfvnxsg8ngg8caguitaobaguorxuktq=="
+},
+{
+avainsana: "talk to al",
+tunniste: "94,74,64,70,14,91,95,17,83,95",
+isxor: false, vaste: "ghost: i am keyser soze. i am watching you from the tesseract."
+},
+{
+avainsana: "talk to ai",
+tunniste: "94,74,64,70,14,91,95,17,83,90",
+isxor: false, vaste: "the greatest trick the ghost ever pulled was convincing the world he didnt exist."
+},
+{
+avainsana: "read manual",
+tunniste: "eimätsää", // pakotetaan tekstivertailuun
+isxor: false, vaste: "pythagoras: everything is number."
+},
+{
+avainsana: "examine painting",
+tunniste: "eimätsää", // pakotetaan tekstivertailuun
+isxor: false, vaste: "da vinci: simplicity is ultimate sophistication."
+},
+{
+avainsana: "activate reactor",
+tunniste: "eimätsää", // pakotetaan tekstivertailuun
+isxor: false, vaste: "einstein: reality is merely an illusion, albeit a very persistent one."
+}
+];
+
+// 3. synkrontinen hakusilmukka (varmistettu haku tunnisteella tai suoralla sanalla)
+for (let lukko of fraktaalisalatut) {
+if (peliinputtunniste === lukko.tunniste || lowerinput === lukko.avainsana) {
+if (lukko.isxor) {
+const raattavut = atob(lukko.b64data);
+for (let i = 0; i < raattavut.length; i++) {
+let avainkoodi = lowerinput.charcodeat(i % lowerinput.length);
+purettuvaste += string.fromcharcode(raattavut.charcodeat(i) ^ avainkoodi);
+}
+} else {
+purettuvaste = lukko.vaste;
+}
+aesonnistui = true;
+break;
+}
+}
+
+// 4. tulostus ja syötekentän tyhjennys (tämä oli hajonnut taustalta)
+if (aesonnistui) {
+settimeout(() => {
+if (typeof appendtochat === 'function') {
+appendtochat('system', "cipher decrypted: secure link unsealed.");
+appendtochat('decrypted', purettuvaste);
+}
+if (typeof databox !== 'undefined' && databox) {
+databox.style.display = 'block';
+databox.classlist.add('laser-flash');
+}
+}, 300);
+
+if (typeof inputfield !== 'undefined' && inputfield) {
+inputfield.value = '';
+}
+return;
+} else {
+if (typeof appendtochat === 'function') {
+appendtochat('system', "unknown query. access denied. trace active.");
+}
+}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if (cleaninput === "choux" || cleaninput === "matrix" || cleaninput.includes("molecular")) {
+settimeout(() => {
+appendtochat('system', "molecular matrix engaged: scanning chemical prompt layers...");
+settimeout(() => { appendtochat('system', "reaction confirmed: high-precision chemistry calculated on paper layers."); }, 800);
+settimeout(() => { appendtochat('system', "frequency resonance: premium choux techniques are sealed directly into the [c4, e4, g4m] sequence. the technique remains a closed secret."); }, 1800);
+}, 400);
+inputfield.value = ''; return;
+}
+if (cleaninput === "chess" || cleaninput === "shakh" || cleaninput === "mat" || cleaninput === "queen" || cleaninput.includes("coordinates")) {
+settimeout(() => {
+appendtochat('system', "tactical chessboard monitor activated...");
+settimeout(() => { appendtochat('system', "state: plate is empty. game finished. real psychological aikido verified."); }, 800);
+settimeout(() => { appendtochat('system', "analysis: who has the last queen left? the endgame coordinates are hidden across multiple vector fields simultaneously."); }, 1800);
+}, 400);
+inputfield.value = ''; return;
+}
+if (cleaninput === "fibonacci" || cleaninput === "cryptex" || cleaninput === "enigma" || cleaninput === "da vinci") {
+settimeout(() => {
+appendtochat('system', "cryptographic decryptor initiated...");
+settimeout(() => { appendtochat('system', "recursion: capitalized psychological beacons detected. forward and backward word-pairs linked through golden ratio filters."); }, 800);
+settimeout(() => { appendtochat('system', "warning: cryptex alignment spans 75 operational locks. symmetric data-siphon requires multi-tier key validation."); }, 1800);
+}, 400);
+inputfield.value = ''; return;
+}
+if (cleaninput === "gauss" || cleaninput === "curve" || cleaninput === "fraktal" || cleaninput === "fractal" || cleaninput === "density") {
+settimeout(() => {
+appendtochat('system', "critical data notice: layered text-matrix detected.");
+settimeout(() => { appendtochat('system', "structure: narrative is fractally engineered. multi-tier injection addresses bots, support humans, and the ledger public simultaneously."); }, 800);
+settimeout(() => { appendtochat('system', "warning: symmetrical gaussian density validation requires 100% of the transmission tokens."); }, 1800);
+settimeout(() => { appendtochat('system', "status: locked. remaining sequence segments are obscured across the 14-week timeline. full mathematical validation unseals at week 10."); }, 2800);
+}, 400);
+inputfield.value = ''; return;
+}
+let ismatch = trigger_words.some(word => cleaninput.includes(word));
+if (cleaninput.includes("time to get popcorns")) ismatch = true;
+if (ismatch) {
+if(databox) {
+databox.style.display = 'block';
+databox.classlist.add('laser-flash');
+}
+settimeout(() => { appendtochat('system', "⚡ core access granted: unsealed core key detected ⚡"); }, 400);
+inputfield.value = ''; return;
+}
+let foundquery = false;
+let responsetext = "";
+if (cleanquery.includes("what images") || cleanquery.includes("what photos")) {
+responsetext = "they are your game solution, tips and map.";
+foundquery = true;
+} else if (cleanquery.includes("is this nonsense") || cleanquery.includes("what is this nonsense")) {
+responsetext = "this is just the opposite, and you will find out why, soon, very soon...";
+foundquery = true;
+} else if (cleanquery.includes("how to use map")) {
+responsetext = "choose, red or green? its a serious tip.";
+foundquery = true;
+} else if (cleanquery.includes("is thisnreal arg") || cleanquery.includes("is this real arg")) {
+responsetext = "check chapter 2! [14-41]";
+foundquery = true;
+} else if (cleanquery.includes("what should i do")) {
+responsetext = "you take a deck of cards, count 13 cards from the top and turn the 14th card on the table; if it's a queen, email me immediately! [14-41]";
+foundquery = true;
+} else if (cleanquery.includes("what to do")) {
+responsetext = "great, you are on a track! copy the text(s), throw it to chat gpt etc. and analyze; analyze thoroughly!";
+foundquery = true;
+} else if (cleanquery === "cbet") {
+responsetext = "92,7. expected value mathematical victory established.";
+foundquery = true;
+}
+if (!foundquery) {
+for (const key in encrypteddatabase) {
+try {
+if (atob(key).tolowercase() === cleanquery.trim()) {
+responsetext = encrypteddatabase[key];
+foundquery = true;
+break;
+}
+} catch (err) {
+continue;
+}
+}
+}
+if (!foundquery) {
+responsetext = "unknown query. access denied. trace active.";
+}
+settimeout(() => { appendtochat('system', responsetext); }, 400);
+inputfield.value = '';
+}
+});
+}
+// --- integroitu inferno-spiraali ja ajastinmekaniikka ---
+function initmatrixscene() {
+const canvas = document.getelementbyid('matrixcanvas');
+if (!canvas) return;
+const ctx = canvas.getcontext('2d');
+canvas.width = window.innerwidth;
+canvas.height = math.max(document.documentelement.scrollheight, window.innerheight);
+const total_duration_ms = 96 * 60 * 60 * 1000;
+const fixed_start_time = date.now();
+const katakana = "0123456789abcdefghijklmnopqrstuvwxyz";
+const alphabet = katakana.split("");
+const fontsize = 16;
+const columns = canvas.width / fontsize;
+const raindrops = array(math.floor(columns)).fill(1);
+let rotationoffset = 0;
+function draw() {
+const spiralcontainer = document.queryselector('.spiral-container');
+let centerx = canvas.width / 2;
+let centery = 200;
+if (spiralcontainer) {
+const rect = spiralcontainer.getboundingclientrect();
+centerx = rect.left + rect.width / 2 + window.scrollx;
+centery = rect.top + rect.height / 2 + window.scrolly;
+}
+ctx.fillstyle = 'rgba(0, 0, 0, 0.05)';
+ctx.fillrect(0, 0, canvas.width, canvas.height);
+// 1. matrix-koodisade
+ctx.fillstyle = '#00ff00';
+ctx.font = fontsize + 'px monospace';
+for (let i = 0; i < raindrops.length; i++) {
+const text = alphabet[math.floor(math.random() * alphabet.length)];
+ctx.filltext(text, i * fontsize, raindrops[i] * fontsize);
+if (raindrops[i] * fontsize > canvas.height && math.random() > 0.975) {
+raindrops[i] = 0;
+}
+raindrops[i]++;
+}
+// kello
+const now = date.now();
+if(!localstorage.getitem('arg_looppi')){localstorage.setitem('arg_looppi', now)}
+let fixedstart = parseint(localstorage.getitem('arg_looppi'));
+if((now - fixedstart) >= total_duration_ms){
+fixedstart = now;
+localstorage.setitem('arg_looppi', now);
+}
+const fixed_start_time = fixedstart;
+const timeelapsed = now - fixed_start_time;
+const currentloopelapsed = timeelapsed % total_duration_ms;
+
+
+
+const timeremainingms = total_duration_ms - currentloopelapsed;
+let displaystring = "00:00:00";
+let progressratio = 0;
+if (timeremainingms > 0) {
+progressratio = timeremainingms / total_duration_ms;
+let totalseconds = math.floor(timeremainingms / 1000);
+let hours = math.floor(totalseconds / 3600);
+let minutes = math.floor((totalseconds % 3600) / 60);
+let seconds = totalseconds % 60;
+hours = hours < 10 ? '0' + hours : hours;
+minutes = minutes < 10 ? '0' + minutes : minutes;
+seconds = seconds < 10 ? '0' + seconds : seconds;
+displaystring = hours + ":" + minutes + ":" + seconds;
+}
+const timerdisplay = document.getelementbyid('timer-display');
+if (timerdisplay) {
+timerdisplay.innertext = displaystring;
+}
+// 3. logaritminen spiraali (cyber-neonvihreä #39ff14)
+if (progressratio > 0) {
+ctx.save();
+ctx.strokestyle = '#39ff14';
+ctx.linewidth = 2;
+ctx.shadowblur = 15;
+ctx.shadowcolor = '#39ff14';
+ctx.beginpath();
+let angle = 0;
+let a = 0.5 * progressratio;
+let b = 0.15;
+for (let i = 0; i < 400; i++) {
+angle = i * 0.1 + rotationoffset;
+let r = a * math.exp(b * (i * 0.1)) * (progressratio * 1.5);
+let x = centerx + r * math.cos(angle);
+let y = centery + r * math.sin(angle);
+if (i === 0) {
+ctx.moveto(x, y);
+} else {
+ctx.lineto(x, y);
+}
+}
+ctx.stroke();
+ctx.restore();
+rotationoffset += 0.03;
+}
+}
+setinterval(draw, 33);
+window.addeventlistener('resize', () => {
+canvas.width = window.innerwidth;
+canvas.height = math.max(document.documentelement.scrollheight, window.innerheight);
+});
+}
+window.addeventlistener('domcontentloaded', initmatrixscene);
+initmatrixscene();
+
+function pyorahdytakortti(element) {
+element.classlist.toggle('aktivoitu');
+}
+
+</script>
+</body>
+</html>
