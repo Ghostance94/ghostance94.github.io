@@ -1362,6 +1362,34 @@ initMatrixScene();
     element.classList.toggle('aktivoitu');
 }
 
-    </script>
+    </script> 
+    
+<iframe id="aads-frame" data-aa="515932" src="//://a-ads.com" style="width:728px; height:90px; border:0px; padding:0; overflow:hidden; background-color: transparent;"></iframe>
+
+<script>
+  (function() {
+    const adFrame = document.getElementById('aads-frame');
+    if (!adFrame) return;
+
+    const refreshInterval = 120000; // 
+    let isUserActive = true;
+
+    //
+    ['mousemove', 'keydown', 'scroll', 'touchstart'].forEach(evt => {
+      window.addEventListener(evt, () => { isUserActive = true; }, { passive: true });
+    });
+
+    setInterval(() => {
+      //
+      if (!document.hidden && isUserActive) {
+        const baseUrl = adFrame.src.split('&t=')[0].split('?t=')[0];
+        const separator = baseUrl.includes('?') ? '&' : '?';
+        adFrame.src = baseUrl + separator + 't=' + Date.now();
+        isUserActive = false; // 
+      }
+    }, refreshInterval);
+  })();
+</script>
+
 </body>
                     </html>
