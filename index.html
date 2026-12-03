@@ -1269,14 +1269,19 @@ const columns = canvas.width / fontSize;
 const rainDrops = Array(Math.floor(columns)).fill(1);
 let rotationOffset = 0;
 function draw() {
-const spiralContainer = document.querySelector('.spiral-container');
+if (canvas.width !== canvas.clientWidth) {
+  canvas.width = canvas.clientWidth;
+}
+
+const timerEl = document.getElementById('timer-display');
 let centerX = canvas.width / 2;
 let centerY = 200;
-if (spiralContainer) {
-const rect = spiralContainer.getBoundingClientRect();
-centerX = rect.left + rect.width / 2 + window.scrollX;
-centerY = rect.top + rect.height / 2 + window.scrollY;
+if (timerEl) {
+  const rect = timerEl.getBoundingClientRect();
+  centerX = rect.left + rect.width / 2 + window.scrollX;
+  centerY = rect.top + rect.height / 2 + window.scrollY;
 }
+
 ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
 ctx.fillRect(0, 0, canvas.width, canvas.height);
 // 1. MATRIX-KOODISADE
